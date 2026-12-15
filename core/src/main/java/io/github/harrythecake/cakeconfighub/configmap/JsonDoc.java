@@ -1,5 +1,7 @@
 package io.github.harrythecake.cakeconfighub.configmap;
 
+import io.github.harrythecake.cakeconfighub.json.Json5;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -122,10 +124,12 @@ final class JsonDoc extends ConfigDoc {
 	// --- scanning --------------------------------------------------------------------------------------------
 
 	private int pos;
+	private int depth;
 
 	private void scan() {
 		values = new HashMap<>();
 		objects = new HashMap<>();
+		depth = 0;
 		pos = skip(0);
 		value(List.of());
 		pos = skip(pos);
@@ -144,13 +148,19 @@ final class JsonDoc extends ConfigDoc {
 		}
 		int start = pos;
 		char c = text.charAt(pos);
-		if (c == '{') {
-			object(path);
-			values.put(path, new Val(start, pos, OTHER, true));
-			return;
-		}
-		if (c == '[') {
-			array(path);
+		if (c == '{' || c == '[') {
+			if (++depth > Json5.MAX_DEPTH) {
+				throw err("nested more than " + Json5.MAX_DEPTH + " levels deep");
+			}
+			try {
+				if (c == '{') {
+					object(path);
+				} else {
+					array(path);
+				}
+			} finally {
+				depth--;
+			}
 			values.put(path, new Val(start, pos, OTHER, true));
 			return;
 		}

@@ -11,10 +11,14 @@ import java.util.Map;
  * leading/trailing dots, + signs, Infinity and NaN.
  */
 public final class Json5 {
+	/** Deeper nesting is refused, so a malformed file can't overflow the stack (configs need a handful of levels). */
+	public static final int MAX_DEPTH = 256;
+
 	private final String text;
 	private final String file;
 	private int pos;
 	private int line = 1;
+	private int depth;
 
 	private Json5(String text, String file) {
 		this.text = text;
@@ -45,9 +49,15 @@ public final class Json5 {
 		int at = line;
 		switch (c) {
 			case '{':
-				return object();
 			case '[':
-				return array();
+				if (++depth > MAX_DEPTH) {
+					throw error("nested more than " + MAX_DEPTH + " levels deep");
+				}
+				try {
+					return c == '{' ? object() : array();
+				} finally {
+					depth--;
+				}
 			case '"':
 			case '\'':
 				return new JValue.JString(string(), file, at);
@@ -220,8 +230,12 @@ public final class Json5 {
 			if (digits == pos) {
 				throw error("bad hex number");
 			}
-			double v = Long.parseLong(text.substring(digits, pos), 16);
-			return negative ? -v : v;
+			try {
+				double v = Long.parseLong(text.substring(digits, pos), 16);
+				return negative ? -v : v;
+			} catch (NumberFormatException e) {
+				throw error("bad hex number");
+			}
 		}
 		while (pos < text.length()) {
 			char c = text.charAt(pos);

@@ -63,8 +63,8 @@ public final class ConfigHub {
 			return PackDefaults.NONE;
 		}
 		try {
-			return PackDefaults.read(Json5.parse(Files.readString(file, StandardCharsets.UTF_8), "config/cakeconfighub/pack-defaults.json5"), problems);
-		} catch (Exception e) {
+			return PackDefaults.read(Json5.parse(ConfigFile.readText(file), "config/cakeconfighub/pack-defaults.json5"), problems);
+		} catch (Exception | StackOverflowError e) {
 			problems.add("config/cakeconfighub/pack-defaults.json5: " + e.getMessage());
 			return PackDefaults.NONE;
 		}
@@ -94,11 +94,11 @@ public final class ConfigHub {
 				return;  // no pack defaults: nothing to do, and nothing read
 			}
 			List<String> problems = new ArrayList<>();
-			PackDefaults defaults = PackDefaults.read(Json5.parse(Files.readString(file, StandardCharsets.UTF_8),
+			PackDefaults defaults = PackDefaults.read(Json5.parse(ConfigFile.readText(file),
 					"config/cakeconfighub/pack-defaults.json5"), problems);
 			Path recordPath = recordFile();
 			PackDefaults.Record record = PackDefaults.Record.read(
-					Files.isRegularFile(recordPath) ? Files.readString(recordPath, StandardCharsets.UTF_8) : null, problems);
+					Files.isRegularFile(recordPath) ? ConfigFile.readText(recordPath) : null, problems);
 			ConfigMaps.Loaded maps = loadMaps();
 			problems.addAll(maps.problems());
 			PackDefaults.Report rep = defaults.apply(maps.maps(), record, Services.PLATFORM.gameDir(),
@@ -118,7 +118,7 @@ public final class ConfigHub {
 			for (String p : problems) {
 				CakeConfighub.LOGGER.warn("CakeConfighub pack defaults: {}", p);
 			}
-		} catch (Exception e) {
+		} catch (Exception | StackOverflowError e) {
 			CakeConfighub.LOGGER.error("CakeConfighub pack defaults: not applied: {}", e.toString());
 		}
 	}
