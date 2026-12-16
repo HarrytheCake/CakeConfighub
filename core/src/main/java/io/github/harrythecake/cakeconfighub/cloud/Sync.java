@@ -67,9 +67,9 @@ public final class Sync {
 	/**
 	 * @param favorite the profile ticked by default (this PC's favorite in CakeConfighub, the one it joins), or null
 	 */
-	public static Report run(HttpCloud cloud, Api.Limits limits, LocalProfiles local, SyncState state, Clock clock, String favorite)
+	public static Report run(CloudConnection cloud, Api.Limits limits, LocalProfiles local, SyncState state, Clock clock, String favorite)
 			throws CloudException {
-		HttpCloud.Slots slots = cloud.profiles();
+		CloudConnection.Slots slots = cloud.profiles();
 		List<String> localNames;
 		try {
 			localNames = local.names();
@@ -92,7 +92,7 @@ public final class Sync {
 		// 2. unticked here: deleted from the server
 		List<String> deleted = new ArrayList<>();
 		Set<Integer> freed = new HashSet<>();
-		for (HttpCloud.Slot s : slots.profiles()) {
+		for (CloudConnection.Slot s : slots.profiles()) {
 			String here = localNames.stream().filter(n -> n.equalsIgnoreCase(s.name())).findFirst().orElse(s.name());
 			if (Boolean.FALSE.equals(state.tick(here))) {
 				deleteSlot(cloud, s);
@@ -109,14 +109,14 @@ public final class Sync {
 				names.add(n);
 			}
 		}
-		for (HttpCloud.Slot s : slots.profiles()) {
+		for (CloudConnection.Slot s : slots.profiles()) {
 			if (!freed.contains(s.slot()) && names.stream().noneMatch(n -> n.equalsIgnoreCase(s.name()))) {
 				names.add(s.name());
 			}
 		}
 
 		Set<Integer> taken = new HashSet<>();
-		for (HttpCloud.Slot s : slots.profiles()) {
+		for (CloudConnection.Slot s : slots.profiles()) {
 			if (!freed.contains(s.slot())) {
 				taken.add(s.slot());
 			}
@@ -124,14 +124,14 @@ public final class Sync {
 		List<ProfileResult> results = new ArrayList<>();
 		List<String> noRoom = new ArrayList<>();
 		for (String name : names) {
-			HttpCloud.Slot s = find(slots, name);
+			CloudConnection.Slot s = find(slots, name);
 			if (s != null && !freed.contains(s.slot())) {
 				results.add(syncOne(cloud, limits, local, state, name, s.slot(), true, 0));
 				continue;
 			}
 			// not on the server yet: a free slot, or the one the player chose to replace
 			int choice = state.replaceSlot(name);
-			HttpCloud.Slot victim = choice >= 1 && choice <= slots.max() && !freed.contains(choice) ? slots.bySlot(choice) : null;
+			CloudConnection.Slot victim = choice >= 1 && choice <= slots.max() && !freed.contains(choice) ? slots.bySlot(choice) : null;
 			int slot;
 			if (victim != null && !victim.name().equalsIgnoreCase(name)) {
 				slot = choice;
@@ -172,7 +172,7 @@ public final class Sync {
 	}
 
 	/** Should this local profile sync? The player's tick; without one, yes if it is the favorite or already on the server. */
-	public static boolean wanted(String name, HttpCloud.Slots slots, SyncState state, String favorite) {
+	public static boolean wanted(String name, CloudConnection.Slots slots, SyncState state, String favorite) {
 		Boolean t = state.tick(name);
 		if (t != null) {
 			return t;
@@ -181,14 +181,14 @@ public final class Sync {
 	}
 
 	/** The server's slot holding this name, whatever its case (CakeConfighub's names ignore case, as Windows does). */
-	static HttpCloud.Slot find(HttpCloud.Slots slots, String name) {
+	static CloudConnection.Slot find(CloudConnection.Slots slots, String name) {
 		return slots.profiles().stream().filter(s -> s.name().equalsIgnoreCase(name)).findFirst().orElse(null);
 	}
 
-	private static void deleteSlot(HttpCloud cloud, HttpCloud.Slot s) throws CloudException {
+	private static void deleteSlot(CloudConnection cloud, CloudConnection.Slot s) throws CloudException {
 		long base = s.version();
 		for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
-			HttpCloud.Write w = cloud.delete(s.slot(), base);
+			CloudConnection.Write w = cloud.delete(s.slot(), base);
 			if (w.done()) {
 				return;
 			}
@@ -204,11 +204,11 @@ public final class Sync {
 	 * @param onServer      the slot holds this profile (read it first)
 	 * @param overwriteBase the version of another profile in the slot that this one replaces (0 = slot empty)
 	 */
-	private static ProfileResult syncOne(HttpCloud cloud, Api.Limits limits, LocalProfiles local, SyncState state, String name, int slot,
+	private static ProfileResult syncOne(CloudConnection cloud, Api.Limits limits, LocalProfiles local, SyncState state, String name, int slot,
 			boolean onServer, long overwriteBase) throws CloudException {
 		boolean readFirst = onServer;
 		for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
-			HttpCloud.Download doc = readFirst ? cloud.download(slot, limits.profileBytes()) : null;
+			CloudConnection.Download doc = readFirst ? cloud.download(slot, limits.profileBytes()) : null;
 			if (doc != null && !doc.name().equalsIgnoreCase(name)) {
 				throw new CloudException(CloudException.Reason.CONFLICT, 409, name + ": slot " + slot + " holds another profile now", null);
 			}
@@ -239,7 +239,7 @@ public final class Sync {
 							throw new CloudException(CloudException.Reason.TOO_LARGE, -1, name + ": " + json.length + " bytes, the server takes "
 									+ limits.profileBytes(), null);
 						}
-						HttpCloud.Write put = cloud.upload(slot, base, serverName, Gzip.pack(json));
+						CloudConnection.Write put = cloud.upload(slot, base, serverName, Gzip.pack(json));
 						if (!put.done() && put.takenBy() != 0) {
 							throw new CloudException(CloudException.Reason.CONFLICT, -1, name + ": the server has this name in slot " + put.takenBy(), null);
 						}

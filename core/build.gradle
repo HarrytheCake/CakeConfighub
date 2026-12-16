@@ -2,6 +2,18 @@ plugins {
 	id 'cake-core'
 }
 
+// The core-only jar is not distributed. Its tests exercise the real development transport.
+sourceSets.main.java.srcDir('src/dev/java')
+
+// Core tests also read archived maps and translation keys directly from the source tree.
+tasks.named('test', Test) {
+	rootProject.rootDir.listFiles().findAll { new File(it, 'version.properties').isFile() }.each { versionDir ->
+		inputs.files(fileTree(versionDir) {
+			include 'version.properties', 'common/src/main/java/**/*.java', '*/src/main/resources/assets/cakeconfighub/configmaps/**'
+		}).withPropertyName("sources-${versionDir.name}").withPathSensitivity(PathSensitivity.RELATIVE)
+	}
+}
+
 // Optional integration tests run a local CakeCloud server. Only build and execute
 // explicitly selected source, never a neighbouring checkout or a leftover binary.
 def serverDir = providers.gradleProperty('cakecloud_server_dir').orNull

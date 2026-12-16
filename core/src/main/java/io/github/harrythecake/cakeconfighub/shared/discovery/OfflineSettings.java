@@ -131,6 +131,8 @@ public final class OfflineSettings {
 				aliases.putAll(m.keyAliases);
 			}
 		}
+		// An older importing instance uses its own vanilla maps and doesn't know the newer binding name.
+		aliases.putIfAbsent("key.otherPlayers", "key.socialInteractions");
 		Set<String> ledByMaps = CrossMod.keysLedByMaps(MapSettings.modsOf(specs));
 		boolean amecs = !scan.found() || scan.incomplete() || scan.has(AMECS_IDS);
 		return read(game, specs, aliases, ledByMaps, scan, amecs, problems);

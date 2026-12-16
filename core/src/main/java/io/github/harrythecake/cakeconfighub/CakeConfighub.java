@@ -16,7 +16,7 @@ public final class CakeConfighub {
 	 * and pack defaults (title screen), plus the key and commands when it starts in a world; "world": only the key and
 	 * commands; "list": read-only look at the real hub (writes nothing, so it can run in a real instance).
 	 */
-	public static final String SELF_TEST_MODE = System.getProperty("cakeconfighub.selftest", "");
+	public static final String SELF_TEST_MODE = BuildFeatures.DEVELOPMENT ? System.getProperty("cakeconfighub.selftest", "") : "";
 	/** "shared": the shared settings' two-run self-test (1.20.4 SharedSelfTest), phase from -Dcakeconfighub.sharedPhase=A|B. */
 	public static final boolean SHARED_SELF_TEST = SELF_TEST_MODE.equals("shared");
 	/** "ui": the redesigned pages' walk-through with screenshots (1.20.4 UiSelfTest; needs -Dcakeconfighub.sharedDir). */

@@ -27,20 +27,22 @@ public final class EarlyStart {
 		}
 		ranAt = point;
 		CakeConfighub.LOGGER.info("CakeConfighub early start: {}", point);
-		if (CakeConfighub.SELF_TEST_FILES) {
-			try {
-				// the self-test's made-up map, file and pack defaults, so it can check this run and the hub screen
-				HubSelfTestFiles.write(Services.PLATFORM.configDir());
-			} catch (Exception e) {
-				CakeConfighub.LOGGER.warn("CakeConfighub self-test: hub files not written: {}", e.toString());
+		if (BuildFeatures.DEVELOPMENT) {
+			if (CakeConfighub.SELF_TEST_FILES) {
+				try {
+					// the self-test's made-up map, file and pack defaults, so it can check this run and the hub screen
+					HubSelfTestFiles.write(Services.PLATFORM.configDir());
+				} catch (Exception e) {
+					CakeConfighub.LOGGER.warn("CakeConfighub self-test: hub files not written: {}", e.toString());
+				}
 			}
-		}
-		if (io.github.harrythecake.cakeconfighub.shared.HostileSelfTestFiles.wanted()) {
-			try {
-				// the shared self-test's phase C: a nested and a too-big profile in the scratch Cake folder
-				io.github.harrythecake.cakeconfighub.shared.HostileSelfTestFiles.write();
-			} catch (Exception e) {
-				CakeConfighub.LOGGER.warn("CakeConfighub shared self-test: phase C files not written: {}", e.toString());
+			if (io.github.harrythecake.cakeconfighub.shared.HostileSelfTestFiles.wanted()) {
+				try {
+					// the shared self-test's phase C: a nested and a too-big profile in the scratch Cake folder
+					io.github.harrythecake.cakeconfighub.shared.HostileSelfTestFiles.write();
+				} catch (Exception e) {
+					CakeConfighub.LOGGER.warn("CakeConfighub shared self-test: phase C files not written: {}", e.toString());
+				}
 			}
 		}
 		try {

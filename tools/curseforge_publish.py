@@ -20,20 +20,36 @@ except ModuleNotFoundError:
     import tomli as tomllib  # Python 3.10
 
 
-TARGETS = {
-    f'{loader.lower()}-{mc}': (loader, mc)
-    for loader, versions in {
-        'Fabric': ('1.20.1', '1.20.4', '1.21.1', '1.21.11', '26.1.2'),
-        'Forge': ('1.20.1',),
-        'NeoForge': ('1.20.4', '1.21.1', '26.1.2'),
-    }.items() for mc in versions
-}
+def targets(active):
+    result = {}
+    for mc, loaders in active.items():
+        if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', mc) or not isinstance(loaders, list) or not loaders:
+            raise ValueError(f'Invalid target: {mc}')
+        for loader in loaders:
+            key = f'{loader.lower()}-{mc}'
+            if loader not in ('Fabric', 'Forge', 'NeoForge') or key in result:
+                raise ValueError(f'Unknown or duplicate target: {key}')
+            result[key] = loader, mc
+    if 'fabric-1.20.4' not in result:
+        raise ValueError('Missing Fabric 1.20.4 for the pack alias')
+    return result
+
+
+MANIFEST = json.loads((Path(__file__).resolve().parents[1] / 'targets.json').read_text(encoding='utf-8'))
+TARGETS = targets(MANIFEST['active'])
 
 
 def validate(jar, version, loader, mc):
     with zipfile.ZipFile(jar) as z:
         if z.testzip() or not z.read('LICENSE_cakeconfighub').lstrip().startswith(b'Apache License'):
             raise ValueError(f'{jar.name}: damaged jar or missing Apache licence')
+        # A dangling reference after excluding a development class also makes the jar unsafe to ship.
+        for name in z.namelist():
+            if name.endswith('.class'):
+                code = z.read(name)
+                if any(marker in code for marker in (b'SelfTest', b'cakeconfighub.selftest', b'/cloud/HttpCloud',
+                                                     b'/CloudGlue', b'java/net/http/')):
+                    raise ValueError(f'{jar.name}: development code in {name}')
         if loader == 'Fabric':
             data = json.loads(z.read('fabric.mod.json'))
             mod = (data['id'], data['version'], data['depends']['minecraft'], data['environment'])
@@ -45,7 +61,9 @@ def validate(jar, version, loader, mc):
             info = data['mods'][0]
             valid = (info['modId'] == 'cakeconfighub' and info['version'] == version
                      and deps[loader.lower()]['side'] == 'CLIENT'
-                     and deps['minecraft']['versionRange'].startswith(f'[{mc},'))
+                     and deps['minecraft']['side'] == 'CLIENT'
+                     and (deps['minecraft']['versionRange'] == f'[{mc}]'
+                          or deps['minecraft']['versionRange'].startswith(f'[{mc},')))
         if not valid or data['license'] != 'Apache-2.0':
             raise ValueError(f'{jar.name}: wrong mod, version, loader, Minecraft target or licence')
 

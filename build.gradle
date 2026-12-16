@@ -9,9 +9,30 @@ evaluationDependsOnChildren()
 
 def shipped = subprojects.findAll { it.name in ['fabric', 'neoforge', 'forge'] && (it.findProperty('cake_ship') ?: 'true').toString() == 'true' }
 
+// The dev client runs from classes. Release jars must contain neither test hooks nor a configurable network transport.
+def development = providers.gradleProperty('cake.development').getOrElse('false').toBoolean() ||
+		gradle.startParameter.taskNames.any { it.tokenize(':').last() == 'runClient' }
+subprojects.each { part ->
+	part.pluginManager.withPlugin('cake-base') {
+		if (part.property('mod_id') != 'cakeconfighub') return
+		part.sourceSets.main.java.srcDir(new File(part.mod_dir, "core/src/${development ? 'dev' : 'release'}/java"))
+		if (!development) {
+			part.tasks.named('jar', Jar) {
+				exclude '**/*SelfTest*.class', '**/cloud/HttpCloud*.class', '**/CloudGlue*.class'
+			}
+		}
+	}
+}
+
 def collect = tasks.register('collectJars') {
 	group = 'build'
 	description = 'Copies every loader jar into build/libs.'
+	if (development) {
+		doFirst {
+			throw new GradleException('Development classes cannot be collected for release. Run build without cake.development or runClient.')
+		}
+		return
+	}
 	def outDir = layout.buildDirectory.dir('libs')
 	def jars = shipped.collect { p -> p.tasks.findByName('remapJar') ?: p.tasks.findByName('reobfJar') ?: p.tasks.named('jar').get() }
 	dependsOn jars

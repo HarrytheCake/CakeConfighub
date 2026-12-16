@@ -171,8 +171,8 @@ public final class CloudService {
 	}
 
 	/** Asks the server what it offers (sign-in methods, limits): for the screen after the player pressed Check / Sign in. */
-	public synchronized HttpCloud.Hello hello() throws CloudException {
-		return new HttpCloud(config().server, null).hello();
+	public synchronized CloudConnection.Hello hello() throws CloudException {
+		return CloudConnection.open(config().server, null).hello();
 	}
 
 	/** Sign in with Minecraft: challenge → Mojang's joinServer → the server checks with Mojang → this PC's token. */
@@ -183,13 +183,13 @@ public final class CloudService {
 			return Message.error("cakeconfighub.cloud.error.no_session");
 		}
 		try {
-			HttpCloud cloud = new HttpCloud(c.server, null);
-			HttpCloud.Hello h = cloud.hello();
+			CloudConnection cloud = CloudConnection.open(c.server, null);
+			CloudConnection.Hello h = cloud.hello();
 			if (!h.mojang()) {
 				return Message.error("cakeconfighub.cloud.error.signin_off");
 			}
 			String device = deviceId();
-			HttpCloud.Challenge ch = cloud.challenge(device);
+			CloudConnection.Challenge ch = cloud.challenge(device);
 			try {
 				session.joinServer(ch.serverId());
 			} catch (Exception e) {
@@ -211,7 +211,7 @@ public final class CloudService {
 			return Message.error("cakeconfighub.cloud.error.bad_code");
 		}
 		try {
-			HttpCloud cloud = new HttpCloud(c.server, null);
+			CloudConnection cloud = CloudConnection.open(c.server, null);
 			if (!cloud.hello().pairing()) {
 				return Message.error("cakeconfighub.cloud.error.signin_off");
 			}
@@ -223,12 +223,12 @@ public final class CloudService {
 		}
 	}
 
-	private Message signedIn(CloudConfig c, HttpCloud cloud, HttpCloud.SignedIn s) throws IOException {
+	private Message signedIn(CloudConfig c, CloudConnection cloud, CloudConnection.SignedIn s) throws IOException {
 		save(c, cloud, s);
 		return Message.ok("cakeconfighub.cloud.signin.done", c.label.isEmpty() ? "?" : c.label);
 	}
 
-	private void save(CloudConfig c, HttpCloud cloud, HttpCloud.SignedIn s) throws IOException {
+	private void save(CloudConfig c, CloudConnection cloud, CloudConnection.SignedIn s) throws IOException {
 		c.token = s.token();
 		c.account = s.account();
 		c.label = Api.cleanText(s.label(), Api.MAX_SHOWN);
@@ -251,11 +251,11 @@ public final class CloudService {
 			return Message.error("cakeconfighub.cloud.error.signed_in");
 		}
 		try {
-			HttpCloud cloud = new HttpCloud(c.server, null);
+			CloudConnection cloud = CloudConnection.open(c.server, null);
 			if (!cloud.hello().keys()) {
 				return Message.error("cakeconfighub.cloud.error.signin_off");
 			}
-			HttpCloud.KeySignedIn k = cloud.createAccount(deviceId());
+			CloudConnection.KeySignedIn k = cloud.createAccount(deviceId());
 			save(c, cloud, k.signedIn());
 			c.key = Api.formatKey(k.key());
 			c.keySet = k.keySet();
@@ -286,11 +286,11 @@ public final class CloudService {
 		}
 		CloudConfig c = config();
 		try {
-			HttpCloud cloud = new HttpCloud(c.server, null);
+			CloudConnection cloud = CloudConnection.open(c.server, null);
 			if (!cloud.hello().keys()) {
 				return Message.error("cakeconfighub.cloud.error.signin_off");
 			}
-			HttpCloud.KeySignedIn k;
+			CloudConnection.KeySignedIn k;
 			try {
 				k = cloud.signinKey(norm, deviceId());
 			} catch (CloudException e) {
@@ -338,7 +338,7 @@ public final class CloudService {
 			return Message.error("cakeconfighub.cloud.error.not_paired");
 		}
 		try {
-			HttpCloud.NewKey k = new HttpCloud(c.server, c.token).newKey();
+			CloudConnection.NewKey k = CloudConnection.open(c.server, c.token).newKey();
 			c.key = Api.formatKey(k.key());
 			c.keySet = k.keySet();
 			c.save(paths.cloudDir());
@@ -353,7 +353,7 @@ public final class CloudService {
 	// ---- share links: the owner's side ----
 
 	/** The server's share links of this account (a press: one call), or the error. */
-	public record SharesAnswer(Message error, List<HttpCloud.Share> shares) {
+	public record SharesAnswer(Message error, List<CloudConnection.Share> shares) {
 	}
 
 	public synchronized SharesAnswer shares() {
@@ -362,7 +362,7 @@ public final class CloudService {
 			return new SharesAnswer(Message.error("cakeconfighub.cloud.error.not_paired"), List.of());
 		}
 		try {
-			return new SharesAnswer(null, new HttpCloud(c.server, c.token).shares());
+			return new SharesAnswer(null, CloudConnection.open(c.server, c.token).shares());
 		} catch (CloudException e) {
 			return new SharesAnswer(fail(e), List.of());
 		}
@@ -382,7 +382,7 @@ public final class CloudService {
 			return Message.error("cakeconfighub.cloud.share.not_synced", name);
 		}
 		try {
-			HttpCloud.Share sh = new HttpCloud(c.server, c.token).share(e.slot());
+			CloudConnection.Share sh = CloudConnection.open(c.server, c.token).share(e.slot());
 			return Message.ok("cakeconfighub.cloud.share.made", sh.name()).withCopy(sh.url());
 		} catch (CloudException ex) {
 			if (ex.reason == CloudException.Reason.PROTOCOL && ex.status == 404) {
@@ -398,12 +398,12 @@ public final class CloudService {
 		if (a.error() != null) {
 			return a.error();
 		}
-		HttpCloud.Share sh = a.shares().stream().filter(x -> x.name().equalsIgnoreCase(name)).findFirst().orElse(null);
+		CloudConnection.Share sh = a.shares().stream().filter(x -> x.name().equalsIgnoreCase(name)).findFirst().orElse(null);
 		if (sh == null) {
 			return Message.error("cakeconfighub.cloud.share.none", name);
 		}
 		try {
-			new HttpCloud(config().server, config().token).revokeShare(sh.id());
+			CloudConnection.open(config().server, config().token).revokeShare(sh.id());
 			return Message.ok("cakeconfighub.cloud.share.stopped", sh.name());
 		} catch (CloudException e) {
 			return fail(e);
@@ -429,7 +429,7 @@ public final class CloudService {
 			return Message.error("cakeconfighub.cloud.error.bad_share");
 		}
 		try {
-			HttpCloud.Download d = new HttpCloud(server.toString(), null).shared(code, Api.MAX_PROFILE);
+			CloudConnection.Download d = CloudConnection.open(server.toString(), null).shared(code, Api.MAX_PROFILE);
 			if (d == null) {
 				return Message.error("cakeconfighub.cloud.shared.gone");
 			}
@@ -485,7 +485,7 @@ public final class CloudService {
 		boolean[] changed = {false};
 		int[] pulled = {0};
 		try {
-			HttpCloud.Download d = new HttpCloud(link.server(), null).shared(link.code(), Api.MAX_PROFILE);
+			CloudConnection.Download d = CloudConnection.open(link.server(), null).shared(link.code(), Api.MAX_PROFILE);
 			if (d == null) {
 				return Message.error("cakeconfighub.cloud.shared.ended", profile);
 			}
@@ -549,7 +549,7 @@ public final class CloudService {
 	}
 
 	/** A shared profile's JSON, checked to be a profile this CakeConfighub can read. */
-	private static Map<String, Object> parseShared(HttpCloud.Download d) throws CloudException {
+	private static Map<String, Object> parseShared(CloudConnection.Download d) throws CloudException {
 		Map<String, Object> there;
 		try {
 			there = Json.parseObject(new String(d.json(), java.nio.charset.StandardCharsets.UTF_8), "shared profile");
@@ -585,7 +585,7 @@ public final class CloudService {
 		}
 		boolean told = true;
 		try {
-			new HttpCloud(c.server, c.token).unpair();
+			CloudConnection.open(c.server, c.token).unpair();
 		} catch (CloudException e) {
 			told = e.reason == CloudException.Reason.UNAUTHORIZED;
 		}
@@ -610,7 +610,7 @@ public final class CloudService {
 			throw new CloudException(CloudException.Reason.NOT_PAIRED, "not signed in");
 		}
 		try {
-			return new HttpCloud(c.server, c.token).webLink();
+			return CloudConnection.open(c.server, c.token).webLink();
 		} catch (CloudException e) {
 			forgetIfRefused(e);
 			throw e;
@@ -624,7 +624,7 @@ public final class CloudService {
 			return Message.error("cakeconfighub.cloud.error.not_paired");
 		}
 		try {
-			new HttpCloud(c.server, c.token).deleteAccount();
+			CloudConnection.open(c.server, c.token).deleteAccount();
 		} catch (CloudException e) {
 			return fail(e);
 		}
@@ -712,7 +712,7 @@ public final class CloudService {
 			return local(e);
 		}
 		try {
-			HttpCloud cloud = new HttpCloud(c.server, c.token);
+			CloudConnection cloud = CloudConnection.open(c.server, c.token);
 			Api.Limits limits = cloud.hello().limits();
 			Sync.Report r = Sync.run(cloud, limits, local, state, clock, favorite.get());
 			changed = r.changedHere();

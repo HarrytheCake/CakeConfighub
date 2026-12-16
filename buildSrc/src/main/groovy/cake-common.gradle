@@ -25,5 +25,12 @@ dependencies {
 	annotationProcessor "io.github.llamalad7:mixinextras-common:${project.property('mixinextras_version')}"
 }
 
+// ModDevGradle adds Minecraft and Brigadier to main only. Parse with the exact same game libraries in tests.
+sourceSets.test {
+	java.srcDir(new File(project.mod_dir, 'common-test/src/test/java'))
+	compileClasspath += sourceSets.main.compileClasspath
+	runtimeClasspath += sourceSets.main.compileClasspath
+}
+
 // the common jar is never shipped
 tasks.named('jar', Jar) { archiveClassifier = 'common-only' }

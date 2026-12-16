@@ -358,6 +358,17 @@ class SharedChatTest {
 	}
 
 	@Test
+	void unknownCommandsDoNotEchoCloudArgumentsToChat() {
+		for (String command : List.of("private-value", "https://example.invalid/#private-value",
+				"cloud key private-value", "cloud key new private-value",
+				"cloud shared add https://example.invalid/#private-value", "cluod pair private-value")) {
+			assertEquals(0, SharedChat.unknown(command, this::say));
+			assertEquals("cakeconfighub.chat.unknown", last().key());
+			assertFalse(last().toString().contains("private-value"));
+		}
+	}
+
+	@Test
 	void confirmsExpireAndStayFew() {
 		Instant[] now = {Instant.parse("2026-12-09T10:00:00Z")};
 		SharedChat.Confirms c = new SharedChat.Confirms(new Random(1), () -> now[0]);

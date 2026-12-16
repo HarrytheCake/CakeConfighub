@@ -36,7 +36,10 @@ class PublisherTest(unittest.TestCase):
         response.read.return_value = json.dumps(value).encode()
 
     def test_loader_tags_and_optional_dependencies(self):
-        self.assertEqual(9, len(self.plan))
+        self.assertNotIn('fabric-1.21.11', self.plan)
+        self.assertNotIn('neoforge-1.21.11', self.plan)
+        self.assertIn('forge-1.20.1', self.plan)
+        self.assertIn('fabric-1.20.4', self.plan)
         for target, fields in self.plan.items():
             loader, mc = cf.TARGETS[target]
             self.assertEqual([mc, loader, 'Client'], fields['gameVersionNames'])
@@ -47,6 +50,28 @@ class PublisherTest(unittest.TestCase):
                 self.assertEqual({'optionalDependency'}, {d['type'] for d in deps})
             else:
                 self.assertNotIn('relations', fields)
+
+    def test_invalid_release_targets_are_rejected(self):
+        for invalid in ({}, {'1.20.4': ['Fabric', 'Fabric']}, {'1.20.4': ['Fabric', 'Other']},
+                        {'1.20.4': ['Fabric'], '26.2': []}, {'1.20.4': ['Fabric'], '../26': ['Fabric']}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                cf.targets(invalid)
+
+    def test_staging_excludes_stale_jar_and_alias_is_not_an_upload(self):
+        for target in [*self.plan, 'fabric-1.21.11']:
+            (self.root / f'cakeconfighub-{target}-1.0.jar').write_bytes(self.jar.read_bytes())
+        alias = self.root / 'cakeconfighub-1.0.jar'
+        alias.write_bytes(self.jar.read_bytes())
+        stage = self.root / 'release'
+        output = self.root / 'matrix'
+        os.environ['GITHUB_OUTPUT'] = str(output)
+        with patch.object(cf, 'validate'), contextlib.redirect_stdout(io.StringIO()), \
+                patch('sys.argv', ['publisher', '1.0', '--jars', str(self.root), '--stage', str(stage)]):
+            cf.main()
+        self.assertEqual({p.name for p in stage.iterdir()},
+                         {f'cakeconfighub-{t}-1.0.jar' for t in self.plan} | {alias.name})
+        self.assertEqual(list(self.plan), json.loads(output.read_text().removeprefix('targets=')))
+        self.conn.request.assert_not_called()
 
     def test_token_check_does_not_require_unique_numeric_ids(self):
         self.response([{'name': '1.20.4', 'id': '123'}, {'name': '1.20.4', 'id': 456}])
@@ -60,6 +85,16 @@ class PublisherTest(unittest.TestCase):
         with patch('sys.argv', ['publisher', '--check-api']), self.assertRaisesRegex(SystemExit, 'Invalid CurseForge version list'):
             cf.main()
 
+    def test_reject_development_hooks_and_network_transport_before_upload(self):
+        for marker in (b'UiSelfTest', b'cakeconfighub.selftest', b'/cloud/HttpCloud', b'/CloudGlue', b'java/net/http/HttpClient'):
+            with self.subTest(marker=marker):
+                with ZipFile(self.jar, 'w') as archive:
+                    archive.writestr('LICENSE_cakeconfighub', 'Apache License')
+                    archive.writestr('Example.class', marker)
+                with self.assertRaisesRegex(ValueError, 'development code'):
+                    cf.validate(self.jar, '1.0', 'Fabric', '1.20.4')
+        self.conn.request.assert_not_called()
+
     def test_wrong_licence_rejected(self):
         with ZipFile(self.jar, 'w') as archive:
             archive.writestr('LICENSE_cakeconfighub', 'Apache License')
@@ -69,6 +104,26 @@ class PublisherTest(unittest.TestCase):
             }))
         with self.assertRaisesRegex(ValueError, 'licence'):
             cf.validate(self.jar, '1.0', 'Fabric', '1.20.4')
+
+    def test_exact_neoforge_minecraft_version(self):
+        with ZipFile(self.jar, 'w') as archive:
+            archive.writestr('LICENSE_cakeconfighub', 'Apache License')
+            archive.writestr('META-INF/neoforge.mods.toml', '''
+license = "Apache-2.0"
+[[mods]]
+modId = "cakeconfighub"
+version = "1.0"
+[[dependencies.cakeconfighub]]
+modId = "neoforge"
+side = "CLIENT"
+[[dependencies.cakeconfighub]]
+modId = "minecraft"
+side = "CLIENT"
+versionRange = "[26.2]"
+''')
+        cf.validate(self.jar, '1.0', 'NeoForge', '26.2')
+        with self.assertRaisesRegex(ValueError, 'Minecraft'):
+            cf.validate(self.jar, '1.0', 'NeoForge', '26.3')
 
     def test_mismatched_alias_rejected(self):
         (self.root / 'cakeconfighub-1.0.jar').write_bytes(b'different')

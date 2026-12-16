@@ -11,6 +11,7 @@ bin/
 *.iml
 # logs and config the tests create
 /logs/
+/*/common/logs/
 /config/
 .eclipse/
 # Local handover notes

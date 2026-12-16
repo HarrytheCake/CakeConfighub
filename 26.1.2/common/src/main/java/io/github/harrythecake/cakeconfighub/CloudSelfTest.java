@@ -243,7 +243,7 @@ final class CloudSelfTest {
 				CloudService.Message m = Cloud.last();
 				check("cloud sync", m != null && m.ok() && m.key().endsWith("sync.done"), m);
 				check("Tech packs on the server", Cloud.service().overview().profiles().stream().anyMatch(p -> p.name().equals(TECH) && p.slot() > 0), "");
-				check("the answer came to chat", chat.stream().anyMatch(c -> c.getString().startsWith(CloudGlue.text(m).getString())), chat.size());
+				check("the answer came to chat", chat.stream().anyMatch(c -> c.getString().startsWith(CloudScreens.text(m).getString())), chat.size());
 				run("cakeconfighub cloud signout");
 				awaitPress();
 			}

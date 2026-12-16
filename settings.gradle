@@ -1,7 +1,4 @@
-// Cake multiloader kit. Finds the Minecraft version folders (<mc>/version.properties) and their
-// common / fabric / neoforge / forge parts. Build only some versions: ./gradlew build -Pcake.versions=1.21.1,26.1.2
-// Several mods in one build: gradle.properties cake_mods=a,b,c; each folder a/, b/, c/ is laid out like a
-// one-mod build (core/ + <mc>/<part>) and has its own gradle.properties (mod_id, mod_name, …).
+// Archived version folders remain available for shared-settings compatibility tests.
 pluginManagement {
 	repositories {
 		gradlePluginPortal()
@@ -27,6 +24,26 @@ modDirs.each { File modDir ->
 	if (new File(modDir, 'core').isDirectory()) {
 		include "${prefix}:core"
 	}
+	File manifest = new File(modDir, 'targets.json')
+	if (modDir == rootDir || manifest.isFile()) {
+		def active = new groovy.json.JsonSlurper().parse(manifest).active
+		def unavailable = only - active.keySet()
+		if (!mods && unavailable) {
+			throw new GradleException("Unknown or paused Minecraft version(s): ${unavailable}")
+		}
+		active.each { mc, loaders ->
+			if (!only || only.contains(mc)) {
+				(['common'] + loaders*.toLowerCase(Locale.ROOT)).each { part ->
+					if (!new File(modDir, "${mc}/${part}/build.gradle").isFile()) {
+						throw new GradleException("Missing build for ${mc}/${part}")
+					}
+					include "${prefix}:${mc}:${part}"
+				}
+			}
+		}
+		return
+	}
+	// Other mods in a kit build need not supply a target manifest.
 	modDir.listFiles().findAll { it.isDirectory() && new File(it, 'version.properties').exists() }
 			.sort { it.name }
 			.each { dir ->

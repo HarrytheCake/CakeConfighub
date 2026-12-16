@@ -1276,7 +1276,7 @@ public final class SharedSettingsScreen extends Screen implements SettingTreeLis
 			cloudCodeText = "";
 			cloudKeyText = "";
 		}
-		Component kept = CloudGlue.text(m);
+		Component kept = CloudScreens.text(m);
 		refresh();
 		say(kept, m.ok() ? 0xFF80FF80 : 0xFFFF8080);
 		if (minecraft != null && minecraft.screen == this) {

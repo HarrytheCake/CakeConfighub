@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * option, never rename it).
  */
 class VanillaMapsTest {
-	/** Options a version doesn't have (checked against each version's Options.processOptions, 2026-12-03). */
+	/** Mapped preferences removed from or not yet present in each version's Options. */
 	private static final Set<String> NEW_IN_1_21_11 = Set.of("minecraft:invertXMouse", "minecraft:rotateWithMinecart", "minecraft:saveChatDrafts",
 			"minecraft:vignette");
 	private static final Map<String, Set<String>> MISSING = Map.of(
@@ -35,7 +35,10 @@ class VanillaMapsTest {
 			"1.20.4", union(NEW_IN_1_21_11, Set.of("minecraft:menuBackgroundBlurriness", "minecraft:japaneseGlyphVariants")),
 			"1.21.1", NEW_IN_1_21_11,
 			"1.21.11", Set.of("minecraft:graphicsMode"),
-			"26.1.2", Set.of("minecraft:graphicsMode"));
+			"26.1.2", Set.of("minecraft:graphicsMode"),
+			"26.2", Set.of("minecraft:graphicsMode", "minecraft:touchscreen"),
+			"26.3", Set.of("minecraft:graphicsMode", "minecraft:touchscreen", "minecraft:rawMouseInput"),
+			"26.4", Set.of("minecraft:graphicsMode", "minecraft:touchscreen", "minecraft:rawMouseInput"));
 
 	private static Set<String> union(Set<String> a, Set<String> b) {
 		Set<String> out = new TreeSet<>(a);
@@ -62,9 +65,16 @@ class VanillaMapsTest {
 				List<MapSettings.Spec> specs = MapSettings.specs(loaded.maps(), id -> true, id -> mc, problems);
 				assertEquals(List.of(), problems, mc);
 				assertFalse(specs.isEmpty(), mc + ": its own maps match its version");
-				String other = mc.equals("1.20.4") ? "1.21.1" : "1.20.4";
-				assertTrue(MapSettings.specs(loaded.maps(), id -> true, id -> other, new ArrayList<>()).isEmpty(),
-						mc + ": its maps don't match " + other);
+				assertEquals(Set.of("minecraft", "minecraft-shared"), loaded.maps().keySet());
+				if (mc.equals("26.4")) {
+					assertEquals("key.socialInteractions", loaded.maps().get("minecraft-shared").keyAliases.get("key.otherPlayers"));
+				}
+				loaded.maps().forEach((id, map) -> {
+					for (String candidate : MISSING.keySet()) {
+						assertEquals(mc.equals(candidate), map.versions.contains(candidate),
+								mc + "/" + id + " against Minecraft " + candidate);
+					}
+				});
 				out.put(mc, specs);
 			}
 		}
@@ -74,7 +84,7 @@ class VanillaMapsTest {
 	@Test
 	void everyVersionHasVanillaMapsThatParseAndMatchOnlyItself() throws IOException {
 		Map<String, List<MapSettings.Spec>> per = specsPerVersion();
-		assertTrue(per.keySet().containsAll(List.of("1.20.1", "1.20.4", "1.21.1", "1.21.11", "26.1.2")), "versions: " + per.keySet());
+		assertEquals(MISSING.keySet(), per.keySet(), "Review option differences for every version folder");
 	}
 
 	@Test
