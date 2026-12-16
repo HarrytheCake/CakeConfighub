@@ -1,19 +1,41 @@
 # CakeConfighub
 
-One screen for the UI and HUD options of many mods. CakeConfighub writes each value straight into that mod's own config file, changing only that value (comments, order and every other setting stay as they are), and asks the mod to use it at once where the mod allows it. Modpacks can also ship their own default values, which are applied at startup only while the player hasn't changed them.
+[![Build and tests on main](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml) · [Downloads](https://github.com/HarrytheCake/CakeConfighub/releases) · [Report a problem](https://github.com/HarrytheCake/CakeConfighub/issues)
 
-Part of the **Cake series**, HarrytheCake's client mods; it works in any modpack. Client only. Fabric supports Minecraft 1.20.1, 1.20.4, 1.21.1, 1.21.11 and 26.1.2; NeoForge supports 1.20.4, 1.21.1 and 26.1.2; Forge supports 1.20.1. Needs no other mod. Apache-2.0.
+Change HUD and interface settings for multiple mods on one screen. Share a profile between installations, or keep individual settings on this PC. CakeConfighub edits only the values you choose in each mod’s own file, preserving comments, order and unrelated settings.
+
+## Install on the client
+
+1. Choose **one jar** from [GitHub Releases](https://github.com/HarrytheCake/CakeConfighub/releases) matching both your Minecraft version and loader. For example, `cakeconfighub-fabric-1.20.4-0.2.0.jar` is for Fabric on 1.20.4. The short `cakeconfighub-0.2.0.jar` is the same file. Don’t install both.
+2. Put it in your client’s `mods/` folder. No server installation is needed. On Fabric, add **Fabric API** for the key binding and commands, and **Mod Menu** for the Configure button. Both are optional for pack defaults.
+3. Start Minecraft. In **Mod Menu** (Fabric) or **Mods** (Forge and NeoForge), select **CakeConfighub → Configure / Config**. You should see a list of mods with settings available to edit.
+
+## Compatibility and status
+
+Use the **GitHub** column to pick a download. **Development targets** are the builds requested by this checkout, not a release or a game-test result. Pausing a version leaves its old downloads available.
+
+<!-- AUTO:compatibility:start -->
+
+| Minecraft | Java | [GitHub 0.2.0](https://github.com/HarrytheCake/CakeConfighub/releases/tag/v0.2.0) | Development targets |
+| --- | ---: | --- | --- |
+| 26.4 | 25 | Not released | Fabric, NeoForge |
+| 26.3 | 25 | Not released | Fabric, NeoForge |
+| 26.2 | 25 | Not released | Fabric, NeoForge |
+| 26.1.2 | 25 | Fabric, NeoForge | Fabric, NeoForge |
+| 1.21.11 | 21 | Fabric | **Paused** |
+| 1.21.1 | 21 | Fabric, NeoForge | Fabric, NeoForge |
+| 1.20.4 | 17 | Fabric, NeoForge | Fabric, NeoForge |
+| 1.20.1 | 17 | Fabric, Forge | Fabric, Forge |
+
+<!-- AUTO:compatibility:end -->
+
+The badge above tracks builds and unit tests on `main`. The redesigned screens passed a [Fabric 1.20.4 dev-client UI check](AGENTS.md#targets). In-game verification of the other development builds is pending.
+
+**26.2–26.4 development builds:** These include Minecraft settings and key bindings. They can load maps supplied by mods and packs, but don’t bundle third-party maps from older versions. For 26.4, the build uses a NeoForge beta and a Mod Menu release candidate.
 
 ## For players
 
-Download **one** jar for your loader and Minecraft version from [GitHub Releases](https://github.com/HarrytheCake/CakeConfighub/releases), put it in the client's `mods/` folder and start the game. The short `cakeconfighub-<version>.jar` is a second copy of the Fabric 1.20.4 build. On Fabric, install Mod Menu for the Configure button or Fabric API for the key binding and commands.
-
-Open it from:
-
-- **Mod Menu** (Fabric): CakeConfighub → Configure.
-- **The mod list** (Forge or NeoForge): CakeConfighub → Config.
-- **A key**: "Open CakeConfighub" in Controls (not bound by default).
-- **`/cakeconfighub`** in chat (Fabric with Fabric API; Forge 1.20.1; NeoForge 1.21.1 and 26.1.2). It runs on your side and is never sent to the server. `/cakeconfighub reload` reads the config maps again, `/cakeconfighub help` lists the commands.
+You can also bind **Open CakeConfighub** in Controls (unbound by default). Where client commands are available, `/cakeconfighub` opens the screen, `/cakeconfighub reload` reads the config maps again and `/cakeconfighub help` lists the commands. **NeoForge 1.20.4 has no client commands**: use the mod list instead. On Forge 1.20.1, chat buttons fill in a command for you to review before pressing Enter.
 
 The first screen lists every installed mod CakeConfighub knows. A greyed-out mod has a version CakeConfighub doesn't know yet, or hasn't written its config file yet (start the game once, or save that mod's own settings once). On a mod's page:
 
@@ -27,24 +49,17 @@ Open **Shared settings** to keep selected options and key bindings in a named pr
 
 On the redesigned screens, choose **Profiles → From another instance…** to review settings from another installation and make a new profile without writing to that installation. Untick an option to keep it in this instance. **This PC** shares it between instances here but keeps it separate from other computers. The redesigned screens shipped on 1.20.4 in 0.2.0; the ports to the other versions are in development.
 
-### Cloud (from 0.2.0)
+### Local profiles and CakeCloud
 
-**Off by default in 0.2.0.** Unless enabled in `config/cakeconfighub/cloud.json5`, there is no Cloud tab, no cloud command and no network access.
+**0.3.0 release jars are offline.** Local profiles, import, export and backups work without a server. The experimental CakeCloud connection and developer self-tests are excluded from the jars. Neither a configuration file nor a JVM flag can turn them on in those builds. Upgrading does not delete your saved cloud settings.
 
-The **Cloud** tab on the Shared settings page keeps up to a few of your profiles on a CakeCloud server, so your other PCs can get them. It only talks to the server when you press something: Sign in, Sync now, Web page, Sign out or Delete account. Nothing syncs on its own, at start or when you join a world.
-
-- **Sign in with Minecraft** works the way joining a server does: your Minecraft login goes to Mojang only, never to the CakeCloud server. A self-hosted server's owner can give you a **pairing code** instead.
-- Tick the profiles to keep on the server, then press **Sync now**. It is also on the Settings tab while you are signed in. When every slot is taken, pick which slot a profile replaces.
-- Your sign-in stays on this PC (`%APPDATA%/.cake/cloud`), even if you moved your Cake folder into a synced folder.
-- From chat: `/cakeconfighub cloud` (status), `cloud sync`, `cloud slots`, `cloud signin`, `cloud pair <code>`, `cloud signout`, `cloud delete` (asks first). `/cakeconfighub help` lists them all.
-
-The CakeCloud server is a separate program anyone may run ([CakeCloud](https://github.com/HarrytheCake/CakeCloud)). The old CakeCloud mod is no longer needed: remove its jar, since CakeConfighub refuses to load next to it.
+**0.2.0 only:** CakeCloud is off by default. When explicitly enabled, it syncs only on request. The [CakeCloud server](https://github.com/HarrytheCake/CakeCloud) is a separate program. Do not install the old CakeCloud client mod alongside CakeConfighub.
 
 ## For pack makers
 
-**Turning the cloud off:** ship `config/cakeconfighub/cloud.json5` containing `{ enabled: false }`. The Cloud tab and the `/cakeconfighub cloud` commands are then gone, and CakeConfighub makes no network calls at all. Ship it as a file the pack replaces when it changes. A file CakeConfighub can't read also counts as off.
+For packs still on 0.2.0, `config/cakeconfighub/cloud.json5` with `{ enabled: false }` disables CakeCloud. No switch is needed in 0.3.0.
 
-**Pack defaults** (Fabric for now): put `config/cakeconfighub/pack-defaults.json5` in the pack. Per config map id, per option key: the value you want, and the values you shipped before in `history`:
+**Pack defaults:** put `config/cakeconfighub/pack-defaults.json5` in the pack. Per config map id, per option key: the value you want, and the values you shipped before in `history`:
 
 ```json5
 {
@@ -55,9 +70,9 @@ The CakeCloud server is a separate program anyone may run ([CakeCloud](https://g
 }
 ```
 
-At each start, before other mods read their configs, CakeConfighub writes your value where the option is **untouched**: missing from the file, or equal to the value CakeConfighub wrote last time, your current value or one in `history`. Anything else is the player's choice and is kept, silently. What CakeConfighub wrote is remembered per player in `config/cakeconfighub/pack-defaults-applied.json5`: never ship that file. Ship `pack-defaults.json5` as a file the pack replaces when it changes. Problems (unknown option, value out of range) go to the log as `CakeConfighub pack defaults: …`.
+At startup, CakeConfighub writes your value where the option is **untouched**: missing from the file, or equal to the value CakeConfighub wrote last time, your current value or one in `history`. Anything else is the player's choice and is kept, silently. What CakeConfighub wrote is remembered per player in `config/cakeconfighub/pack-defaults-applied.json5`: never ship that file. Ship `pack-defaults.json5` as a file the pack replaces when it changes. Problems (unknown option, value out of range) go to the log as `CakeConfighub pack defaults: …`.
 
-**Adding or overriding maps:** put `<map id>.json5` into `config/cakeconfighub/configmaps/`; a map there replaces any map with the same id from a mod's jar. `/cakeconfighub reload` reads every map again and tells you how many it read and how many problems it found (details in the log); pack defaults still apply only at startup.
+**Adding or overriding maps:** put `<map id>.json5` into `config/cakeconfighub/configmaps/`; a map there replaces any map with the same id from a mod's jar. On clients with commands enabled, `/cakeconfighub reload` reads every map again and reports any problems in the log. Otherwise, restart the game. Pack defaults apply only at startup. On Forge and NeoForge, a mod that already read its file may need another restart to pick up a changed default.
 
 Maps for these mods come in the Fabric/NeoForge 1.20.4 jars: Minecraft (options.txt, UI options only, never key bindings), AppleSkin, AsteorBar, the Unofficial Monumenta Mod, Zoomify, Better Ping Display, Item Highlighter, TslatEntityStatus, Shulker Box Tooltip, BetterF3; and, for pack defaults only (not on the screen), Sodium, Sodium Extra, LambDynamicLights, Entity Model Features, Entity Texture Features.
 
@@ -111,6 +126,8 @@ sh gradlew build -Pcake.versions=1.20.4     # one Minecraft version and core
 On Windows use `gradlew.bat` instead of `sh gradlew`. Look in `build/libs/` for `cakeconfighub-<loader>-<mc>-<version>.jar`. Tests against a real CakeCloud server are optional: with Go on PATH, add `-Pcakecloud_server_dir=<trusted-server-source>` pointing to the directory containing `go.mod`. This builds and runs that server locally.
 
 Open a [pull request](https://github.com/HarrytheCake/CakeConfighub/compare) against `main` from a branch or fork. Describe the change, affected targets and checks you ran. Leave `mod_version` unchanged and keep built jars out of Git. The maintainer reviews the diff and **Build** check and can merge directly on GitHub. PR builds never publish. A merge into `main` triggers a new build and publishes a GitHub release only if `v<mod_version>` hasn't been released yet.
+
+Gradle and release packaging use `active` in [targets.json](targets.json). Update `github` only after checking the published release assets, excluding the short alias. Preview the compatibility table with `python3 tools/compatibility.py` (Python 3.11+), then add `--write` to apply it. CI runs `--check`.
 
 ## License
 

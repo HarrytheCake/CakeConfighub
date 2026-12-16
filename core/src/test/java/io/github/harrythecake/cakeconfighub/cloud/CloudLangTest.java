@@ -91,12 +91,10 @@ class CloudLangTest {
 		Pattern prefixed = Pattern.compile("\\b(?:K|KEYS) \\+ \"([a-z_.]+)\"(?!\\s*\\+)");
 		Pattern button = Pattern.compile("\\bbutton\\(\"([a-z_]+)\"");
 		Path cloudSrc = Path.of("src/main/java/io/github/harrythecake/cakeconfighub/cloud");
-		List<Path> versions = new java.util.ArrayList<>();
-		for (String v : List.of("1.20.1", "1.20.4", "1.21.1", "1.21.11", "26.1.2")) {
-			Path src = Path.of("..", v, "common/src");
-			if (Files.isDirectory(src)) {
-				versions.add(src);
-			}
+		List<Path> versions;
+		try (Stream<Path> dirs = Files.list(Path.of(".."))) {
+			versions = dirs.filter(d -> Files.isRegularFile(d.resolve("version.properties")))
+					.map(d -> d.resolve("common/src")).toList();
 		}
 		int checked = 0;
 		Stream<Path> all = Files.walk(cloudSrc);

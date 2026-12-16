@@ -20,6 +20,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 
@@ -63,7 +64,7 @@ public final class CakeConfighubNeoForge {
 			@Override
 			public java.util.List<String> get(net.minecraft.client.KeyMapping k) {
 				return switch (k.getKeyModifier()) {
-					case CONTROL -> java.util.List.of("control");
+					case CONTROL, CONTROL_OR_COMMAND -> java.util.List.of("control");
 					case SHIFT -> java.util.List.of("shift");
 					case ALT -> java.util.List.of("alt");
 					default -> java.util.List.of();
@@ -73,11 +74,11 @@ public final class CakeConfighubNeoForge {
 			@Override
 			public void set(net.minecraft.client.KeyMapping k, com.mojang.blaze3d.platform.InputConstants.Key key, java.util.List<String> modifiers) {
 				String m = modifiers.isEmpty() ? "" : modifiers.get(0);
-				net.neoforged.neoforge.client.settings.KeyModifier mod = switch (m) {
-					case "control" -> net.neoforged.neoforge.client.settings.KeyModifier.CONTROL;
-					case "shift" -> net.neoforged.neoforge.client.settings.KeyModifier.SHIFT;
-					case "alt" -> net.neoforged.neoforge.client.settings.KeyModifier.ALT;
-					default -> net.neoforged.neoforge.client.settings.KeyModifier.NONE;
+				KeyModifier mod = switch (m) {
+					case "control" -> k.getKeyModifier() == KeyModifier.CONTROL_OR_COMMAND ? KeyModifier.CONTROL_OR_COMMAND : KeyModifier.CONTROL;
+					case "shift" -> KeyModifier.SHIFT;
+					case "alt" -> KeyModifier.ALT;
+					default -> KeyModifier.NONE;
 				};
 				k.setKeyModifierAndCode(mod, key);
 			}

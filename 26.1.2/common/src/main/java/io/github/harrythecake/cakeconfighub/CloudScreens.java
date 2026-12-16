@@ -15,6 +15,7 @@ import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.ArrayList;
@@ -29,6 +30,18 @@ import java.util.function.Supplier;
  * background ({@link Cloud#run}) like the Cloud tab's.
  */
 final class CloudScreens {
+	/**
+	 * A press's answer as text. Its arguments (the account label a server sent, the address, …) go in as literal text
+	 * only, cleaned once more ({@link io.github.harrythecake.cakeconfighub.cloud.Api#cleanText}: no {@code §} codes,
+	 * no control characters, capped), so a server can't style, break or flood the line.
+	 */
+	static MutableComponent text(CloudService.Message m) {
+		Object[] args = m.args().stream()
+				.map(a -> Component.literal(io.github.harrythecake.cakeconfighub.cloud.Api.cleanText(a, io.github.harrythecake.cakeconfighub.cloud.Api.MAX_SHOWN)))
+				.toArray();
+		return Component.translatable(m.key(), args);
+	}
+
 	private CloudScreens() {
 	}
 
@@ -78,7 +91,7 @@ final class CloudScreens {
 		}
 
 		void answer(CloudService.Message m) {
-			say(CloudGlue.text(m), m.ok() ? 0xFF80FF80 : 0xFFFF8080);
+			say(CloudScreens.text(m), m.ok() ? 0xFF80FF80 : 0xFFFF8080);
 			if (minecraft != null && minecraft.screen == this) {
 				rebuildWidgets();
 			}

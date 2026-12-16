@@ -396,8 +396,9 @@ public final class SharedChat {
 	}
 
 	/** Anything after {@code /cakeconfighub} the command doesn't know: answered here so it never reaches the server. */
-	public static int unknown(String typed, Consumer<Line> out) {
-		out.accept(line(tr("cakeconfighub.chat.unknown", Color.RED, typed == null ? "" : typed.strip()),
+	public static int unknown(String ignored, Consumer<Line> out) {
+		// Chat is logged. Even the first word can be a pasted key or share link.
+		out.accept(line(tr("cakeconfighub.chat.unknown", Color.RED),
 				button(tr("cakeconfighub.chat.help", Color.AQUA), tr("cakeconfighub.chat.help.hover", null), ROOT + " help", Click.RUN)));
 		return 0;
 	}

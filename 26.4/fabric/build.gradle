@@ -1,0 +1,21 @@
+import net.fabricmc.loom.configuration.providers.minecraft.library.LibraryProcessorManager.LibraryProcessorFactory
+import net.fabricmc.loom.configuration.providers.minecraft.library.processors.*
+
+plugins {
+	id 'cake-fabric'
+}
+
+// Loom 1.19.3's LWJGL3UpgradeLibraryProcessor parses 3.4.3-mojang as integers. Keep 26.4's
+// own Java 25-compatible LWJGL and the other default processors. Remove with Loom >= 1.19.7.
+loom.libraryProcessors.set([
+	ArmNativesLibraryProcessor, RiscVNativesLibraryProcessor, LegacyASMLibraryProcessor,
+	LoomNativeSupportLibraryProcessor, LWJGL2MavenLibraryProcessor,
+	ObjcBridgeUpgradeLibraryProcessor, RuntimeLog4jLibraryProcessor
+].collect { processor -> processor.&new as LibraryProcessorFactory })
+
+// The key binding and /cakeconfighub use Fabric API when it is installed; CakeConfighub doesn't require it.
+// The dev client runs with it, so the self-test covers those parts too.
+dependencies {
+	modCompileOnlyDep("net.fabricmc.fabric-api:fabric-api:${project.property('fabric_api_version')}")
+	modRuntimeOnlyDep("net.fabricmc.fabric-api:fabric-api:${project.property('fabric_api_version')}")
+}

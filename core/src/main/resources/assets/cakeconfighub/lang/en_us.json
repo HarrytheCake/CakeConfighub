@@ -298,7 +298,7 @@
 	"cakeconfighub.chat.restore.more": "%s older backup(s) on the page's Backups tab.",
 	"cakeconfighub.chat.restore.noSuch": "There is no backup %s.",
 	"cakeconfighub.chat.restore.reason": "(%s)",
-	"cakeconfighub.chat.unknown": "/cakeconfighub doesn't know %s.",
+	"cakeconfighub.chat.unknown": "Unknown /cakeconfighub command or arguments.",
 	"cakeconfighub.chat.help": "[Commands]",
 	"cakeconfighub.chat.help.hover": "List the commands (/cakeconfighub help).",
 	"cakeconfighub.chat.noProfile": "There is no profile named %s.",

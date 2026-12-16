@@ -179,7 +179,7 @@ public final class CloudChat {
 
 	/** {@code cloud shares}: the account's share links (asks the server), each with [Copy link] and [Stop sharing]. */
 	public static int shares(Consumer<Line> out) {
-		List<HttpCloud.Share>[] got = new List[] {List.of()};
+		List<CloudConnection.Share>[] got = new List[] {List.of()};
 		boolean started = Cloud.run(() -> {
 			CloudService.SharesAnswer a = Cloud.service().shares();
 			got[0] = a.shares();
@@ -194,7 +194,7 @@ public final class CloudChat {
 				return;
 			}
 			out.accept(line(tr(K + "chat.shares.title", Color.GOLD)));
-			for (HttpCloud.Share sh : got[0]) {
+			for (CloudConnection.Share sh : got[0]) {
 				out.accept(line(new ChatReply.Name(sh.name(), Color.WHITE), tr(K + "chat.slots.synced", Color.GREEN, Integer.toString(sh.slot())),
 						copyButton(sh.url()), button("unshare", Color.RED, JoinOffer.command(SUB + " unshare", sh.name()), Click.SUGGEST)));
 			}

@@ -1,5 +1,6 @@
 package io.github.harrythecake.cakeconfighub.cloud;
 
+import io.github.harrythecake.cakeconfighub.BuildFeatures;
 import io.github.harrythecake.cakeconfighub.CakeConfighub;
 import io.github.harrythecake.cakeconfighub.json.JValue;
 import io.github.harrythecake.cakeconfighub.json.Json5;
@@ -96,6 +97,9 @@ public final class Cloud {
 
 	/** Whether this game has the cloud (the pack switch; read once). */
 	public static boolean enabled() {
+		if (!BuildFeatures.DEVELOPMENT) {
+			return false;
+		}
 		Boolean e = enabled;
 		if (e == null) {
 			Path file;

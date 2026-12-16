@@ -11,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 
 /**
@@ -80,13 +81,26 @@ final class OfflineKeys implements KeySettings.KeyAccess {
 		}
 	}
 
-	/**
-	 * A key name a game wrote: Minecraft's keyboard and mouse names, plus what live sharing passes on as well: mouse
-	 * buttons past 8 and {@code scancode.<n>} (a key without a key code). Not {@link KeyFormat#knownKey}'s mouse limit,
-	 * which is for mods' own hotkey formats.
-	 */
+	// Additional InputConstants names in 26.3/26.4. An older game can import them, but its
+	// GLFW-based mod config formats must not start accepting them for writes.
+	private static final Set<String> SDL_KEYS = Set.of("""
+			ac.back ac.bookmarks ac.close ac.exit ac.forward ac.home ac.new ac.open ac.print ac.properties ac.refresh ac.save ac.search ac.stop
+			again alternate.erase application call cancel channel.down channel.up clear clear.again copy crsel currency.subunit currency.unit
+			cut decimal.separator end.call enter2 execute exsel find help international1 international2 international3 international4
+			international5 international6 international7 international8 international9 keypad.00 keypad.000 keypad.a keypad.ampersand
+			keypad.at keypad.b keypad.backspace keypad.binary keypad.c keypad.clear keypad.clear.entry keypad.colon keypad.comma keypad.d
+			keypad.double.ampersand keypad.double.vertical.bar keypad.e keypad.equals.as400 keypad.exclamation keypad.f keypad.greater
+			keypad.hash keypad.hexadecimal keypad.left.brace keypad.left.parenthesis keypad.less keypad.memory.add keypad.memory.clear
+			keypad.memory.divide keypad.memory.multiply keypad.memory.recall keypad.memory.store keypad.memory.subtract keypad.octal
+			keypad.percent keypad.period keypad.plus.minus keypad.power keypad.right.brace keypad.right.parenthesis keypad.space keypad.tab
+			keypad.vertical.bar keypad.xor lang1 lang2 lang3 lang4 lang5 lang6 lang7 lang8 lang9 media.eject media.fast.forward
+			media.next.track media.pause media.play media.play.pause media.previous.track media.record media.rewind media.select media.stop
+			mode mute oper out paste power prior select separator sleep soft.left soft.right stop sys.req thousands.separator undo volume.down volume.up wake
+			""".strip().split("\\s+"));
+
 	static boolean keyName(String key) {
-		return KeyFormat.knownKey(key) || key.matches("key\\.mouse\\.[1-9]\\d{0,2}|scancode\\.\\d{1,4}");
+		return KeyFormat.knownKey(key) || (key.startsWith("key.keyboard.") && SDL_KEYS.contains(key.substring("key.keyboard.".length())))
+				|| key.matches("key\\.mouse\\.[1-9]\\d{0,2}|scancode\\.\\d{1,4}");
 	}
 
 	/** Forge/NeoForge's modifier after the key; null = one this can't hold. */

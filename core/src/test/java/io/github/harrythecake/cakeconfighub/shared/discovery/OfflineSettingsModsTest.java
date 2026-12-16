@@ -63,6 +63,25 @@ class OfflineSettingsModsTest {
 		return r.settings().stream().collect(Collectors.toMap(LocalSettings.Local::id, l -> l));
 	}
 
+	@Test void olderGameImportsRenamedVanillaBindingUnderTheExistingProfileId() throws IOException {
+		String options = "key_key.otherPlayers:key.keyboard.p:CONTROL_OR_COMMAND\n";
+		file("options.txt", options);
+		var ids = byId(read(maps("minecraft-shared", VANILLA)));
+		assertEquals(Value.key("key.keyboard.p", List.of("control")), ids.get("minecraft:key.socialInteractions").value());
+		assertFalse(ids.containsKey("minecraft:key.otherPlayers"));
+		assertEquals(options, Files.readString(game.resolve("options.txt")));
+	}
+
+	@Test void importPreservesSdlBindingsWithoutChangingOlderModKeyFormats() throws IOException {
+		file("options.txt", "key_key.play:key.keyboard.media.play.pause:SHIFT\n"
+				+ "key_key.input:key.keyboard.international9\nkey_key.invalid:key.keyboard.international10\n");
+		var ids = byId(read(maps("minecraft-shared", VANILLA)));
+		assertEquals(Value.key("key.keyboard.media.play.pause", List.of("shift")), ids.get("minecraft:key.play").value());
+		assertEquals(Value.key("key.keyboard.international9", List.of()), ids.get("minecraft:key.input").value());
+		assertFalse(ids.containsKey("minecraft:key.invalid"));
+		assertFalse(io.github.harrythecake.cakeconfighub.configmap.KeyFormat.knownKey("key.keyboard.media.play.pause"));
+	}
+
 	@Test void aModsSettingsComeOnlyWhenItIsInstalledInAFittingVersion() throws IOException {
 		file("options.txt", "autoJump:false\n");
 		file("config/zoommod.json", "{ \"zoom\": 4, \"energy\": 9000, \"fps\": 60 }");

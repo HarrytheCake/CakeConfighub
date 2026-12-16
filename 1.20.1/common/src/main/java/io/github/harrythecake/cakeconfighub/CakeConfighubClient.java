@@ -28,7 +28,9 @@ public final class CakeConfighubClient {
 
 	static {
 		// the cloud's answers come back on the render thread (ADR 0025); loaded at client start, before any press
-		CloudGlue.install();
+		if (BuildFeatures.DEVELOPMENT) {
+			CloudGlue.install();
+		}
 	}
 
 	private CakeConfighubClient() {
@@ -91,7 +93,7 @@ public final class CakeConfighubClient {
 				CakeConfighub.LOGGER.error("CakeConfighub: a chat command's work failed", e);
 			}
 		}
-		if (System.getProperty("cakeconfighub.selftest") != null
+		if (BuildFeatures.DEVELOPMENT && System.getProperty("cakeconfighub.selftest") != null
 				&& client.screen instanceof net.minecraft.client.gui.screens.AccessibilityOnboardingScreen) {
 			// 1.20.1 shows the accessibility screen on a fresh options.txt (later versions skip it in a dev run):
 			// the self-tests start from the title screen
@@ -116,10 +118,12 @@ public final class CakeConfighubClient {
 			}
 		}
 		SharedSettingsClient.tick(client);
-		ConfigHubSelfTest.tick(client);
-		SharedSelfTest.tick(client);
-		UiSelfTest.tick(client);
-		ImportSelfTest.tick(client);
-		CloudSelfTest.tick(client);
+		if (BuildFeatures.DEVELOPMENT) {
+			ConfigHubSelfTest.tick(client);
+			SharedSelfTest.tick(client);
+			UiSelfTest.tick(client);
+			ImportSelfTest.tick(client);
+			CloudSelfTest.tick(client);
+		}
 	}
 }

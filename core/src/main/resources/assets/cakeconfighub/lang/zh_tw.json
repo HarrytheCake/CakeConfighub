@@ -298,7 +298,7 @@
 	"cakeconfighub.chat.restore.more": "另有 %s 個較早的備份在頁面的「備份」分頁中。",
 	"cakeconfighub.chat.restore.noSuch": "沒有第 %s 個備份。",
 	"cakeconfighub.chat.restore.reason": "（%s）",
-	"cakeconfighub.chat.unknown": "/cakeconfighub 不認得 %s。",
+	"cakeconfighub.chat.unknown": "無法辨識 /cakeconfighub 指令或參數。",
 	"cakeconfighub.chat.help": "[指令列表]",
 	"cakeconfighub.chat.help.hover": "列出指令（/cakeconfighub help）。",
 	"cakeconfighub.chat.noProfile": "沒有名為 %s 的設定檔案。",

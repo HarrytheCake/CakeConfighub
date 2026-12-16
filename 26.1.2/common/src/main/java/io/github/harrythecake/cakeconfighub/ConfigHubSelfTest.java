@@ -195,6 +195,12 @@ final class ConfigHubSelfTest {
 
 	/** In a world: the key (F9 for the test only), then the two commands as the chat sends them (client commands). */
 	private static void worldTick(Minecraft client) {
+		if (!client.hasSingleplayerServer() || client.player == null || !io.github.harrythecake.cakeconfighub.shared.JoinOffer.available()
+				|| CakeConfighubClient.openKey() == null) {
+			log("world steps", false, "needs singleplayer, a key binding and a registered client command");
+			finish(client);
+			return;
+		}
 		InputConstants.Key f9 = InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_F9);
 		switch (ticks) {
 			case 1 -> {
