@@ -2,11 +2,12 @@ package io.github.harrythecake.cakeconfighub.fabric;
 
 import io.github.harrythecake.cakeconfighub.CakeConfighubClient;
 import io.github.harrythecake.cakeconfighub.CakeConfighubCommand;
-import io.github.harrythecake.cakeconfighub.SharedSettingsClient;
 import io.github.harrythecake.cakeconfighub.CommandHelp;
-import io.github.harrythecake.cakeconfighub.shared.ChatReply;
-import io.github.harrythecake.cakeconfighub.shared.SharedChat;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import io.github.harrythecake.cakeconfighub.SharedSettingsClient;
+import io.github.harrythecake.cakeconfighub.shared.ChatReply;
+import io.github.harrythecake.cakeconfighub.shared.JoinOffer;
+import io.github.harrythecake.cakeconfighub.shared.SharedChat;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -30,16 +31,22 @@ final class FabricApiHooks {
 		KeyBindingHelper.registerKeyBinding(CakeConfighubClient.OPEN_KEY);
 	}
 
-	/** /cakeconfighub [reload | sync | status | use | put | off | favorite | profile | restore | confirm | shared | help] ({@link CakeConfighubCommand}). Client-side, never sent to the server. */
+	/** /cakeconfighub [reload | sync | status | use | put | off | favorite | profile | restore | confirm | offer | shared | help] ({@link CakeConfighubCommand}). Client-side, never sent to the server. */
 	static void command() {
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
 				CakeConfighubCommand.<FabricClientCommandSource>build(FabricClientCommandSource::sendFeedback, false)));
-		// chat buttons run /cakeconfighub only while it is in Fabric API's client dispatcher (Fabric API keeps clicked
-		// client commands on the client); else a click would send the line, profile name and all, to the server
-		SharedChat.setButtons(() -> {
-			var d = ClientCommandManager.getActiveDispatcher();
-			return d != null && d.getRoot().getChild(CommandHelp.ROOT) != null ? ChatReply.Buttons.RUN : ChatReply.Buttons.NONE;
-		});
+		// the join offer's buttons run /cakeconfighub: only while it is a client command in Fabric's dispatcher (else a
+		// click would send the command line, profile name and all, to the server)
+		JoinOffer.setCommandCheck(FabricApiHooks::registered);
+		ClientTickEvents.END_CLIENT_TICK.register(CakeConfighubClient::tickOffers);
+		// the chat commands' buttons too (Fabric API keeps clicked client commands on the client)
+		SharedChat.setButtons(() -> registered() ? ChatReply.Buttons.RUN : ChatReply.Buttons.NONE);
 		CommandSelfTest.registerIfAsked();
+	}
+
+	/** Whether /cakeconfighub is in Fabric API's client dispatcher right now (it exists only in a world). */
+	private static boolean registered() {
+		var d = ClientCommandManager.getActiveDispatcher();
+		return d != null && d.getRoot().getChild(CommandHelp.ROOT) != null;
 	}
 }

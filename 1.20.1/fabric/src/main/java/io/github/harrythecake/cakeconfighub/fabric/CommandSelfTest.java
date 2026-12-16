@@ -26,6 +26,10 @@ final class CommandSelfTest {
 			{"cakeconfighub reload", "ok"},
 			{"cakeconfighub status", "ok"},
 			{"cakeconfighub sync", "ok"},
+			{"cakeconfighub offer test", "ok"},
+			{"cakeconfighub welcome test", "ok"},
+			{"cakeconfighub welcome", "screen"},
+			{"cakeconfighub shared", "screen"},
 			{"cakeconfighub", "screen"}
 	};
 	private static int ticks = -1;
@@ -55,12 +59,12 @@ final class CommandSelfTest {
 				check(d != null && d.getRoot().getChild(old) == null, "old /" + old + " is gone");
 			}
 			boolean translated = I18n.exists(CommandHelp.TITLE);
-			for (CommandHelp.Line l : CommandHelp.withShared()) {
+			for (CommandHelp.Line l : CommandHelp.withOffer()) {
 				translated &= I18n.exists(l.key());
 			}
 			check(translated, "every help text has a translation");
 			int lines = run(mc, CommandHelp.ROOT + " help");
-			check(lines == CommandHelp.withShared().size() + 1, "/" + CommandHelp.ROOT + " help printed " + lines + " lines");
+			check(lines == CommandHelp.withOffer().size() + 1, "/" + CommandHelp.ROOT + " help printed " + lines + " lines");
 		} else if (ticks == 60) {
 			shot(mc, 0);
 		}

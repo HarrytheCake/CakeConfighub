@@ -62,6 +62,23 @@ public final class ForgePlatform implements Platform {
 	}
 
 	@Override
+	public byte[] modIcon(String modId, int size) {
+		try {
+			IModInfo mod = ModList.get().getModContainerById(modId).map(c -> c.getModInfo()).orElse(null);
+			if (mod == null || mod.getLogoFile().isEmpty()) {
+				return null;
+			}
+			Path p = mod.getOwningFile().getFile().findResource(mod.getLogoFile().get());
+			if (!Files.isRegularFile(p) || Files.size(p) > 1024 * 1024) {
+				return null;
+			}
+			return Files.readAllBytes(p);
+		} catch (java.io.IOException | RuntimeException e) {
+			return null;
+		}
+	}
+
+	@Override
 	public String modVersion(String modId) {
 		if (ModList.get() != null) {
 			return ModList.get().getModContainerById(modId).map(c -> c.getModInfo().getVersion().toString()).orElse(null);
