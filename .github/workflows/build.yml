@@ -42,10 +42,17 @@ jobs:
         run: python3 -B -m unittest discover -s tools -v
 
       - name: Build and test
+        shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew build --max-workers=2 --no-daemon --console=plain \
-            -Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
+          if ! ./gradlew build --max-workers=2 --no-daemon --console=plain \
+            -Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64 \
+            2>&1 | tee "$RUNNER_TEMP/gradle.log"; then
+            # GitHub hides full logs from signed-out contributors; annotate the failed task and cause.
+            grep -m 5 -E '^Execution failed for task |^([^ ]+\.java:[0-9]+: error:|[ >]+(Could not (resolve|find)|Received status code|No matching variant))' "$RUNNER_TEMP/gradle.log" |
+              while IFS= read -r reason; do printf '::error::%.400s\n' "${reason//%/%25}"; done
+            exit 1
+          fi
 
       - name: Read mod version
         id: version
@@ -72,9 +79,8 @@ jobs:
 
   curseforge-check:
     if: >-
-      github.repository == 'HarrytheCake/CakeConfighub' &&
-      ((github.event_name == 'workflow_dispatch' && inputs.check_curseforge && github.ref == 'refs/heads/main') ||
-       (github.event_name == 'push' && github.event.created && github.actor == github.repository_owner && github.ref == 'refs/heads/hub-curseforge-ci'))
+      github.repository == 'HarrytheCake/CakeConfighub' && github.event_name == 'workflow_dispatch' &&
+      inputs.check_curseforge && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: curseforge
     steps:

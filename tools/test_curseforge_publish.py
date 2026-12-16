@@ -86,6 +86,21 @@ class PublisherTest(unittest.TestCase):
         self.assertEqual('test-only', call.kwargs['headers']['X-Api-Token'])
         self.assertIsNone(call.kwargs['body'])
 
+    def test_missing_credentials_stop_before_network(self):
+        for key in ('CURSEFORGE_PROJECT_ID', 'CURSEFORGE_TOKEN'):
+            with self.subTest(key=key), patch.dict(os.environ, {key: ''}), patch('sys.argv', ['publisher', '--check-api']):
+                with self.assertRaisesRegex(SystemExit, key):
+                    cf.main()
+        self.conn.request.assert_not_called()
+
+    def test_auth_failure_reports_only_status(self):
+        self.response({'error': 'test-only'}, status=401)
+        with patch('sys.argv', ['publisher', '--check-api']):
+            with self.assertRaisesRegex(SystemExit, '^::error::CurseForge returned HTTP 401$'):
+                cf.main()
+        self.conn.request.assert_called_once()
+        self.assertEqual(('GET', '/api/game/versions'), self.conn.request.call_args.args)
+
     def test_upload_encodes_exact_bytes_and_records_id(self):
         self.response({'id': 456})
         cf.resolve_versions(self.plan, self.versions)
