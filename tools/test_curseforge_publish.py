@@ -101,6 +101,27 @@ class PublisherTest(unittest.TestCase):
         self.conn.request.assert_called_once()
         self.assertEqual(('GET', '/api/game/versions'), self.conn.request.call_args.args)
 
+    def test_held_alpha_sends_one_fabric_jar_and_requires_manual_release(self):
+        fake = ({'fabric-1.20.4': self.jar}, self.root / 'alias.jar')
+        response = self.conn.getresponse.return_value
+        response.status = 200
+        response.read.side_effect = [json.dumps(self.versions).encode(), b'{"id":456}']
+        with patch.object(cf, 'check_jars', return_value=fake), patch('sys.argv', ['publisher', '1.0', '--held-alpha']), \
+                contextlib.redirect_stdout(io.StringIO()):
+            cf.main()
+        lookup, post = self.conn.request.call_args_list
+        self.assertEqual(('GET', '/api/game/versions'), lookup.args)
+        self.assertEqual(('POST', '/api/projects/123/upload-file'), post.args)
+        header = 'Content-Type: ' + post.kwargs['headers']['Content-Type'] + '\r\n\r\n'
+        message = BytesParser(policy=policy.default).parsebytes(header.encode() + post.kwargs['body'])
+        meta, jar = message.iter_parts()
+        fields = json.loads(meta.get_payload(decode=True))
+        self.assertEqual('alpha', fields['releaseType'])
+        self.assertIs(True, fields['isMarkedForManualRelease'])
+        self.assertEqual([6, 1, 4], fields['gameVersions'])
+        self.assertEqual(self.jar.name, jar.get_filename())
+        self.assertEqual(self.jar.read_bytes(), jar.get_payload(decode=True))
+
     def test_upload_encodes_exact_bytes_and_records_id(self):
         self.response({'id': 456})
         cf.resolve_versions(self.plan, self.versions)

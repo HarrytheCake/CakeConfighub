@@ -133,8 +133,10 @@ def main():
     mode.add_argument('--stage', type=Path)
     mode.add_argument('--check-api', action='store_true')
     mode.add_argument('--upload', choices=TARGETS)
+    mode.add_argument('--held-alpha', action='store_true',
+                      help='Submit only Fabric 1.20.4 as an alpha held for manual release')
     args = parser.parse_args()
-    if args.check_api or args.upload:
+    if args.check_api or args.upload or args.held_alpha:
         project = os.environ.get('CURSEFORGE_PROJECT_ID', '').strip()
         if not re.fullmatch('[1-9][0-9]*', project):
             raise SystemExit('::error::Missing or invalid CURSEFORGE_PROJECT_ID')
@@ -166,7 +168,15 @@ def main():
         if 'GITHUB_OUTPUT' in os.environ:
             with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
                 print('targets=' + json.dumps(list(TARGETS)), file=out)
-    if args.upload:
+    if args.held_alpha:
+        target = 'fabric-1.20.4'
+        fields = plan[target]
+        fields.update(releaseType='alpha', isMarkedForManualRelease=True,
+                      displayName=fields['displayName'] + ' (CI upload test)',
+                      changelog='CI upload test only. Not for distribution.')
+        resolve_versions({target: fields}, request('/api/game/versions'))
+        upload(project, jars[target], fields)
+    elif args.upload:
         resolve_versions(plan, request('/api/game/versions'))
         upload(project, jars[args.upload], plan[args.upload])
     else:

@@ -11,10 +11,14 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      check_curseforge:
-        description: 'Read CurseForge version IDs using the upload token (main only, no uploads)'
-        type: boolean
-        default: false
+      curseforge_action:
+        description: 'CurseForge on main (held-alpha uploads ONE Fabric 1.20.4 file for manual release)'
+        type: choice
+        default: build-only
+        options:
+          - build-only
+          - check-token
+          - held-alpha
 
 permissions:
   contents: read
@@ -80,7 +84,7 @@ jobs:
   curseforge-check:
     if: >-
       github.repository == 'HarrytheCake/CakeConfighub' && github.event_name == 'workflow_dispatch' &&
-      inputs.check_curseforge && github.ref == 'refs/heads/main'
+      inputs.curseforge_action == 'check-token' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: curseforge
     steps:
@@ -92,6 +96,28 @@ jobs:
           CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || secrets.CURSEFORGE_PROJECT_ID }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: python3 -I tools/curseforge_publish.py --check-api
+
+  curseforge-held-alpha:
+    needs: build
+    if: >-
+      github.repository == 'HarrytheCake/CakeConfighub' && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && inputs.curseforge_action == 'held-alpha' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    environment: curseforge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cakeconfighub-${{ needs.build.outputs.version }}
+          path: build/libs
+      - name: Submit Fabric 1.20.4 as an alpha held for manual release
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || secrets.CURSEFORGE_PROJECT_ID }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: python3 -I tools/curseforge_publish.py "$VERSION" --held-alpha
 
   release:
     needs: build
