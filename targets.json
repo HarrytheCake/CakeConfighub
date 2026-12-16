@@ -9,13 +9,15 @@
     "26.4": ["Fabric", "NeoForge"]
   },
   "github": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "files": {
       "1.20.1": ["Fabric", "Forge"],
       "1.20.4": ["Fabric", "NeoForge"],
       "1.21.1": ["Fabric", "NeoForge"],
-      "1.21.11": ["Fabric"],
-      "26.1.2": ["Fabric", "NeoForge"]
+      "26.1.2": ["Fabric", "NeoForge"],
+      "26.2": ["Fabric", "NeoForge"],
+      "26.3": ["Fabric", "NeoForge"],
+      "26.4": ["Fabric", "NeoForge"]
     }
   }
 }

@@ -6,7 +6,7 @@ Change HUD and interface settings for multiple mods on one screen. Share a profi
 
 ## Install on the client
 
-1. Choose **one jar** from [GitHub Releases](https://github.com/HarrytheCake/CakeConfighub/releases) matching both your Minecraft version and loader. For example, `cakeconfighub-fabric-1.20.4-0.2.0.jar` is for Fabric on 1.20.4. The short `cakeconfighub-0.2.0.jar` is the same file. Don’t install both.
+1. Choose **one jar** from [GitHub Releases](https://github.com/HarrytheCake/CakeConfighub/releases) matching both your Minecraft version and loader. For example, `cakeconfighub-fabric-1.20.4-0.3.0.jar` is for Fabric on 1.20.4. The short `cakeconfighub-0.3.0.jar` is the same file. Don’t install both.
 2. Put it in your client’s `mods/` folder. No server installation is needed. On Fabric, add **Fabric API** for the key binding and commands, and **Mod Menu** for the Configure button. Both are optional for pack defaults.
 3. Start Minecraft. In **Mod Menu** (Fabric) or **Mods** (Forge and NeoForge), select **CakeConfighub → Configure / Config**. You should see a list of mods with settings available to edit.
 
@@ -16,22 +16,23 @@ Use the **GitHub** column to pick a download. **Development targets** are the bu
 
 <!-- AUTO:compatibility:start -->
 
-| Minecraft | Java | [GitHub 0.2.0](https://github.com/HarrytheCake/CakeConfighub/releases/tag/v0.2.0) | Development targets |
+| Minecraft | Java | [GitHub 0.3.0](https://github.com/HarrytheCake/CakeConfighub/releases/tag/v0.3.0) | Development targets |
 | --- | ---: | --- | --- |
-| 26.4 | 25 | Not released | Fabric, NeoForge |
-| 26.3 | 25 | Not released | Fabric, NeoForge |
-| 26.2 | 25 | Not released | Fabric, NeoForge |
+| 26.4 | 25 | Fabric, NeoForge | Fabric, NeoForge |
+| 26.3 | 25 | Fabric, NeoForge | Fabric, NeoForge |
+| 26.2 | 25 | Fabric, NeoForge | Fabric, NeoForge |
 | 26.1.2 | 25 | Fabric, NeoForge | Fabric, NeoForge |
-| 1.21.11 | 21 | Fabric | **Paused** |
 | 1.21.1 | 21 | Fabric, NeoForge | Fabric, NeoForge |
 | 1.20.4 | 17 | Fabric, NeoForge | Fabric, NeoForge |
 | 1.20.1 | 17 | Fabric, Forge | Fabric, Forge |
 
 <!-- AUTO:compatibility:end -->
 
-The badge above tracks builds and unit tests on `main`. The redesigned screens passed a [Fabric 1.20.4 dev-client UI check](AGENTS.md#targets). In-game verification of the other development builds is pending.
+**Minecraft 1.21.11 is paused.** The last [Fabric 1.21.11 build is in 0.2.0](https://github.com/HarrytheCake/CakeConfighub/releases/tag/v0.2.0).
 
-**26.2–26.4 development builds:** These include Minecraft settings and key bindings. They can load maps supplied by mods and packs, but don’t bundle third-party maps from older versions. For 26.4, the build uses a NeoForge beta and a Mod Menu release candidate.
+The badge tracks builds and unit tests on `main`. The redesigned screens passed a [Fabric 1.20.4 dev-client UI check](AGENTS.md#targets). The 0.3.0 release jars haven’t been verified in game yet.
+
+**26.2–26.4 builds:** These include Minecraft settings and key bindings. They can load maps supplied by mods and packs, but don’t bundle third-party maps from older versions. For 26.4, the build uses a NeoForge beta and a Mod Menu release candidate.
 
 ## For players
 
@@ -47,7 +48,7 @@ The first screen lists every installed mod CakeConfighub knows. A greyed-out mod
 
 Open **Shared settings** to keep selected options and key bindings in a named profile on this PC. Each instance joins separately. **Use** applies the profile here; **Put** starts with this instance’s settings. CakeConfighub backs up the affected files before you join.
 
-On the redesigned screens, choose **Profiles → From another instance…** to review settings from another installation and make a new profile without writing to that installation. Untick an option to keep it in this instance. **This PC** shares it between instances here but keeps it separate from other computers. The redesigned screens shipped on 1.20.4 in 0.2.0; the ports to the other versions are in development.
+On the redesigned screens, choose **Profiles → From another instance…** to review settings from another installation and make a new profile without writing to that installation. Untick an option to keep it in this instance. **This PC** shares it between instances here but keeps it separate from other computers. The redesigned screens are available on all 0.3.0 targets.
 
 ### Local profiles and CakeCloud
 
