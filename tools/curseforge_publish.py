@@ -95,17 +95,6 @@ def request(path, body=None, boundary=None):
         conn.close()
 
 
-def resolve_versions(plan, versions):
-    for fields in plan.values():
-        ids = []
-        for name in fields.pop('gameVersionNames'):
-            matches = [v['id'] for v in versions if v['name'].casefold() == name.casefold()]
-            if len(matches) != 1 or type(matches[0]) is not int or matches[0] <= 0:
-                raise ValueError(f'Expected one CurseForge version ID for {name}')
-            ids.append(matches[0])
-        fields['gameVersions'] = ids
-
-
 def upload(project, jar, fields):
     boundary = secrets.token_hex(24)
     body = (f'--{boundary}\r\nContent-Disposition: form-data; name="metadata"\r\n'
@@ -145,11 +134,12 @@ def main():
     if args.check_api:
         try:
             versions = request('/api/game/versions')
-            print('CurseForge accepted the version lookup. Project write access not tested.')
-            resolve_versions({t: metadata(t, 'check', '') for t in TARGETS}, versions)
+            if not isinstance(versions, list) or not any(
+                    isinstance(row, dict) and isinstance(row.get('name'), str) for row in versions):
+                raise ValueError('Invalid CurseForge version list')
         except (SystemExit, ValueError) as error:
             raise SystemExit(f'::error::{error}') from None
-        print(f'Confirmed game, loader and client IDs for all {len(TARGETS)} targets. No uploads.')
+        print('CurseForge accepted the version lookup. Project write access not tested.')
         return
     if not re.fullmatch(r'[0-9][0-9A-Za-z.+_-]*', args.version or ''):
         parser.error('Invalid mod version')
@@ -174,10 +164,8 @@ def main():
         fields.update(releaseType='alpha', isMarkedForManualRelease=True,
                       displayName=fields['displayName'] + ' (CI upload test)',
                       changelog='CI upload test only. Not for distribution.')
-        resolve_versions({target: fields}, request('/api/game/versions'))
         upload(project, jars[target], fields)
     elif args.upload:
-        resolve_versions(plan, request('/api/game/versions'))
         upload(project, jars[args.upload], plan[args.upload])
     else:
         print(f'{len(plan)} targets checked offline; no uploads.')

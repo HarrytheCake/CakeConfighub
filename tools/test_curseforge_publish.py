@@ -37,11 +37,10 @@ class PublisherTest(unittest.TestCase):
 
     def test_loader_tags_and_optional_dependencies(self):
         self.assertEqual(9, len(self.plan))
-        cf.resolve_versions(self.plan, self.versions)
-        self.assertEqual([6, 1, 4], self.plan['fabric-1.20.4']['gameVersions'])
-        self.assertEqual([5, 2, 4], self.plan['forge-1.20.1']['gameVersions'])
-        self.assertEqual([9, 3, 4], self.plan['neoforge-26.1.2']['gameVersions'])
         for target, fields in self.plan.items():
+            loader, mc = cf.TARGETS[target]
+            self.assertEqual([mc, loader, 'Client'], fields['gameVersionNames'])
+            self.assertNotIn('gameVersions', fields)
             if target.startswith('fabric-'):
                 deps = fields['relations']['projects']
                 self.assertEqual({'fabric-api', 'modmenu'}, {d['slug'] for d in deps})
@@ -49,12 +48,17 @@ class PublisherTest(unittest.TestCase):
             else:
                 self.assertNotIn('relations', fields)
 
-    def test_unknown_or_ambiguous_version_fails_closed(self):
-        forge = self.versions[1]
-        for versions in [self.versions[:1] + self.versions[2:], self.versions + [forge]]:
-            with self.assertRaisesRegex(ValueError, 'Forge'):
-                cf.resolve_versions({'target': cf.metadata('forge-1.20.1', '1.0', 'Notes')}, versions)
-        self.conn.request.assert_not_called()
+    def test_token_check_does_not_require_unique_numeric_ids(self):
+        self.response([{'name': '1.20.4', 'id': '123'}, {'name': '1.20.4', 'id': 456}])
+        with patch('sys.argv', ['publisher', '--check-api']), contextlib.redirect_stdout(io.StringIO()):
+            cf.main()
+        self.conn.request.assert_called_once()
+        self.assertEqual(('GET', '/api/game/versions'), self.conn.request.call_args.args)
+
+    def test_token_check_rejects_empty_list(self):
+        self.response([])
+        with patch('sys.argv', ['publisher', '--check-api']), self.assertRaisesRegex(SystemExit, 'Invalid CurseForge version list'):
+            cf.main()
 
     def test_wrong_licence_rejected(self):
         with ZipFile(self.jar, 'w') as archive:
@@ -103,14 +107,12 @@ class PublisherTest(unittest.TestCase):
 
     def test_held_alpha_sends_one_fabric_jar_and_requires_manual_release(self):
         fake = ({'fabric-1.20.4': self.jar}, self.root / 'alias.jar')
-        response = self.conn.getresponse.return_value
-        response.status = 200
-        response.read.side_effect = [json.dumps(self.versions).encode(), b'{"id":456}']
+        self.response({'id': 456})
         with patch.object(cf, 'check_jars', return_value=fake), patch('sys.argv', ['publisher', '1.0', '--held-alpha']), \
                 contextlib.redirect_stdout(io.StringIO()):
             cf.main()
-        lookup, post = self.conn.request.call_args_list
-        self.assertEqual(('GET', '/api/game/versions'), lookup.args)
+        self.conn.request.assert_called_once()
+        post = self.conn.request.call_args
         self.assertEqual(('POST', '/api/projects/123/upload-file'), post.args)
         header = 'Content-Type: ' + post.kwargs['headers']['Content-Type'] + '\r\n\r\n'
         message = BytesParser(policy=policy.default).parsebytes(header.encode() + post.kwargs['body'])
@@ -118,13 +120,13 @@ class PublisherTest(unittest.TestCase):
         fields = json.loads(meta.get_payload(decode=True))
         self.assertEqual('alpha', fields['releaseType'])
         self.assertIs(True, fields['isMarkedForManualRelease'])
-        self.assertEqual([6, 1, 4], fields['gameVersions'])
+        self.assertEqual(['1.20.4', 'Fabric', 'Client'], fields['gameVersionNames'])
+        self.assertNotIn('gameVersions', fields)
         self.assertEqual(self.jar.name, jar.get_filename())
         self.assertEqual(self.jar.read_bytes(), jar.get_payload(decode=True))
 
     def test_upload_encodes_exact_bytes_and_records_id(self):
         self.response({'id': 456})
-        cf.resolve_versions(self.plan, self.versions)
         summary = self.root / 'summary'
         os.environ['GITHUB_STEP_SUMMARY'] = str(summary)
         fields = self.plan['fabric-1.20.4']
