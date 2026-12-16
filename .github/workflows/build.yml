@@ -10,6 +10,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      check_curseforge:
+        description: 'Read CurseForge version IDs using the upload token (main only, no uploads)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,10 +38,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Test CurseForge packaging offline
+        run: python3 -B -m unittest discover -s tools -v
+
       - name: Build and test
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon \
+          ./gradlew build --max-workers=2 --no-daemon --console=plain \
             -Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
 
       - name: Read mod version
@@ -46,20 +54,11 @@ jobs:
           [[ "$version" =~ ^[0-9][0-9A-Za-z.+_-]*$ ]] || { echo 'Expected one valid mod_version'; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Check the jars
+      - name: Validate jars and prepare the offline CurseForge plan
+        id: plan
         env:
           VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          cd build/libs
-          jars=(
-            "cakeconfighub-$VERSION.jar"
-            cakeconfighub-{fabric,neoforge}-{1.20.4,1.21.1,26.1.2}-"$VERSION".jar
-            cakeconfighub-forge-1.20.1-"$VERSION".jar
-            cakeconfighub-fabric-{1.20.1,1.21.11}-"$VERSION".jar
-          )
-          cmp "cakeconfighub-$VERSION.jar" "cakeconfighub-fabric-1.20.4-$VERSION.jar"
-          mkdir ../release
-          cp "${jars[@]}" ../release/
+        run: python3 -I tools/curseforge_publish.py "$VERSION" --stage build/release
 
       - uses: actions/upload-artifact@v4
         with:
@@ -69,6 +68,24 @@ jobs:
 
     outputs:
       version: ${{ steps.version.outputs.version }}
+      targets: ${{ steps.plan.outputs.targets }}
+
+  curseforge-check:
+    if: >-
+      github.repository == 'HarrytheCake/CakeConfighub' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.check_curseforge && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'push' && github.event.created && github.actor == github.repository_owner && github.ref == 'refs/heads/hub-curseforge-ci'))
+    runs-on: ubuntu-latest
+    environment: curseforge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check CurseForge credentials and version IDs (GET only)
+        env:
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || secrets.CURSEFORGE_PROJECT_ID }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: python3 -I tools/curseforge_publish.py --check-api
 
   release:
     needs: build
@@ -76,27 +93,82 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      created: ${{ steps.publish.outputs.created }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: cakeconfighub-${{ needs.build.outputs.version }}
+          path: build/release
 
       - name: Publish release (once per version)
+        id: publish
+        working-directory: build/release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
+          PUBLISH_CF: ${{ vars.CURSEFORGE_PUBLISH }}
         run: |
           if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             echo "v$VERSION is already released; bump mod_version for a new release."
+            echo 'created=false' >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          changelog="../../changelog/$VERSION.md"
+          if [[ "$PUBLISH_CF" == true ]] && ! grep -q '[^[:space:]]' "$changelog"; then
+            echo "::error::Missing CurseForge release notes: changelog/$VERSION.md"
+            exit 1
           fi
           SUMS=$(sha256sum cakeconfighub-*"$VERSION".jar)
           NOTES=$(printf '%s\n\n%s\n\n**SHA-256**\n```\n%s\n```\n' \
             "Pick one jar matching your loader and Minecraft version: \`cakeconfighub-<loader>-<minecraft>-$VERSION.jar\`." \
             "\`cakeconfighub-$VERSION.jar\` is the Fabric 1.20.4 jar under a short name (for modpacks that link one fixed file name)." \
             "$SUMS")
-          # --notes goes before the generated notes
+          if [[ -s "$changelog" ]]; then
+            NOTES="$(<"$changelog")"$'\n\n'"$NOTES"
+          fi
           gh release create "v$VERSION" cakeconfighub-*"$VERSION".jar \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "CakeConfighub $VERSION" --generate-notes \
             --notes "$NOTES"
+          echo 'created=true' >> "$GITHUB_OUTPUT"
+
+  curseforge:
+    needs: [build, release]
+    if: >-
+      github.repository == 'HarrytheCake/CakeConfighub' && github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' && needs.release.outputs.created == 'true' &&
+      vars.CURSEFORGE_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: curseforge
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        target: ${{ fromJSON(needs.build.outputs.targets) }}
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cakeconfighub-${{ needs.build.outputs.version }}
+          path: build/libs
+      - name: Verify the exact GitHub release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar="cakeconfighub-$TARGET-$VERSION.jar"
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$jar" --dir build/published
+          cmp "build/libs/$jar" "build/published/$jar"
+      - name: Submit one file to CurseForge
+        env:
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || secrets.CURSEFORGE_PROJECT_ID }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: python3 -I tools/curseforge_publish.py "$VERSION" --upload "$TARGET"
