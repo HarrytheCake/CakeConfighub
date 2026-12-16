@@ -287,18 +287,27 @@ public final class ConfigHubModScreen extends Screen implements SettingTreeList.
 		}
 	}
 
-	private EditBox textBox(ConfigMap.Option o, int w, String text) {
-		EditBox box = new EditBox(font, 0, 0, w, 20, ConfigHubScreen.text(o.label)) {
-			@Override
-			public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float delta) {
-				super.renderWidget(g, mouseX, mouseY, delta);
-				if (o.kind == ConfigMap.Kind.COLOUR && model.value(mod, o) instanceof Number c) {
-					int sx = getX() + getWidth() - 18;
-					g.fill(sx, getY() + 3, sx + 14, getY() + 17, 0xFF000000);
-					g.fill(sx + 1, getY() + 4, sx + 13, getY() + 16, 0xFF000000 | (int) (c.longValue() & 0xFFFFFF));
-				}
+	private final class OptionBox extends EditBox {
+		private final ConfigMap.Option option;
+
+		OptionBox(ConfigMap.Option option, int w) {
+			super(ConfigHubModScreen.this.font, 0, 0, w, 20, ConfigHubScreen.text(option.label));
+			this.option = option;
+		}
+
+		@Override
+		public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float delta) {
+			super.renderWidget(g, mouseX, mouseY, delta);
+			if (option.kind == ConfigMap.Kind.COLOUR && model.value(mod, option) instanceof Number c) {
+				int sx = getX() + getWidth() - 18;
+				g.fill(sx, getY() + 3, sx + 14, getY() + 17, 0xFF000000);
+				g.fill(sx + 1, getY() + 4, sx + 13, getY() + 16, 0xFF000000 | (int) (c.longValue() & 0xFFFFFF));
 			}
-		};
+		}
+	}
+
+	private EditBox textBox(ConfigMap.Option o, int w, String text) {
+		EditBox box = new OptionBox(o, w);
 		box.setMaxLength(256);
 		box.setValue(text);
 		box.setResponder(s -> {
