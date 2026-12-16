@@ -22,6 +22,7 @@ public final class CakeConfighubClient {
 	private static @Nullable KeyMapping openKey;
 	private static boolean openNextTick;
 	private static boolean openSharedNextTick;
+	private static boolean openWelcomeNextTick;
 	private static int reloads;
 	/** Work the shared-settings commands leave for the next tick ({@link #later}). */
 	private static final java.util.Queue<Runnable> LATER = new java.util.concurrent.ConcurrentLinkedQueue<>();
@@ -53,9 +54,17 @@ public final class CakeConfighubClient {
 		openNextTick = true;
 	}
 
-	/** {@code /cakeconfighub shared}: the Shared settings page on the next tick (the chat screen is still open now). */
+	/**
+	 * {@code /cakeconfighub shared} (the join offer's [Choose a profile…]): the Shared settings page on the next tick,
+	 * on its Settings tab, which joins a profile while shared settings are off here, with the favorite picked.
+	 */
 	public static void openSharedNextTick() {
 		openSharedNextTick = true;
+	}
+
+	/** {@code /cakeconfighub welcome} (the welcome offer's [Set up…]): the Welcome screen on the next tick. */
+	public static void openWelcomeNextTick() {
+		openWelcomeNextTick = true;
 	}
 
 	/**
@@ -97,7 +106,11 @@ public final class CakeConfighubClient {
 		}
 		if (openSharedNextTick) {
 			openSharedNextTick = false;
-			client.setScreen(new SharedSettingsScreen(client.screen instanceof net.minecraft.client.gui.screens.ChatScreen ? null : client.screen));
+			client.setScreen(SharedSettingsScreen.forJoining(client.screen instanceof net.minecraft.client.gui.screens.ChatScreen ? null : client.screen));
+		}
+		if (openWelcomeNextTick) {
+			openWelcomeNextTick = false;
+			client.setScreen(new WelcomeScreen(client.screen instanceof net.minecraft.client.gui.screens.ChatScreen ? null : client.screen));
 		}
 		while (openKey != null && openKey.consumeClick()) {
 			if (client.screen == null) {
@@ -105,7 +118,12 @@ public final class CakeConfighubClient {
 			}
 		}
 		SharedSettingsClient.tick(client);
+		JoinOfferClient.tick(client);
+		WelcomeClient.tick(client);
 		ConfigHubSelfTest.tick(client);
 		SharedSelfTest.tick(client);
+		UiSelfTest.tick(client);
+		ImportSelfTest.tick(client);
+		CloudSelfTest.tick(client);
 	}
 }

@@ -13,3 +13,5 @@ bin/
 /logs/
 /config/
 .eclipse/
+# Local handover notes
+/docs/PROGRESS-*.md

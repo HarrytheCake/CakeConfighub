@@ -3,6 +3,10 @@ package io.github.harrythecake.cakeconfighub.neoforge;
 import io.github.harrythecake.cakeconfighub.CakeConfighub;
 import io.github.harrythecake.cakeconfighub.CakeConfighubClient;
 import io.github.harrythecake.cakeconfighub.CakeConfighubCommand;
+import io.github.harrythecake.cakeconfighub.CommandHelp;
+import io.github.harrythecake.cakeconfighub.shared.ChatReply;
+import io.github.harrythecake.cakeconfighub.shared.JoinOffer;
+import io.github.harrythecake.cakeconfighub.shared.SharedChat;
 import io.github.harrythecake.cakeconfighub.SharedKeyAccess;
 import io.github.harrythecake.cakeconfighub.SharedSettingsClient;
 import net.minecraft.client.Minecraft;
@@ -36,13 +40,15 @@ public final class CakeConfighubNeoForge {
 				CakeConfighubCommand.<CommandSourceStack>build((source, line) -> source.sendSuccess(() -> line, false))));
 		// chat buttons run /cakeconfighub only while it is a client command (NeoForge runs clicked client commands on the
 		// client: ClientPacketListener.sendUnsignedCommand/sendUnattendedCommand); else a click would reach the server
-		io.github.harrythecake.cakeconfighub.shared.SharedChat.setButtons(() -> {
-			var d = net.neoforged.neoforge.client.ClientCommandHandler.getDispatcher();
-			return d != null && d.getRoot().getChild(io.github.harrythecake.cakeconfighub.CommandHelp.ROOT) != null
-					? io.github.harrythecake.cakeconfighub.shared.ChatReply.Buttons.RUN : io.github.harrythecake.cakeconfighub.shared.ChatReply.Buttons.NONE;
-		});
+		JoinOffer.setCommandCheck(CakeConfighubNeoForge::registered);
+		SharedChat.setButtons(() -> registered() ? ChatReply.Buttons.RUN : ChatReply.Buttons.NONE);
 		// shared settings (ADR 0018): put this instance's changes into the profile when the game closes
 		NeoForge.EVENT_BUS.addListener(GameShuttingDownEvent.class, e -> SharedSettingsClient.exit(Minecraft.getInstance()));
+	}
+
+	private static boolean registered() {
+		var dispatcher = net.neoforged.neoforge.client.ClientCommandHandler.getDispatcher();
+		return dispatcher != null && dispatcher.getRoot().getChild(CommandHelp.ROOT) != null;
 	}
 
 	/** Forge/NeoForge's own modifier keys for shared settings (one per binding). */

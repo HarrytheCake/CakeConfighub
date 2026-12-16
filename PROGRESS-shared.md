@@ -1,8 +1,8 @@
 # Shared settings (CakeConfighub 0.2.0): progress notes
 
-Branch `cakeconfighub-shared` (worktree `F:/cake-worktrees/cakeconfighub-shared`). Never push, never merge into `main`.
+Archive of `cakeconfighub-shared`, merged and released as 0.2.0. Historical branch names, paths and procedures below are not current instructions.
 Design: the main folder's `docs/cakeconfighub-shared-settings-design.md`, ADR 0018 (amends 0011, 0014), `GLOSSARY.md`.
-Reference for everything built: `AGENTS.md` "Shared settings". This file is for whoever takes over; delete it when 0.2.0 is merged.
+Reference for everything built: `AGENTS.md` "Shared settings". For current build and PR instructions see `README.md`.
 
 ## Account keys + share links (2026-12-10, author's choice after Mojang refused the Worker)
 
@@ -145,7 +145,7 @@ newer REI) is still a combo (kept per instance); a negative, non-whole or over-a
 
 Author's idea (CLAUDE.md "Not built, idea: a `type: "key"` map field"), built by a subagent while the author was away
 (Discord request: no game launch, no push). Branch `cakeconfighub-keymap` from `cakeconfighub-shared` `0fbaae6`,
-worktree `F:/cake-worktrees/cakeconfighub-keymap`. Only map loading, value conversion and sync changed (core
+worktree `cakeconfighub-keymap`. Only map loading, value conversion and sync changed (core
 `configmap/KeyFormat` (new), `ConfigMap`, `ConfigFile`, `shared/Convert`, `shared/MapSettings`, three lang keys per
 language); **no screen code**, so merging next to the Cloud-screens work touches different files. Reference:
 `AGENTS.md` "Mods' own hotkeys"; glossary "Hotkey format".
@@ -190,7 +190,7 @@ except easy place, and each mapped toggle's `.hotkey.keys`), MaFgLib 26.1.2 + 4;
 validator (`format` field; a sample's COMBO value is fine and counted, BAD is an error), `allowedKeys` for
 `litematica:Hotkeys.invertGhostBlockRenderState.keys` ("host" in "ghost"), AGENTS.md/CONTRIBUTING/validator README.
 Validator against this branch: 154 maps / 215 samples / 0 errors (14 combo values counted).
-**Validator note:** the frozen `F:/cake-worktrees/maps-validator-core` (`81b7c5c`) can no longer compile the updated
+**Validator note:** the frozen `maps-validator-core` (`81b7c5c`) can no longer compile the updated
 `ValidateMaps` (no `KeyFormat`) and would refuse `type: "key"`: move it to this branch's head (or a later merge) before
 the next map round; CI's `CAKECONFIGHUB_REF` must name a commit with `KeyFormat`. `tools/schema_check.py` not run
 (Python `jsonschema`/`json5` modules missing).
@@ -632,7 +632,7 @@ Done: (1) `Welcome.joinedHere` (+2 `WelcomeTest` cases); (2) the favorite line m
 3. Opus reviews the summary and looks into only what looks off. Reusable before each release.
 The author still checks the screens and the Chinese wording in game once.
 
-Jars are in `F:/cake-worktrees/cakeconfighub-shared/cakeconfighub/build/libs/` (rebuilt 2026-12-09 from `ce33888`: join offer, security fixes, per-PC `device.json5`, `invert`). **Test in a Prism copy of each instance** (right click, Copy), so a real world's settings stay as they are. Close the game before swapping jars, and remove any older `cakeconfighub-*.jar` from the copy's `mods/`.
+Jars are in `build/libs/` (rebuilt 2026-12-09 from `ce33888`: join offer, security fixes, per-PC `device.json5`, `invert`). **Test in a Prism copy of each instance** (right click, Copy), so a real world's settings stay as they are. Close the game before swapping jars, and remove any older `cakeconfighub-*.jar` from the copy's `mods/`.
 
 | Instance (copy of) | Jar | Has (for S4) |
 |---|---|---|
@@ -705,9 +705,9 @@ All of the points below were **accepted as built** ("q1~q6 is all ok"): hand-mad
 ## Commands
 
 ```
-cd F:/cake-worktrees/cakeconfighub-shared/cakeconfighub
-JAVA_HOME="C:/Program Files/Java/jdk-25.0.4" ./gradlew :core:test -Pcake.versions=1.20.4   # unit tests
-JAVA_HOME="C:/Program Files/Java/jdk-25.0.4" ./gradlew build                                # all nine targets
+# From the repository root with JAVA_HOME set to JDK 25
+sh gradlew :core:test -Pcake.versions=1.20.4   # unit tests
+sh gradlew build                                # all nine targets
 # self-tests: AGENTS.md "Build, test, run" (modes 1, world, commands, list, shared A/B); take the dev-client lock first
 ```
 

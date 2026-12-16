@@ -193,7 +193,7 @@ final class ConfigHubSelfTest {
 		}
 	}
 
-	/** In a world: the key (F9 for the test only), then the two commands as the chat sends them (client commands). */
+	/** In a world: the key (F9 for the test only), then the two commands through a local-only dispatcher. */
 	private static void worldTick(Minecraft client) {
 		InputConstants.Key f9 = InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_F9);
 		switch (ticks) {
@@ -209,14 +209,14 @@ final class ConfigHubSelfTest {
 				KeyMapping.resetMapping();
 				client.setScreen(null);
 			}
-			case 10 -> client.player.connection.sendCommand("cakeconfighub");
+			case 10 -> SharedSelfTest.command("cakeconfighub");
 			case 15 -> {
 				log("/cakeconfighub opens the hub", client.screen instanceof ConfigHubScreen, screenName(client));
 				client.setScreen(null);
 			}
 			case 20 -> {
 				reloadsBefore = CakeConfighubClient.reloads();
-				client.player.connection.sendCommand("cakeconfighub reload");
+				SharedSelfTest.command("cakeconfighub reload");
 			}
 			case 25 -> {
 				shot(client, "cakeconfighub-selftest-reload.png");
