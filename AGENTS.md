@@ -1,6 +1,14 @@
 # CakeConfighub: agent reference
 
-Client-only mod (`cakeconfighub`, package `io.github.harrythecake.cakeconfighub`) built with the Cake multiloader kit in `buildSrc/`. See [Compatibility and status](README.md#compatibility-and-status) for active and released targets. Features: the **config hub** (one screen for the UI/HUD options of many mods; Save writes each value into that mod's own config file and asks the mod to reload) and **pack defaults** (the pack's wanted values, patched into those files at startup while the player hasn't changed them) and, from 0.2.0 (branch `cakeconfighub-shared`, all nine targets since S3), **shared settings** (key bindings, vanilla options and mods' options kept in named profiles outside the game folder, by setting id, so instances on any version share them; ADR 0018, see "Shared settings" below), and from 0.2.0 also the **cloud** (the CakeCloud client merged in 2026-12-09, ADR 0025: profiles kept on a CakeCloud server for the player's other PCs, only on a press; **off by default in 0.2.0**, see "Cloud" below). Apache-2.0 since 2026-12-08 (`LICENSE` + `NOTICE`; up to 0.1.1 MIT). Started 2026-11-24 by moving CakeUI's config hub out (built in CakeUI as C1–C5 2026-11-19, game-tested by the user 2026-11-23, never released there). **Released v0.1.0 (2026-11-24); 0.1.1 ships in Cakedition 2.8.0; 0.2.0 (shared settings, import, welcome; the cloud off by default) released 2026-12-16 (GitHub + GitLab), not in the pack yet. [0.3.0](https://github.com/HarrytheCake/CakeConfighub/releases/tag/v0.3.0) released on GitHub 2026-12-16 (14 targets and the Fabric 1.20.4 alias). [CurseForge submissions](https://github.com/HarrytheCake/CakeConfighub/actions/runs/49908474119) returned 14 file IDs; public visibility not verified. In-game verification of the release jars is deferred.**
+Client-only mod (`cakeconfighub`, package `io.github.harrythecake.cakeconfighub`) built with the Cake multiloader kit in `buildSrc/`. The config hub edits each mod's own file, pack defaults apply to untouched values at startup, and shared settings let instances use the same local profile across versions. Apache-2.0 since 2026-12-08 (`LICENSE` + `NOTICE`; through 0.1.1 MIT).
+
+## Status — 2026-12-16
+
+- [GitHub 0.3.0](https://github.com/HarrytheCake/CakeConfighub/releases/tag/v0.3.0) is published. All 15 downloads matched the PR and production builds: [14 client targets](README.md#compatibility-and-status) and one byte-identical Fabric 1.20.4 alias. Use the published SHA-256 values, not hashes from a local rebuild.
+- [CurseForge](https://github.com/HarrytheCake/CakeConfighub/actions/runs/49908474119) returned 14 distinct file IDs. Moderation and public visibility are unverified. Do not resubmit these files. `CURSEFORGE_PUBLISH` was restored to unset after the run.
+- **Testing:** all 14 release jars passed offline checks. In-game verification is deferred for every 0.3.0 target; see [Targets](#targets) for earlier dev-client coverage. No GitLab copy or pack update was made for 0.3.0.
+
+## Development and releases
 
 - **Decisions:** ADR 0011 (config maps, value-only writes, whose value wins, never a command), ADR 0013 (its own mod) and ADR 0018 (shared settings: the Cake folder in app-data, settings by meaning, key bindings in for sharing, shared values beat pack defaults), plus the design notes (all local to the Cakedition repo, never pushed). Terms: [`GLOSSARY.md`](GLOSSARY.md) (config map, config hub, pack default, untouched, record, reload hook; shared settings, profile, shared folder, setting id, join, join offer, favorite profile, sync, pull, pin, device-only, storage).
 - **Standalone:** needs no other mod (own JSON5 reader `json/`, copied from CakeUI; own `platform/` service) and no mod needs it. Other mods plug in by metadata (`cakeconfighub:reload`) or the optional API.
@@ -76,7 +84,9 @@ cakeconfighub/
 - **Opening:** Mod Menu's Configure (Fabric, `modmenu` entrypoint, Mod Menu compile-only), the mod list's Config button (NeoForge), the key "Open CakeConfighub" (**unbound**, own category `key.categories.cakeconfighub`; 26.x: category id `cakeconfighub:main`), `/cakeconfighub` (opens the hub on the next tick, after the chat screen closed). `/cakeconfighub reload` (`ConfigHub.reloadMaps()`) re-reads the maps, logs each problem and answers "N config map(s) read, M problem(s)". `/cakeconfighub help` (2026-11-26, the Cake command standard, Cakedition ADR 0015) prints core `CommandHelp` (usage + lang key per line; `cakeconfighub.command.help.*` in all three languages, `CommandHelpTest`) through common `HelpLines`. The tree is common `CakeConfighubCommand.build(feedback)` (every version), registered by Fabric's `FabricApiHooks.command()` and NeoForge 1.21.1/26.x's `RegisterClientCommandsEvent` (Forge 1.20.1 too); NeoForge 1.20.4 still has none (see Targets).
 - **Fabric API is optional** (`cake_fabric_api=false`; compile-only, plus runtime-only in the dev client): `CakeConfighubFabric` registers the tick (`fabric-lifecycle-events-v1`), the key (`fabric-key-binding-api-v1`; 26.x `fabric-key-mapping-api-v1`) and the command (`fabric-command-api-v2`) only when those modules are loaded (`FabricApiHooks` is the only class that touches Fabric API). Without it: pack defaults still apply, and Mod Menu (which needs Fabric API itself) is the only way in.
 
-## Cloud (0.2.0, ADR 0025; core `cloud/` + every version's `CloudGlue`)
+## Cloud (development clients and 0.2.0, ADR 0025)
+
+The following describes the experimental client in core `cloud/` and each version's `CloudGlue`. The 0.3.0 release jars have no cloud transport. A successful local server test does not verify the release jars or enable remote sync.
 
 The CakeCloud client moved in on 2026-12-09 (from branch `cakecloud-real`); CakeCloud = the Go server only (`cakecloud/server/`, `PROTOCOL.md` there).
 
@@ -128,7 +138,7 @@ Design: `docs/cakeconfighub-shared-settings-design.md` (Cakedition repo, local),
 
 ## Targets
 
-| Target | Pack defaults | Mod asset maps | Bundled third-party hub pages | Key | Command | Shared settings (exit sync) | Run in game |
+| Target | Pack defaults | Mod asset maps | Bundled third-party hub pages | Key | Command | Shared settings (exit sync) | Earlier dev-client coverage |
 |---|---|---|---|---|---|---|---|
 | Fabric 1.20.4 | yes (`preLaunch`) | yes | yes | with Fabric API | with Fabric API (+ the join offer's `offer`) | yes (`CLIENT_STOPPING`) | self-tests 1, world, commands, list, shared A/B |
 | NeoForge 1.20.4 | yes (early hook) | yes | yes | yes | **no** (would need a client-command mixin) | yes (`GameShuttingDownEvent`) | build + unit tests only |
@@ -202,6 +212,9 @@ Screenshots: `1.20.4/fabric/run/screenshots/cakeconfighub-selftest*.png` (hub li
 
 ## History
 
+- 2026-11-19 to 2026-11-23: config hub built and tested in CakeUI (C1–C5), never released there. CakeConfighub 0.1.0 released 2026-11-24; 0.1.1 shipped in Cakedition 2.8.0 and 2.9.0.
 - 2026-11-24: split out of CakeUI (ADR 0013): code moved with `git mv` (package `io.github.harrythecake.cakeui.configmap` → `io.github.harrythecake.cakeconfighub.configmap`), paths `config/cakeui/…` → `config/cakeconfighub/…`, metadata key `cakeui:reload` → `cakeconfighub:reload`, lang `cakeui.hub.*` / `cakeui.map.*` → `cakeconfighub.*`, layout map source dropped; new: own entry points, Mod Menu screen, key, `/cakeconfighub [reload]`.
 - 2026-12-04 (branch `cakeconfighub-shared`): S4 first-wave share maps + `ini` format + `ModMapsTest`; S5 translations of the sync log/status/summaries (`SharedText`, 93 keys); self-tests Fabric 1.20.4 shared A/B (zh_tw/zh_cn) + commands PASS.
 - 2026-12-08 (branch `cakeconfighub-shared`, author's request): join offer + favorite profile + `use`/`offer`/`shared` + API 3 (Fabric 1.20.4; logic in core). See `PROGRESS-shared.md` "Join offer".
+- 2026-12-16: 0.2.0 released on GitHub and GitLab with shared settings, import and welcome on nine targets. CakeCloud was off by default.
+- 2026-12-16: [0.3.0](changelog/0.3.0.md) added Fabric and NeoForge 26.2–26.4, paused Fabric 1.21.11 and shipped the redesigned screens on every active target. The release jars support local profiles only.
