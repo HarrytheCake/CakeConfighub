@@ -1,6 +1,6 @@
 # CakeConfighub
 
-[![Build and tests on main](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml) · [Downloads](https://github.com/HarrytheCake/CakeConfighub/releases) · [Report a problem](https://github.com/HarrytheCake/CakeConfighub/issues)
+[![Build and tests on main](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml) · [Downloads](https://github.com/HarrytheCake/CakeConfighub/releases) · [Report a problem](https://github.com/HarrytheCake/CakeConfighub/issues) · **English** · [简体中文](README.zh-CN.md)
 
 Change HUD and interface settings for multiple mods on one screen. Share a profile between installations, or keep individual settings on this PC. CakeConfighub edits only the values you choose in each mod’s own file, preserving comments, order and unrelated settings.
 
@@ -9,6 +9,25 @@ Change HUD and interface settings for multiple mods on one screen. Share a profi
 1. Choose **one jar** from [GitHub Releases](https://github.com/HarrytheCake/CakeConfighub/releases) matching both your Minecraft version and loader. For example, `cakeconfighub-fabric-1.20.4-0.3.0.jar` is for Fabric on 1.20.4. The short `cakeconfighub-0.3.0.jar` is the same file. Don’t install both.
 2. Put it in your client’s `mods/` folder. No server installation is needed. On Fabric, add **Fabric API** for the key binding and commands, and **Mod Menu** for the Configure button. Both are optional for pack defaults.
 3. Start Minecraft. In **Mod Menu** (Fabric) or **Mods** (Forge and NeoForge), select **CakeConfighub → Configure / Config**. You should see a list of mods with settings available to edit.
+
+## Bring your settings along
+
+A **profile** keeps your key bindings, options and mods' settings on this PC, so every instance can use them. CakeConfighub offers it in chat about two seconds after you join a world or server. Only you see the line. Nothing is sent to the server.
+
+### First time: make your first profile
+
+![The welcome line in chat with [Set up…] highlighted, and /cakeconfighub welcome typed in the chat box. Both open the welcome screen, where you find settings from another instance or make a profile from this one.](docs/images/first-time.png)
+
+1. Click **[Set up…]**, or type `/cakeconfighub welcome`.
+2. On the welcome screen, pick **Find settings from my other instances…** to copy settings from another installation (it is only read), or **Make a profile from this instance's settings**.
+
+### Every other instance: use your favorite profile
+
+![The shared settings line in chat with [Use favorite profile My settings] highlighted.](docs/images/favorite-profile.png)
+
+In another instance or modpack on the same PC, click **[Use favorite profile …]**. CakeConfighub backs up the files it touches, then your key bindings and options apply at once. **[Choose a profile…]** picks a different one; **[Don't show again]** stops asking in this instance. The last profile you made or joined is your favorite.
+
+The chat lines need client commands: on Fabric, install Fabric API. On Forge 1.20.1, type `/cakeconfighub welcome`; a clicked button fills in its command for you to send with Enter. On NeoForge 1.20.4, open CakeConfighub from the mod list, then **Shared settings…**.
 
 ## Compatibility and status
 
