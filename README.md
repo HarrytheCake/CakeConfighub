@@ -1,6 +1,6 @@
 # CakeConfighub
 
-[![Build and tests on main](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml) · [Downloads](https://github.com/HarrytheCake/CakeConfighub/releases) · [Report a problem](https://github.com/HarrytheCake/CakeConfighub/issues)
+[![Build and tests on main](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/HarrytheCake/CakeConfighub/actions/workflows/build.yml) · [Downloads](https://github.com/HarrytheCake/CakeConfighub/releases) · [Report a problem](https://github.com/HarrytheCake/CakeConfighub/issues) · **English** · [简体中文](README.zh-CN.md)
 
 Change HUD and interface settings for multiple mods on one screen. Share a profile between installations, or keep individual settings on this PC. CakeConfighub edits only the values you choose in each mod’s own file, preserving comments, order and unrelated settings.
 
