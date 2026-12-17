@@ -2,11 +2,12 @@
 
 Client-only mod (`cakeconfighub`, package `io.github.harrythecake.cakeconfighub`) built with the Cake multiloader kit in `buildSrc/`. The config hub edits each mod's own file, pack defaults apply to untouched values at startup, and shared settings let instances use the same local profile across versions. Apache-2.0 since 2026-12-08 (`LICENSE` + `NOTICE`; through 0.1.1 MIT).
 
-## Status — 2026-12-16
+## Status — 2026-12-17
 
 - [GitHub 0.3.0](https://github.com/HarrytheCake/CakeConfighub/releases/tag/v0.3.0) is published. All 15 downloads matched the PR and production builds: [14 client targets](README.md#compatibility-and-status) and one byte-identical Fabric 1.20.4 alias. Use the published SHA-256 values, not hashes from a local rebuild.
 - [CurseForge](https://github.com/HarrytheCake/CakeConfighub/actions/runs/49908474119) returned 14 distinct file IDs. Moderation and public visibility are unverified. Do not resubmit these files. `CURSEFORGE_PUBLISH` was restored to unset after the run.
 - **Testing:** all 14 release jars passed offline checks. In-game verification is deferred for every 0.3.0 target; see [Targets](#targets) for earlier dev-client coverage. No GitLab copy or pack update was made for 0.3.0.
+- **README images** (2026-12-17): `docs/images/first-time.png` and `favorite-profile.png`, each with a `.zh-CN` copy, are Fabric 1.20.4 dev-client shots from the welcome self-test at 1280×720, annotated afterwards. The shots used throwaway, uncommitted tweaks: the chat opens with `/cakeconfighub welcome` typed, and the cursor moves off the welcome screen. A second run in a fresh run folder with the same `sharedDir` shows the join offer. The CurseForge description links these images by their raw `main` URLs: keep the file names. `README.zh-CN.md` covers players only; pack-maker and developer docs stay in English, and only `README.md` has the generated version table.
 
 ## Development and releases
 
