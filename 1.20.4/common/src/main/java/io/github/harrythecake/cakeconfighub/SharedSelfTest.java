@@ -20,6 +20,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import com.mojang.brigadier.CommandDispatcher;
 
@@ -46,8 +47,9 @@ import java.util.List;
  * "offer on" brings it back; then runs the line's Use command (through the real command tree) to join "SelfTest" using
  * the profile's settings, and the offer is gone after that; then checks J and
  * 95 arrived live, the pin kept X, the two values didn't fit and were kept out; a change "another instance" makes
- * arrives through {@code CakeConfighubApi.requestPull}; status; Turn off keeps values; Restore puts the join's backup
- * back.
+ * arrives through {@code CakeConfighubApi.requestPull}; status; a pull with nothing new needs no restart; another
+ * instance's mipmap levels and language arrive without a resource reload (the language's text only) and say "after a
+ * restart"; Turn off keeps values; Restore puts the join's backup back (the language too, again text only).
  * </ul>
  * Logs "CakeConfighub shared self-test: … (PASS|FAIL)" lines and ends with "CakeConfighub shared self-test &lt;phase&gt;
  * done".
@@ -63,6 +65,7 @@ final class SharedSelfTest {
 	private static boolean actionRan;
 	private static SharedSettingsScreen page;
 	private static Instant pullAt;
+	private static String langBefore = "en_us";
 	static final String OTHER = "Other profile 其他";
 	private static final List<Component> said = new ArrayList<>();
 
@@ -273,6 +276,31 @@ final class SharedSelfTest {
 			check("status names the profile", status.size() > 2 && all.contains(PROFILE), all);
 			check("status in the game's language (" + SharedText.language() + ")",
 					all.contains(SharedText.tr("cakeconfighub.log.status.storage", "").trim()), all);
+			// nothing new: no restart note (the control for the two below)
+			SyncEngine.Result idle = SharedSettingsClient.pullNow(mc);
+			check("a pull with nothing new needs no restart", !idle.restartNeeded && idle.problems.isEmpty(), idle.summary());
+			// "another instance" on this PC changes the mipmap levels (device-only): applied, no reload, after a restart
+			int mipmaps = mc.options.mipmapLevels().get() == 2 ? 3 : 2;
+			String device = SharedSettings.device().id();
+			Instant mipAt = Instant.now().plusSeconds(3);
+			storage().update(PROFILE, pr -> pr.put("minecraft:mipmapLevels", new Profile.Entry(Value.number(mipmaps), mipAt,
+					"Self-test other (Fabric 1.20.4)"), device, true));
+			SyncEngine.Result mip = SharedSettingsClient.pullNow(mc);
+			check("mipmap levels applied without a resource reload, after a restart", mc.options.mipmapLevels().get() == mipmaps
+					&& mc.getOverlay() == null && mip.restartNeeded, mc.options.mipmapLevels().get() + " overlay " + mc.getOverlay()
+					+ " restart " + mip.restartNeeded);
+			// ... and the language: only its text reloads (a full reload ran a big pack out of memory, 2026-12-19)
+			langBefore = mc.getLanguageManager().getSelected();
+			String lang = langBefore.equals("en_us") ? "zh_cn" : "en_us";
+			String textBefore = I18n.get("options.language");
+			Instant langAt = Instant.now().plusSeconds(4);
+			storage().update(PROFILE, pr -> pr.put("minecraft:lang", new Profile.Entry(Value.text(lang), langAt,
+					"Self-test other (Fabric 1.20.4)"), "", false));
+			SyncEngine.Result lr = SharedSettingsClient.pullNow(mc);
+			check("language " + langBefore + " → " + lang + ": text reloaded, no resource reload, after a restart",
+					mc.getLanguageManager().getSelected().equals(lang) && mc.options.languageCode.equals(lang)
+							&& !I18n.get("options.language").equals(textBefore) && mc.getOverlay() == null && lr.restartNeeded,
+					textBefore + " → " + I18n.get("options.language") + " overlay " + mc.getOverlay() + " restart " + lr.restartNeeded);
 			page = new SharedSettingsScreen(mc.screen);
 			mc.setScreen(page);
 		} else if (ticks == 25) {
@@ -283,8 +311,12 @@ final class SharedSelfTest {
 			check("join backup listed", !bk.isEmpty(), bk.size());
 			if (!bk.isEmpty()) {
 				boolean live = SharedSettingsClient.restore(mc, bk.get(0));
-				check("Restore put the old key.jump back live", live && mc.options.keyJump.saveString().equals("key.keyboard.space")
+				check("Restore put the old key.jump back live", mc.options.keyJump.saveString().equals("key.keyboard.space")
 						&& mc.options.fov().get() == 70, mc.options.keyJump.saveString() + " fov " + mc.options.fov().get());
+				// the language changed back too (text only, no resource reload), so not all of it is live
+				check("Restore put the language back (" + langBefore + "), no resource reload, after a restart",
+						!live && mc.getLanguageManager().getSelected().equals(langBefore) && mc.getOverlay() == null,
+						mc.getLanguageManager().getSelected() + " live " + live + " overlay " + mc.getOverlay());
 				check("Restore left shared settings off", !SharedSettings.enabled(), "");
 			}
 			page.showTab(SharedSettingsScreen.Tab.BACKUPS);
