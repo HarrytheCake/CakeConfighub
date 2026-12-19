@@ -26,9 +26,9 @@ import java.util.Set;
  * Shared settings in the running game (ADR 0018), on the game thread: the first sync once the game has loaded (files
  * again plus key bindings; the files had their sync at preLaunch already), Pull now (the page, {@code /cakeconfighub
  * sync}, {@code CakeConfighubApi.requestPull}), the exit sync (only puts this instance's changes in), joining and
- * Restore. Applied values take effect live: options.txt through {@code Options.load()} (with the GUI scale and language
- * redone when they changed), other mods through their reload hook, else after a restart. The game never restarts
- * itself.
+ * Restore. Applied values take effect live: options.txt through {@code Options.load()} (the GUI scale redone and the
+ * language's text reloaded when they changed, never every resource), other mods through their reload hook, else after a
+ * restart. The game never restarts itself.
  */
 public final class SharedSettingsClient {
 	private static boolean started;
@@ -175,23 +175,41 @@ public final class SharedSettingsClient {
 		};
 	}
 
-	/** options.txt → the running game: every option's own callback runs; GUI scale and language are redone. */
+	/**
+	 * options.txt → the running game: every option's own callback runs; the GUI scale is redone and the language's text
+	 * reloaded. False (after a restart) when the language or the mipmap levels changed.
+	 */
 	private static boolean reloadVanilla(Minecraft mc) {
 		Options o = mc.options;
 		int gui = o.guiScale().get();
 		String lang = o.languageCode;
+		int mipmaps = o.mipmapLevels().get();
 		o.load();
 		o.save();  // the file as the game took it (a value it clamped shows up for SyncEngine.noteHeld)
 		KeyMapping.resetMapping();
 		if (o.guiScale().get() != gui) {
 			mc.resizeDisplay();
 		}
+		boolean live = true;
 		if (!o.languageCode.equals(lang)) {
-			mc.getLanguageManager().setSelected(o.languageCode);
-			mc.reloadResourcePacks();
+			reloadLanguage(mc, o.languageCode);
+			live = false;  // text other mods made from the old language (their search indexes, cached names) follows at the next start
+		}
+		if (o.mipmapLevels().get() != mipmaps) {
+			live = false;  // mipmaps change only with a full resource reload, which a sync never starts
 		}
 		o.broadcastOptions();
-		return true;
+		return live;
+	}
+
+	/**
+	 * The new language's text only, never {@code reloadResourcePacks()} as the language screen does: that rebuilds every
+	 * texture and model too, and on a big pack in a world it ran out of memory (NeoForge 1.21.1, 4 GB, 2026-12-19).
+	 */
+	private static void reloadLanguage(Minecraft mc, String code) {
+		mc.getLanguageManager().setSelected(code);
+		mc.getLanguageManager().onResourceManagerReload(mc.getResourceManager());
+		// the item search trees: the language manager's own callback rebuilds them
 	}
 
 	/** The storages' labels, for the page (a translation key or text). */
