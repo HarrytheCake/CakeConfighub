@@ -219,4 +219,4 @@ Screenshots: `1.20.4/fabric/run/screenshots/cakeconfighub-selftest*.png` (hub li
 - 2026-12-08 (branch `cakeconfighub-shared`, author's request): join offer + favorite profile + `use`/`offer`/`shared` + API 3 (Fabric 1.20.4; logic in core). See `PROGRESS-shared.md` "Join offer".
 - 2026-12-16: 0.2.0 released on GitHub and GitLab with shared settings, import and welcome on nine targets. CakeCloud was off by default.
 - 2026-12-16: [0.3.0](changelog/0.3.0.md) added Fabric and NeoForge 26.2–26.4, paused Fabric 1.21.11 and shipped the redesigned screens on every active target. The release jars support local profiles only.
-- 2026-12-19 (branch `hub-language-reload`): a joined profile's language reloads only the language's text, not every resource (out of memory on a NeoForge 1.21.1 pack in a world); language and mipmap changes report "after a restart".
+- 2026-12-19 (branch `hub-language-reload`, [0.3.1](changelog/0.3.1.md) on merge): a joined profile's language reloads only the language's text, not every resource (out of memory on a NeoForge 1.21.1 pack in a world); language and mipmap changes report "after a restart".
