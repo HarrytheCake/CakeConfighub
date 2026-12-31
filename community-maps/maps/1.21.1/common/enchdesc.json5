@@ -1,0 +1,18 @@
+// Enchantment Descriptions 21.1.x (config/enchdesc.json).
+// Leave display text and styling local.
+// Samples: samples/1.21.1-fabric-enchdesc-21.1.11, samples/1.21.1-neoforge-enchdesc-{21.1.9,21.1.11}
+{
+  format: 1,
+  mod: "enchdesc",
+  versions: ">=21.1 <21.2",
+  file: "config/enchdesc.json",
+  type: "json",
+  hub: false,
+  title: "Enchantment Descriptions",
+  options: [
+    { key: "enabled.value", type: "bool" },
+    { key: "only_on_books.value", type: "bool" },
+    { key: "only_in_enchanting_table.value", type: "bool" },
+    { key: "require_keybind.value", type: "bool" },
+  ],
+}

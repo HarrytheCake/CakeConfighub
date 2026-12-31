@@ -1,0 +1,20 @@
+// refinedstorage.toml for Refined Storage 2.0.15. Only UI switches. Leave balance, filters, unverified choices and row limits local.
+// Samples: samples/1.21.1-fabric-refinedstorage-2.0.15
+{
+  format: 1,
+  mod: "refinedstorage",
+  versions: ">=2.0 <2.1",
+  file: "config/refinedstorage.toml",
+  type: "toml",
+  hub: false,
+  title: "Refined Storage",
+  options: [
+    { key: "smoothScrolling", type: "bool" },
+    { key: "autocraftingNotification", type: "bool" },
+    { key: "searchBoxAutoSelected", type: "bool", shareId: "searchFieldAutoSelected" },
+    { key: "grid.largeFont", type: "bool" },
+    { key: "grid.preventSortingWhileShiftIsDown", type: "bool" },
+    { key: "grid.detailedTooltip", type: "bool" },
+    { key: "grid.rememberSearchQuery", type: "bool" },
+  ],
+}

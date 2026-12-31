@@ -1,0 +1,16 @@
+// farmersdelight-client.toml (1.20.1-1.3.4). Only the flat overlay and tooltip layout is covered. Earlier releases use a client table.
+// Samples: samples/1.20.1-forge-farmersdelight-1.20.1_1.3.4
+{
+  format: 1,
+  mod: "farmersdelight",
+  title: "Farmer's Delight",
+  versions: ">=1.20.1-1.3 <1.20.1-1.4",
+  file: "config/farmersdelight-client.toml",
+  type: "toml",
+  hub: false,
+  options: [
+    { key: "enableNourishmentHungerOverlay", type: "bool" },
+    { key: "enableComfortHealthOverlay", type: "bool" },
+    { key: "enableFoodEffectTooltip", type: "bool" },
+  ],
+}

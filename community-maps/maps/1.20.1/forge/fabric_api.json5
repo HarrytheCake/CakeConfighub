@@ -1,0 +1,15 @@
+// Forgified Fabric API 0.92.6 (config/fabric/indigo-renderer.properties).
+// Indigo lighting follows the renderer. Leave diagnostics and compatibility fixes local.
+// Samples: samples/1.20.1-forge-fabric_api-0.92.6
+{
+  format: 1,
+  mod: "fabric_api",
+  versions: ">=0.92 <0.93",
+  file: "config/fabric/indigo-renderer.properties",
+  type: "properties",
+  hub: false,
+  title: "Forgified Fabric API",
+  options: [
+    { key: "ambient-occlusion-mode", type: "enum", values: ["vanilla", "enhanced", "emulate", "hybrid"], device: true },
+  ],
+}

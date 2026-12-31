@@ -1,0 +1,23 @@
+// AppleSkin >=3.0 <4 on 1.21.1 (config/appleskin.json5).
+// HUD and tooltip preferences only. Debug output stays local.
+// Samples: samples/1.21.1-fabric-appleskin-3.0.6
+{
+  format: 1,
+  mod: "appleskin",
+  versions: ">=3.0 <4",
+  file: "config/appleskin.json5",
+  type: "json5",
+  hub: false,
+  title: "AppleSkin",
+  options: [
+    { key: "showFoodValuesInTooltip", type: "bool" },
+    { key: "showFoodValuesInTooltipAlways", type: "bool" },
+    { key: "showSaturationHudOverlay", type: "bool" },
+    { key: "showFoodValuesHudOverlay", type: "bool" },
+    { key: "showFoodValuesHudOverlayWhenOffhand", type: "bool" },
+    { key: "showFoodExhaustionHudUnderlay", type: "bool" },
+    { key: "showFoodHealthHudOverlay", type: "bool" },
+    { key: "showVanillaAnimationsOverlay", type: "bool" },
+    { key: "maxHudOverlayFlashAlpha", type: "float", min: 0, max: 1 },
+  ],
+}

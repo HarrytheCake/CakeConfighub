@@ -1,0 +1,37 @@
+// Applied Energistics 2 15.4.12 (config/ae2/client.json).
+// Power unit and debug overlays stay local. Terminal margin follows the screen.
+// Samples: samples/1.20.1-fabric-ae2-15.4.12
+{
+  format: 1,
+  mod: "ae2",
+  versions: ">=15.4 <15.5",
+  file: "config/ae2/client.json",
+  type: "json",
+  hub: false,
+  title: "Applied Energistics 2",
+  options: [
+    { key: "client.disableColoredCableRecipesInJEI", type: "bool", shareId: "recipeViewers.disableColoredCableRecipesInRecipeViewer" },
+    { key: "client.enableFacadesInJEI", type: "bool", shareId: "recipeViewers.enableFacadesInRecipeViewer" },
+    { key: "client.enableFacadeRecipesInJEI", type: "bool", shareId: "recipeViewers.enableFacadeRecipesInRecipeViewer" },
+    { key: "client.exposeInventoryToEmi", type: "bool", shareId: "recipeViewers.provideNetworkInventoryToEmi" },
+    { key: "client.enableEffects", type: "bool" },
+    { key: "client.useTerminalUseLargeFont", type: "bool" },
+    { key: "client.useColoredCraftingStatus", type: "bool" },
+    { key: "client.showPlacementPreview", type: "bool" },
+    { key: "client.notifyForFinishedCraftingJobs", type: "bool" },
+    { key: "client.clearGridOnClose", type: "bool", shareId: "terminals.clearGridOnClose" },
+    { key: "client.terminalMargin", type: "int", device: true, shareId: "terminals.terminalMargin" },
+    { key: "terminals.terminalStyle", type: "enum", values: ["small", "medium", "tall", "full"], rename: { small: "SMALL", medium: "MEDIUM", tall: "TALL", full: "FULL" } },
+    { key: "terminals.pinAutoCraftedItems", type: "bool" },
+    { key: "search.searchModNameInTooltips", type: "bool" },
+    { key: "search.useExternalSearch", type: "bool" },
+    { key: "search.clearExternalSearchOnOpen", type: "bool" },
+    { key: "search.syncWithExternalSearch", type: "bool" },
+    { key: "search.rememberLastSearch", type: "bool" },
+    { key: "search.autoFocusSearch", type: "bool" },
+    { key: "tooltips.showCellUpgrades", type: "bool" },
+    { key: "tooltips.showCellContent", type: "bool" },
+    { key: "tooltips.maxCellContentShown", type: "int", min: 1, max: 32 },
+    { key: "tooltips.enableGuideHotkey", type: "bool" },
+  ],
+}

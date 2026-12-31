@@ -1,0 +1,21 @@
+// Storage Drawers 12.2.2 (config/storagedrawers-client.toml).
+// Render distances follow the device. Common gameplay settings stay local.
+// Samples: samples/1.20.4-neoforge-storagedrawers-12.2.2
+{
+  format: 1,
+  mod: "storagedrawers",
+  versions: ">=12.2 <12.3",
+  file: "config/storagedrawers-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Storage Drawers",
+  options: [
+    { key: "General.invertShift", type: "bool" },
+    { key: "General.invertClick", type: "bool" },
+    { key: "Render.labelRenderDistance", type: "float", device: true },
+    { key: "Render.quantityRenderDistance", type: "float", device: true },
+    { key: "Render.quantityFadeDistance", type: "float", device: true },
+    { key: "Integration.enableWaila", type: "bool" },
+    { key: "Integration.enableTheOneProbe", type: "bool" },
+  ],
+}

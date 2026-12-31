@@ -1,0 +1,15 @@
+// CreativeCore 2.14.16 in config/creativecore-client.json.
+// Fabric writes only the GUI scale limit. No bounds are declared.
+// Samples: samples/26.1.2-fabric-creativecore-2.14.16
+{
+  format: 1,
+  mod: "creativecore",
+  versions: ">=2.14 <2.15",
+  file: "config/creativecore-client.json",
+  type: "json",
+  hub: false,
+  title: "CreativeCore",
+  options: [
+    { key: "maxGuiScale", type: "int" },
+  ],
+}

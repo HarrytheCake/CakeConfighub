@@ -1,0 +1,20 @@
+// config/artifacts/client.toml (>=13.2.4 <=13.2.5). Only the HUD and visuals are shared. Item effects and balance stay local.
+// Samples: samples/1.21.1-neoforge-artifacts-13.2.5
+{
+  format: 1,
+  mod: "artifacts",
+  versions: ">=13.2 <13.3",
+  file: "config/artifacts/client.toml",
+  type: "toml",
+  hub: false,
+  title: "Artifacts",
+  options: [
+    { key: "cooldownOverlayOffset", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "enableCooldownOverlay", type: "bool" },
+    { key: "heliumFlamingoOverlayOffset", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "showArtifactsOnPlayers", type: "bool" },
+    { key: "showFirstPersonGloves", type: "bool" },
+    { key: "showTooltips", type: "bool" },
+    { key: "useModdedMimicTextures", type: "bool" },
+  ],
+}

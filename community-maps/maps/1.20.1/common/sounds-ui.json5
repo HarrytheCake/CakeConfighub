@@ -1,0 +1,38 @@
+// Sounds 2.2.1 (config/sounds/ui.json).
+// Sound switches only. Skip keywords, identifiers, lists and numbers without verified bounds.
+// Samples: samples/1.20.1-fabric-sounds-2.2.1
+{
+  format: 1,
+  mod: "sounds",
+  versions: ">=2.2 <2.3",
+  file: "config/sounds/ui.json",
+  type: "json",
+  hub: false,
+  title: "Sounds",
+  shareAs: "sounds",
+  options: [
+    { key: "hotbarScrollSoundEffect.enabledDynamic", type: "bool" },
+    { key: "hotbarScrollSoundEffect.shouldPlay", type: "bool" },
+    { key: "hotbarPickSoundEffect.enabledDynamic", type: "bool" },
+    { key: "hotbarPickSoundEffect.shouldPlay", type: "bool" },
+    { key: "inventoryOpenSoundEffect.enabledDynamic", type: "bool" },
+    { key: "inventoryOpenSoundEffect.shouldPlay", type: "bool" },
+    { key: "inventoryCloseSoundEffect.enabledDynamic", type: "bool" },
+    { key: "inventoryCloseSoundEffect.shouldPlay", type: "bool" },
+    { key: "inventoryScrollSoundEffect.shouldPlay", type: "bool" },
+    { key: "inventoryTypingSoundEffect.shouldPlay", type: "bool" },
+    { key: "ignoreEmptyInventorySlots", type: "bool" },
+    { key: "itemDropSoundEffect.enabledDynamic", type: "bool" },
+    { key: "itemDropSoundEffect.shouldPlay", type: "bool" },
+    { key: "itemCopySoundEffect.enabledDynamic", type: "bool" },
+    { key: "itemCopySoundEffect.shouldPlay", type: "bool" },
+    { key: "itemDeleteSoundEffect.enabledDynamic", type: "bool" },
+    { key: "itemDeleteSoundEffect.shouldPlay", type: "bool" },
+    { key: "itemDragSoundEffect.enabledDynamic", type: "bool" },
+    { key: "itemDragSoundEffect.shouldPlay", type: "bool" },
+    { key: "itemClickSoundEffect.enabledDynamic", type: "bool" },
+    { key: "itemClickSoundEffect.shouldPlay", type: "bool" },
+    { key: "ignoreEmptyHotbarSlots", type: "bool" },
+    { key: "enableItemSoundCooldown", type: "bool" },
+  ],
+}

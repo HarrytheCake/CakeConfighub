@@ -1,0 +1,18 @@
+// CIT Resewn 1.1.5 (config/citresewn.json).
+// Cache timing follows the device. Diagnostic filters stay local.
+// Samples: samples/1.20.1-fabric-citresewn-1.1.5
+{
+  format: 1,
+  mod: "citresewn",
+  versions: ">=1.1 <1.2",
+  file: "config/citresewn.json",
+  type: "json",
+  hub: false,
+  title: "CIT Resewn",
+  shareAs: "citresewn",
+  options: [
+    { key: "enabled", type: "bool" },
+    { key: "cache_ms", type: "int", min: 0, max: 5000, step: 50, device: true },
+    { key: "broken_paths", type: "bool" },
+  ],
+}

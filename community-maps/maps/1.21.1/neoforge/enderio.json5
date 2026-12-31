@@ -1,0 +1,17 @@
+// enderio/base-client.toml (8.2.15-beta).
+// Skip bare hexadecimal colours because the colour writer adds a hash prefix.
+// Samples: samples/1.21.1-neoforge-enderio-8.2.15_beta
+{
+  format: 1,
+  mod: "enderio",
+  versions: ">=8.2 <8.3",
+  file: "config/enderio/base-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Ender IO",
+  options: [
+    { key: "behavior.travelKeyHoldDelayTicks", type: "int", min: 0, max: 2147483647 },
+    { key: "visual.machineParticles", type: "bool" },
+    { key: "visual.anchorsUseIconAsBlock", type: "bool" },
+  ],
+}

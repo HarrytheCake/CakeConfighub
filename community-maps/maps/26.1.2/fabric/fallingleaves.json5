@@ -1,0 +1,25 @@
+// Falling Leaves 2.0.9, config/fallingleaves2.json.
+// Skip debug, lists and internal flags. Rates use the 2.x scale.
+// Samples: samples/26.1.2-fabric-fallingleaves-2.0.9
+{
+  format: 1,
+  mod: "fallingleaves",
+  versions: ">=2.0 <2.1",
+  file: "config/fallingleaves2.json",
+  type: "json",
+  hub: false,
+  title: "Falling Leaves",
+  options: [
+    { key: "enabled", type: "bool" },
+    { key: "leafSize", type: "int", min: 1, max: 10 },
+    { key: "leafLifespan", type: "int", min: 100, max: 600 },
+    { key: "leafSpawnRate", type: "int", min: 0, max: 40 },
+    { key: "coniferLeafSpawnRate", type: "int", min: 0, max: 40 },
+    { key: "dropFromPlayerPlacedBlocks", type: "bool" },
+    { key: "leavesOnBlockHit", type: "bool" },
+    { key: "minimumFreeSpaceBelow", type: "int", min: 1, max: 20 },
+    { key: "windEnabled", type: "bool" },
+    { key: "startingSpawnRadius", type: "int", min: 0, max: 23, device: true },
+    { key: "maxDecayLeaves", type: "int", min: 0, max: 30 },
+  ],
+}

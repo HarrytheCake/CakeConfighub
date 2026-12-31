@@ -1,0 +1,15 @@
+// MidnightLib (config/midnightlib.json, >=1.5.2 <1.6).
+// Only the configuration list button mode is stored here.
+// Samples: samples/1.20.4-fabric-midnightlib-1.5.3
+{
+  format: 1,
+  mod: "midnightlib",
+  versions: ">=1.5.2 <1.6",
+  file: "config/midnightlib.json",
+  type: "json",
+  hub: false,
+  title: "MidnightLib",
+  options: [
+    { key: "config_screen_list", type: "enum", values: ["TRUE", "FALSE", "MODMENU"] },
+  ],
+}

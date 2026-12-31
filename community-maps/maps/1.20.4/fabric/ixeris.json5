@@ -1,0 +1,27 @@
+// Ixeris 4.7.1 (config/ixeris.toml).
+// Device-only input and threading settings. Skip debug logs and coupled buffer limits.
+// Samples: samples/1.20.4-fabric-ixeris-4.7.1
+{
+  format: 1,
+  mod: "ixeris",
+  versions: ">=4.7 <4.8",
+  file: "config/ixeris.toml",
+  type: "toml",
+  hub: false,
+  title: "Ixeris",
+  device: true,
+  options: [
+    { key: "enabledOnWindows", type: "bool" },
+    { key: "enabledOnMacOS", type: "bool" },
+    { key: "enabledOnLinux", type: "bool" },
+    { key: "enabledOnOtherPlatforms", type: "bool" },
+    { key: "allowBusyWaitInFramerateLimiter", type: "bool" },
+    { key: "aggressiveCaching", type: "bool" },
+    { key: "flexibleThreading", type: "bool" },
+    { key: "fullyBlockingMode", type: "bool" },
+    { key: "eventPollingThreadPriority", type: "int", min: 0, max: 10 },
+    { key: "bufferedRawInput.mouse", type: "bool" },
+    { key: "bufferedRawInput.keyboard", type: "bool" },
+    { key: "bufferedRawInput.messageOptimizationStrategy", type: "enum", values: ["DEFAULT", "UNOPTIMIZED", "THROTTLED", "NOLEGACY"] },
+  ],
+}

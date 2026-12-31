@@ -1,0 +1,21 @@
+// config/structure_gel-client.toml for Structure Gel API 2.22.0.
+// Building Tool performance settings depend on hardware. World settings stay local.
+// Samples: samples/26.1.2-neoforge-structure_gel-2.22.0
+{
+  format: 1,
+  mod: "structure_gel",
+  versions: ">=2.22 <2.23",
+  file: "config/structure_gel-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Structure Gel API",
+  options: [
+    { key: "structure_block.show_structure_block_info", type: "bool" },
+    { key: "structure_block.show_invisible.air", type: "bool" },
+    { key: "structure_block.show_invisible.structure_void", type: "bool" },
+    { key: "structure_block.show_invisible.barrier", type: "bool" },
+    { key: "structure_block.show_invisible.light", type: "bool" },
+    { key: "building_tool.thread_building_tool", type: "bool", device: true },
+    { key: "building_tool.max_clone_compile_time", type: "int", min: 0, max: 1000000000, device: true },
+  ],
+}

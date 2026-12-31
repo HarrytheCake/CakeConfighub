@@ -1,0 +1,15 @@
+// Cristel Lib 3.1.13, built_in_packs.json5. Share pack visibility in the menu. Omit pack lists because they control pack selection.
+// Samples: samples/26.1.2-fabric-cristellib-3.1.13
+{
+  format: 1,
+  mod: "cristellib",
+  shareAs: "cristellib",
+  versions: ">=3.1 <3.2",
+  file: "config/cristellib/built_in_packs.json5",
+  type: "json5",
+  hub: false,
+  title: "Cristel Lib",
+  options: [
+    { key: "hideAllPacksInScreen", type: "bool" },
+  ],
+}

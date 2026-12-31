@@ -1,0 +1,24 @@
+// papyrus-client.toml (>=1.1.0 <1.1.1) on Fabric and NeoForge. All client preferences shared.
+// Server settings and defaults stay local to each installation.
+// Samples: samples/1.21.1-neoforge-papyrus-1.1.0
+{
+  format: 1,
+  mod: "papyrus",
+  versions: ">=1.1 <1.2",
+  file: "config/papyrus-client.toml",
+  type: "toml",
+  title: "Papyrus Config Library",
+  hub: false,
+  options: [
+    { key: "watchFiles", type: "bool" },
+    { key: "screen.pauseMenuButton", type: "bool" },
+    { key: "screen.pauseMenuButtonPosition", type: "enum", values: ["next_to_mods", "top_left", "top_right", "bottom_left", "bottom_right"] },
+    { key: "screen.showOtherMods", type: "bool" },
+    { key: "screen.exitMessage", type: "bool" },
+    { key: "screen.animations", type: "enum", values: ["on", "reduced", "off"] },
+    { key: "screen.menuIntegrations", type: "bool" },
+    { key: "screen.colours.accent", type: "colour", colourAs: "string" },
+    { key: "screen.colours.background", type: "colour", colourAs: "string" },
+    { key: "screen.colours.colouredIcons", type: "bool" },
+  ],
+}

@@ -1,0 +1,16 @@
+// cucumber-client.toml (8.0.16).
+// Legacy NBT and modern component data differ.
+// Samples: samples/1.21.1-neoforge-cucumber-8.0.16
+{
+  format: 1,
+  mod: "cucumber",
+  versions: ">=8.0 <8.1",
+  file: "config/cucumber-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Cucumber Library",
+  options: [
+    { key: "General.tagTooltips", type: "bool" },
+    { key: "General.dataComponentTooltips", type: "bool" },
+  ],
+}

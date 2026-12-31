@@ -1,0 +1,28 @@
+// Jade >=13 <14 on 1.20.4 (config/jade/jade.json).
+// Omit themes, hints, debug data, profiles and settings with unverified ranges or choices.
+// Samples: samples/1.20.4-fabric-jade-13.3.1
+{
+  format: 1,
+  mod: "jade",
+  versions: ">=13 <14",
+  file: "config/jade/jade.json",
+  type: "json",
+  hub: false,
+  title: "Jade",
+  options: [
+    { key: "general.previewOverlay", type: "bool" },
+    { key: "general.displayTooltip", type: "bool" },
+    { key: "general.displayBlocks", type: "bool" },
+    { key: "general.displayEntities", type: "bool" },
+    { key: "general.displayBosses", type: "bool" },
+    { key: "general.hideFromDebug", type: "bool" },
+    { key: "general.hideFromTabList", type: "bool" },
+    { key: "general.enableTextToSpeech", type: "bool" },
+    { key: "general.itemModNameTooltip", type: "bool" },
+    { key: "general.builtinCamouflage", type: "bool" },
+    { key: "overlay.overlaySquare", type: "bool" },
+    { key: "overlay.flipMainHand", type: "bool" },
+    { key: "overlay.alpha", type: "float", min: 0, max: 1 },
+    { key: "overlay.animation", type: "bool" },
+  ],
+}

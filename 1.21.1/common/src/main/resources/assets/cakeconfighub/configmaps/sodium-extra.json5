@@ -5,7 +5,7 @@
 // Setting ids sodium-extra:<key> on every version (sun_moon became sun + moon in 0.9).
 {
   format: 1,
-  mod: "sodium-extra",
+  mod: ["sodium-extra", "sodium_extra"],  // NeoForge ids can't have a hyphen
   versions: ">=0.6 <0.7",
   file: "config/sodium-extra-options.json",
   type: "json",

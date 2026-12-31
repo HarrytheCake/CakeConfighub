@@ -1,0 +1,22 @@
+// config/mowziesmobs-client.toml for Mowzie's Mobs 1.8.2.
+// Only client effects and sounds. Combat and spawning stay local.
+// Samples: samples/1.20.1-forge-mowziesmobs-1.8.2
+{
+  format: 1,
+  mod: "mowziesmobs",
+  versions: ">=1.8 <1.9",
+  file: "config/mowziesmobs-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Mowzie's Mobs",
+  options: [
+    { key: "client.glow_effect", type: "bool" },
+    { key: "client.umvuthana_footprints", type: "bool" },
+    { key: "client.do_camera_shake", type: "bool" },
+    { key: "client.play_boss_music", type: "bool" },
+    { key: "client.custom_boss_bar", type: "bool" },
+    { key: "client.custom_player_anims", type: "bool" },
+    { key: "client.hide_player_anims_in_first_person", type: "bool" },
+    { key: "client.crane_heal_sounds", type: "bool" },
+  ],
+}

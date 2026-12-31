@@ -1,0 +1,18 @@
+// Euphoria Patches (config/euphoria_patcher/settings.toml), the same choices as the 1.20.1 map.
+// Updates, file maintenance, shader names and debug are left out.
+// Samples: samples/26.1.2-neoforge-euphoria_patcher-1.11.8_r5.10.1_neoforge
+{
+  format: 1,
+  mod: "euphoria_patcher",
+  versions: ">=1.8 <2",
+  file: "config/euphoria_patcher/settings.toml",
+  type: "toml",
+  hub: false,
+  title: "Euphoria Patches",
+  options: [
+    { key: "display.doPopUpLogging", type: "bool" },
+    { key: "display.doDisplayShaderInGameMessage", type: "bool" },
+    { key: "advanced.doEmbedShaderSettingsInScreenshots", type: "enum", values: ["enabled", "disabled", "debug"] },
+    { key: "advanced.extraDimensionShaderCacheSize", type: "int", device: true },
+  ],
+}

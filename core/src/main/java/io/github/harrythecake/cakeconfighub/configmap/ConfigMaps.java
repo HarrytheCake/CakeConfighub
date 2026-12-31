@@ -7,16 +7,19 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
  * Every config map CakeConfighub knows, by map id (the file name without ".json5", usually the mod id). Sources in order,
  * a later one replacing an earlier map of the same id: each mod's own {@code assets/<modid>/configmaps/}
  * (CakeConfighub's jar holds the maps for the pack's mods; any mod may ship maps for itself), then
- * {@code config/cakeconfighub/configmaps/} (a pack's). CakeUI layouts no longer add maps (ADR 0013).
+ * {@code config/cakeconfighub/configmaps/} (a pack's). CakeUI layouts no longer add maps (ADR 0013). The community maps
+ * in CakeConfighub's jar ({@code assets/cakeconfighub/communitymaps/}) give way to all of these ({@link #merge}).
  */
 public final class ConfigMaps {
 	/** One map file's text and where it came from (for problems). */
@@ -26,7 +29,39 @@ public final class ConfigMaps {
 	public record Loaded(Map<String, ConfigMap> maps, List<String> problems) {
 	}
 
+	/** The maps of one place. {@code modId}: the mod whose jar has them, or null for a pack's folder. */
+	public record Part(String modId, Loaded loaded) {
+	}
+
 	private ConfigMaps() {
+	}
+
+	/**
+	 * Every map that counts: the parts in order, a later one replacing an earlier map of the same id, then the community
+	 * maps. Those only fill gaps: one is left out if a map here has its id, or if one of its mods ships a map for itself
+	 * under whatever id. They come last because the first map wins if two give the same setting.
+	 */
+	public static Loaded merge(List<Part> parts, Loaded community) {
+		Map<String, ConfigMap> maps = new LinkedHashMap<>();
+		List<String> problems = new ArrayList<>();
+		Set<String> mapped = new HashSet<>();  // mods with a map of their own
+		for (Part p : parts) {
+			problems.addAll(p.loaded.problems);
+			p.loaded.maps.forEach((id, map) -> {
+				maps.remove(id);
+				maps.put(id, map);
+				if (p.modId != null && map.mods.contains(p.modId)) {
+					mapped.add(p.modId);
+				}
+			});
+		}
+		problems.addAll(community.problems);
+		community.maps.forEach((id, map) -> {
+			if (map.mods.stream().noneMatch(mapped::contains)) {
+				maps.putIfAbsent(id, map);
+			}
+		});
+		return new Loaded(maps, problems);
 	}
 
 	/** Reads the sources in order; later ids replace earlier ones. */

@@ -1,0 +1,20 @@
+// Sounds 1.1.5 (config/sounds/chat.json).
+// Sound switches only. Skip keywords, identifiers, lists and numbers without verified bounds.
+// Samples: samples/1.20.4-fabric-sounds-1.1.5
+{
+  format: 1,
+  mod: "sounds",
+  versions: ">=1.1 <1.2",
+  file: "config/sounds/chat.json",
+  type: "json",
+  hub: false,
+  title: "Sounds",
+  shareAs: "sounds",
+  options: [
+    { key: "typingSoundEffect.shouldPlay", type: "bool", shareId: "chat.typingSoundEffect.shouldPlay" },
+    { key: "messageSoundEffect.shouldPlay", type: "bool" },
+    { key: "mentionSoundEffect.shouldPlay", type: "bool" },
+    { key: "ignoreSystemChats", type: "bool" },
+    { key: "enableChatSoundCooldown", type: "bool" },
+  ],
+}

@@ -1,0 +1,25 @@
+// Visuality 0.7.7+1.21, config/visuality.json.
+// Particle lists and the version-specific colour object stay local.
+// Samples: samples/1.21.1-fabric-visuality-0.7.7
+{
+  format: 1,
+  mod: "visuality",
+  versions: ">=0.7 <0.8",
+  file: "config/visuality.json",
+  type: "json",
+  hub: false,
+  title: "Visuality",
+  options: [
+    { key: "slimeEnabled", type: "bool" },
+    { key: "chargeEnabled", type: "bool" },
+    { key: "sparkleEnabled", type: "bool" },
+    { key: "soulEnabled", type: "bool" },
+    { key: "waterCircles.enabled", type: "bool" },
+    { key: "waterCircles.colored", type: "bool" },
+    { key: "waterCircles.density", type: "int", device: true },
+    { key: "waterCircles.radius", type: "int", device: true },
+    { key: "hitParticlesEnabled", type: "bool" },
+    { key: "shinyArmorEnabled", type: "bool" },
+    { key: "shinyBlocksEnabled", type: "bool" },
+  ],
+}

@@ -1,0 +1,20 @@
+// dummmmmmy-client.json (MC-prefixed releases use * within 1.20.1).
+// Skip the mod-dependent damage color table.
+// Samples: samples/1.20.1-fabric-dummmmmmy-1.20_2.0.12
+{
+  format: 1,
+  mod: "dummmmmmy",
+  versions: "*",
+  file: "config/dummmmmmy-client.json",
+  type: "json",
+  hub: false,
+  title: "MmmMmmMmmMmm (Target Dummy)",
+  options: [
+    { key: "visuals.animation_intensity", type: "float", min: 0.0, max: 2.0 },
+    { key: "visuals.show_hearths", type: "bool", shareId: "damage_numbers.show_hearths" },
+    { key: "visuals.damage_numbers", type: "bool", shareId: "damage_numbers.enabled" },
+    { key: "visuals.full_bright_damage_numbers", type: "bool", shareId: "damage_numbers.full_bright" },
+    { key: "visuals.hay_particles", type: "bool" },
+    { key: "visuals.texture", type: "enum", values: ["DEFAULT", "ORIGINAL", "ALTERNATIVE", "DUNGEONS"] },
+  ],
+}

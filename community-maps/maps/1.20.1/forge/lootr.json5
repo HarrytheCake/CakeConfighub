@@ -1,0 +1,15 @@
+// lootr-client.toml (0.7.35.94). Only texture preferences are shared. Gameplay and server notifications stay local.
+// Samples: samples/1.20.1-forge-lootr-0.7.35.94
+{
+  format: 1,
+  mod: "lootr",
+  title: "Lootr",
+  versions: ">=0.7 <0.8",
+  file: "config/lootr-client.toml",
+  type: "toml",
+  hub: false,
+  options: [
+    { key: "vanilla_textures", type: "bool", shareId: "textures.vanilla_textures" },
+    { key: "old_textures", type: "bool", shareId: "textures.old_textures" },
+  ],
+}

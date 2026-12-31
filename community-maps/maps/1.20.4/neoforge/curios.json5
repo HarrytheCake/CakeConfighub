@@ -1,0 +1,21 @@
+// Curios API (config/curios-client.toml, >=7.4.3 <7.5).
+// Share wearable rendering and inventory button preferences. Slot rules belong to the pack.
+// Samples: samples/1.20.4-neoforge-curios-7.4.3
+{
+  format: 1,
+  mod: "curios",
+  versions: ">=7.4.3 <7.5",
+  file: "config/curios-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Curios API",
+  options: [
+    { key: "client.renderCurios", type: "bool" },
+    { key: "client.enableButton", type: "bool" },
+    { key: "client.buttonXOffset", type: "int", min: -100, max: 100 },
+    { key: "client.buttonYOffset", type: "int", min: -100, max: 100 },
+    { key: "client.creativeButtonXOffset", type: "int", min: -100, max: 100 },
+    { key: "client.creativeButtonYOffset", type: "int", min: -100, max: 100 },
+    { key: "client.buttonCorner", type: "enum", values: ["TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT"] },
+  ],
+}

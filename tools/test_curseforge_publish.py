@@ -105,6 +105,25 @@ class PublisherTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'licence'):
             cf.validate(self.jar, '1.0', 'Fabric', '1.20.4')
 
+    def test_jar_without_the_community_maps_rejected(self):
+        def jar(*maps):
+            with ZipFile(self.jar, 'w') as archive:
+                archive.writestr('LICENSE_cakeconfighub', 'Apache License')
+                archive.writestr('fabric.mod.json', json.dumps({
+                    'id': 'cakeconfighub', 'version': '1.0', 'depends': {'minecraft': '1.20.4'},
+                    'environment': 'client', 'license': 'Apache-2.0',
+                }))
+                for name in maps:
+                    archive.writestr(f'assets/cakeconfighub/communitymaps/{name}', '{}')
+        maps = cf.community_maps('Fabric', '1.20.4')
+        self.assertGreater(len(maps), 50)
+        jar(*maps)
+        cf.validate(self.jar, '1.0', 'Fabric', '1.20.4')
+        for wrong in ((), sorted(maps)[1:], (*maps, 'other.json5')):
+            jar(*wrong)
+            with self.assertRaisesRegex(ValueError, 'community maps'):
+                cf.validate(self.jar, '1.0', 'Fabric', '1.20.4')
+
     def test_exact_neoforge_minecraft_version(self):
         with ZipFile(self.jar, 'w') as archive:
             archive.writestr('LICENSE_cakeconfighub', 'Apache License')

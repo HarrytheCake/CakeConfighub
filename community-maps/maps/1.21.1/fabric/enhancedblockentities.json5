@@ -1,0 +1,33 @@
+// Enhanced Block Entities 0.10.2 (config/enhanced_bes.properties).
+// Only seasonal chest styling travels between devices. Rendering options stay local.
+// Samples: samples/1.21.1-fabric-enhancedblockentities-0.10.2
+{
+  format: 1,
+  mod: "enhancedblockentities",
+  versions: ">=0.10 <0.11",
+  file: "config/enhanced_bes.properties",
+  type: "properties",
+  hub: false,
+  title: "Enhanced Block Entities",
+  device: true,
+  options: [
+    { key: "bed_ao", type: "bool" },
+    { key: "bell_ao", type: "bool" },
+    { key: "chest_ao", type: "bool" },
+    { key: "christmas_chests", type: "enum", values: ["allowed", "forced", "disabled"], device: false },
+    { key: "decorated_pot_ao", type: "bool" },
+    { key: "experimental_beds", type: "bool" },
+    { key: "experimental_chests", type: "bool" },
+    { key: "experimental_signs", type: "bool" },
+    { key: "force_resource_pack_compat", type: "bool" },
+    { key: "render_enhanced_beds", type: "bool" },
+    { key: "render_enhanced_bells", type: "bool" },
+    { key: "render_enhanced_chests", type: "bool" },
+    { key: "render_enhanced_decorated_pots", type: "bool" },
+    { key: "render_enhanced_shulker_boxes", type: "bool" },
+    { key: "render_enhanced_signs", type: "bool" },
+    { key: "shulker_box_ao", type: "bool" },
+    { key: "sign_ao", type: "bool" },
+    { key: "sign_text_rendering", type: "enum", values: ["all", "most", "some", "few", "smart"] },
+  ],
+}

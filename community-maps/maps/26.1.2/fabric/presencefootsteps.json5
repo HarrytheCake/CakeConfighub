@@ -1,0 +1,29 @@
+// Presence Footsteps (config/presencefootsteps/userconfig.json5, >=1.13.4 <1.14).
+// Entity cap is device-only. Skip debug views, lists and choices unverified across versions.
+// Samples: samples/26.1.2-fabric-presencefootsteps-1.13.4
+{
+  format: 1,
+  mod: "presencefootsteps",
+  versions: ">=1.13.4 <1.14",
+  file: "config/presencefootsteps/userconfig.json5",
+  type: "json5",
+  hub: false,
+  title: "Presence Footsteps",
+  options: [
+    { key: "client.disabled", type: "bool", shareId: "disabled" },
+    { key: "volume.volume", type: "int", min: 0, max: 100, shareId: "volume" },
+    { key: "volume.clientPlayerVolume", type: "int", min: 0, max: 100, shareId: "clientPlayerVolume" },
+    { key: "volume.otherPlayerVolume", type: "int", min: 0, max: 100, shareId: "otherPlayerVolume" },
+    { key: "volume.hostileEntitiesVolume", type: "int", min: 0, max: 100, shareId: "hostileEntitiesVolume" },
+    { key: "volume.passiveEntitiesVolume", type: "int", min: 0, max: 100, shareId: "passiveEntitiesVolume" },
+    { key: "volume.runningVolumeIncrease", type: "int", shareId: "runningVolumeIncrease", min: -100, max: 100 },
+    { key: "volume.wetSoundsVolume", type: "int", min: 0, max: 100, shareId: "wetSoundsVolume" },
+    { key: "volume.foliageSoundsVolume", type: "int", min: 0, max: 100, shareId: "foliageSoundsVolume" },
+    { key: "performance.maxSteppingEntities", type: "int", device: true, shareId: "maxSteppingEntities" },
+    { key: "sound.multiplayer", type: "bool", shareId: "multiplayer" },
+    { key: "sound.global", type: "bool", shareId: "global" },
+    { key: "sound.footwear", type: "bool", shareId: "footwear" },
+    { key: "sound.exclusive", type: "bool", shareId: "exclusive" },
+    { key: "sound.preventHorseGallopingSounds", type: "bool", shareId: "preventHorseGallopingSounds" },
+  ],
+}

@@ -1,0 +1,17 @@
+// bwncr.toml for Bad Wither No Cookie - Reloaded 3.19.0. Omit debug logging and the custom sound list.
+// Samples: samples/1.20.4-fabric-bwncr-3.19.0
+{
+  format: 1,
+  mod: "bwncr",
+  versions: ">=3.19 <3.20",
+  file: "config/bwncr.toml",
+  type: "toml",
+  hub: false,
+  title: "Bad Wither No Cookie - Reloaded",
+  options: [
+    { key: "general.silenceWither", type: "bool" },
+    { key: "general.silenceTrader", type: "bool" },
+    { key: "general.silenceDragon", type: "bool" },
+    { key: "general.silenceLightning", type: "bool" },
+  ],
+}

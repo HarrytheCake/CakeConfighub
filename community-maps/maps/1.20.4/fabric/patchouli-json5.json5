@@ -1,0 +1,18 @@
+// Patchouli (config/patchouli.json5, *).
+// Builds use <mc>-<build>-<loader>. Omit pack progression, book IDs and testing mode.
+// Samples: samples/1.20.4-fabric-patchouli-1.20.4_85_FABRIC
+{
+  format: 1,
+  mod: "patchouli",
+  shareAs: "patchouli",
+  versions: "*",
+  file: "config/patchouli.json5",
+  type: "json5",
+  hub: false,
+  title: "Patchouli",
+  options: [
+    { key: "useShiftForQuickLookup", type: "bool" },
+    { key: "quickLookupTime", type: "int" },
+    { key: "textOverflowMode", type: "enum", values: ["OVERFLOW", "TRUNCATE", "RESIZE"] },
+  ],
+}

@@ -1,0 +1,17 @@
+// Almanac 1.26.11.1 (config/almanac/almanac.json5).
+// Omit media locations, item filters, NBT changes and unverified frame limits. Music volume follows the device.
+// Samples: samples/1.20.1-fabric-almanac-1.26.11.1
+{
+  format: 1,
+  mod: "almanac",
+  versions: ">=1.26 <1.27",
+  file: "config/almanac/almanac.json5",
+  type: "json5",
+  hub: false,
+  title: "Almanac",
+  options: [
+    { key: "menuBackgroundBlurPercent", type: "int", min: 0, max: 100, device: false },
+    { key: "menuBackgroundDimPercent", type: "int", min: 0, max: 100, device: false },
+    { key: "menuMusicVolumePercent", type: "int", min: 0, max: 100, device: true },
+  ],
+}

@@ -1,0 +1,30 @@
+// Toast Control 10.0.0 (config/toastcontrol-client.toml).
+// Class lists and debug logging stay local.
+// Samples: samples/26.1.2-neoforge-toastcontrol-10.0.0
+{
+  format: 1,
+  mod: "toastcontrol",
+  versions: ">=10.0 <10.1",
+  file: "config/toastcontrol-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Toast Control",
+  options: [
+    { key: "client.blocked_toasts.advancements", type: "bool" },
+    { key: "client.blocked_toasts.recipes", type: "bool" },
+    { key: "client.blocked_toasts.system", type: "bool" },
+    { key: "client.blocked_toasts.tutorial", type: "bool" },
+    { key: "client.blocked_toasts.global_vanilla", type: "bool" },
+    { key: "client.blocked_toasts.global_modded", type: "bool" },
+    { key: "client.blocked_toasts.global", type: "bool" },
+    { key: "client.visual_options.force_time", type: "int", min: 0, max: 4000 },
+    { key: "client.visual_options.translucent", type: "bool" },
+    { key: "client.visual_options.transparent", type: "bool" },
+    { key: "client.visual_options.toast_count", type: "int", min: 1, max: 7 },
+    { key: "client.visual_options.x_offset", type: "int", min: -8192, max: 8192 },
+    { key: "client.visual_options.y_offset", type: "int", min: -8192, max: 8192 },
+    { key: "client.visual_options.no_slide", type: "bool" },
+    { key: "client.visual_options.start_left", type: "bool" },
+    { key: "client.visual_options.top_down", type: "bool" },
+  ],
+}

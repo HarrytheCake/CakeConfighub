@@ -1,0 +1,15 @@
+// e4mc.toml 6.2.3 controls whether chat shows the invite domain.
+// Hosting, access controls and relay settings stay local.
+// Samples: samples/1.21.1-fabric-e4mc-6.2.3
+{
+  format: 1,
+  mod: "e4mc",
+  versions: ">=6.2 <6.3",
+  file: "config/e4mc/e4mc.toml",
+  type: "toml",
+  hub: false,
+  title: "e4mc",
+  options: [
+    { key: "hideDomainInChat", type: "bool" },
+  ],
+}

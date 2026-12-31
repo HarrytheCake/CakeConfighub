@@ -1,0 +1,17 @@
+// Patchouli (config/patchouli-client.toml, *).
+// Builds use <mc>-<build>-<loader>. Omit pack progression, book IDs and testing mode.
+// Samples: samples/1.20.4-neoforge-patchouli-1.20.4_85_NEOFORGE
+{
+  format: 1,
+  mod: "patchouli",
+  versions: "*",
+  file: "config/patchouli-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Patchouli",
+  options: [
+    { key: "useShiftForQuickLookup", type: "bool" },
+    { key: "quickLookupTime", type: "int" },
+    { key: "textOverflowMode", type: "enum", values: ["OVERFLOW", "TRUNCATE", "RESIZE"] },
+  ],
+}

@@ -1,0 +1,21 @@
+// twilightforest-client.toml (4.3.2508).
+// Skip lists, debug, OptiFine prompts and gliding behavior. Rain distance stays local.
+// Samples: samples/1.20.1-forge-twilightforest-4.3.2508
+{
+  format: 1,
+  mod: "twilightforest",
+  versions: ">=4.3 <4.4",
+  file: "config/twilightforest-client.toml",
+  type: "toml",
+  hub: false,
+  title: "The Twilight Forest",
+  options: [
+    { key: "silentCicadas", type: "bool" },
+    { key: "silentCicadasOnHead", type: "bool" },
+    { key: "firstPersonEffects", type: "bool" },
+    { key: "rotateTrophyHeadsGui", type: "bool" },
+    { key: "disableLockedBiomeToasts", type: "bool" },
+    { key: "questRamWoolIndicator", type: "bool" },
+    { key: "cloudBlockPrecipitationDistance", type: "int", min: -1, max: 2147483647, device: true },
+  ],
+}

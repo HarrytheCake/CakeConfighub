@@ -1,0 +1,15 @@
+// VeinMiner Hotkey 2.10.3 on 26.1.2 (config/Veinminer/client_patterns.json).
+// Share control preferences only. Omit mining patterns, selections and telemetry.
+// Samples: samples/26.1.2-fabric-veinminer_client-2.10.3
+{
+  format: 1,
+  mod: "veinminer_client",
+  title: "VeinMiner Hotkey",
+  versions: ">=2.10 <2.11",
+  file: "config/Veinminer/client_patterns.json",
+  type: "json",
+  hub: false,
+  options: [
+    { key: "invertedScroll", type: "bool" },
+  ],
+}

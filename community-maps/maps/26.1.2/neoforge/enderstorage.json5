@@ -1,0 +1,16 @@
+// EnderStorage.cfg (>=2.15 <2.16).
+// INI preserves the typed keys before the equals sign. Skip ownership rules and inventory size.
+// Samples: samples/26.1.2-neoforge-enderstorage-2.15.0.197
+{
+  format: 1,
+  mod: "enderstorage",
+  versions: ">=2.15 <2.16",
+  file: "config/EnderStorage.cfg",
+  type: "ini",
+  hub: false,
+  title: "EnderStorage",
+  options: [
+    { key: 'B:"disableCreatorVisuals"', type: "bool", shareId: "disableCreatorVisuals" },
+    { key: 'B:"useVanillaEnderChestsSounds"', type: "bool", shareId: "useVanillaEnderChestsSounds" },
+  ],
+}

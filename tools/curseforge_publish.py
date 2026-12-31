@@ -39,6 +39,11 @@ MANIFEST = json.loads((Path(__file__).resolve().parents[1] / 'targets.json').rea
 TARGETS = targets(MANIFEST['active'])
 
 
+def community_maps(loader, mc):
+    folder = Path(__file__).resolve().parents[1] / 'community-maps/maps' / mc
+    return {path.name for part in ('common', loader.lower()) for path in (folder / part).glob('*.json5')}
+
+
 def validate(jar, version, loader, mc):
     with zipfile.ZipFile(jar) as z:
         if z.testzip() or not z.read('LICENSE_cakeconfighub').lstrip().startswith(b'Apache License'):
@@ -66,6 +71,10 @@ def validate(jar, version, loader, mc):
                           or deps['minecraft']['versionRange'].startswith(f'[{mc},')))
         if not valid or data['license'] != 'Apache-2.0':
             raise ValueError(f'{jar.name}: wrong mod, version, loader, Minecraft target or licence')
+        inside = {name.rpartition('/')[2] for name in z.namelist()
+                  if name.startswith('assets/cakeconfighub/communitymaps/') and name.endswith('.json5')}
+        if inside != community_maps(loader, mc):
+            raise ValueError(f'{jar.name}: not the community maps of {loader} {mc}')
 
 
 def check_jars(folder, version):

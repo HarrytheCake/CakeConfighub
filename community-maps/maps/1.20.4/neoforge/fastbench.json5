@@ -1,0 +1,16 @@
+// fastbench.cfg for FastWorkbench 9.0.2. Leave grid update timing to the pack.
+// INI reads each quoted B: key up to the equals sign in the single general block.
+// Samples: samples/1.20.4-neoforge-fastbench-9.0.2
+{
+  format: 1,
+  mod: "fastbench",
+  versions: ">=9.0 <9.1",
+  file: "config/fastbench.cfg",
+  type: "ini",
+  hub: false,
+  title: "FastWorkbench",
+  options: [
+    { key: 'B:"Remove Recipe Book Button"', type: "bool", shareId: "removeRecipeBookButton" },
+    { key: 'B:"Disable tooltip on crafting table"', type: "bool", shareId: "disableCraftingTableTooltip" },
+  ],
+}

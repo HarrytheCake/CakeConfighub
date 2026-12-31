@@ -1,0 +1,25 @@
+// BetterGrassify 1.8.7 (config/bettergrass.json).
+// Grass and snow appearance. Block, layer and tag lists stay local.
+// Samples: samples/1.21.1-fabric-bettergrass-1.8.7
+{
+  format: 1,
+  mod: "bettergrass",
+  versions: ">=1.8 <1.9",
+  file: "config/bettergrass.json",
+  type: "json",
+  hub: false,
+  title: "BetterGrassify",
+  options: [
+    { key: "general.betterGrassMode", type: "enum", values: ["OFF", "FAST", "FANCY"] },
+    { key: "general.resourcePackCompatibilityMode", type: "bool" },
+    { key: "general.blocks.grassBlocks", type: "bool" },
+    { key: "general.blocks.snowy", type: "bool" },
+    { key: "general.blocks.dirtPaths", type: "bool" },
+    { key: "general.blocks.farmLands", type: "bool" },
+    { key: "general.blocks.podzol", type: "bool" },
+    { key: "general.blocks.mycelium", type: "bool" },
+    { key: "general.blocks.crimsonNylium", type: "bool" },
+    { key: "general.blocks.warpedNylium", type: "bool" },
+    { key: "betterSnow.betterSnowMode", type: "enum", values: ["OFF", "OPTIFINE", "LAMBDA"] },
+  ],
+}

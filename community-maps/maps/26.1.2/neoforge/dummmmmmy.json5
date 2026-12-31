@@ -1,0 +1,22 @@
+// dummmmmmy-client.toml (MC-prefixed releases use * within 26.1.2).
+// Skip the mod-dependent damage color table.
+// Samples: samples/26.1.2-neoforge-dummmmmmy-26.1.2_3.0.1
+{
+  format: 1,
+  mod: "dummmmmmy",
+  versions: "*",
+  file: "config/dummmmmmy-client.toml",
+  type: "toml",
+  hub: false,
+  title: "MmmMmmMmmMmm (Target Dummy)",
+  options: [
+    { key: "visuals.animation_intensity", type: "float", min: 0.0, max: 2.0 },
+    { key: "visuals.texture", type: "enum", values: ["DEFAULT", "ORIGINAL", "ALTERNATIVE", "DUNGEONS"] },
+    { key: "visuals.hay_particles", type: "bool" },
+    { key: "damage_numbers.enabled", type: "bool" },
+    { key: "damage_numbers.show_hearths", type: "bool" },
+    { key: "damage_numbers.full_bright", type: "bool" },
+    { key: "damage_numbers.crit_mode", type: "enum", values: ["OFF", "COLOR", "COLOR_AND_MULTIPLIER"] },
+    { key: "damage_numbers.crit_bold", type: "bool" },
+  ],
+}

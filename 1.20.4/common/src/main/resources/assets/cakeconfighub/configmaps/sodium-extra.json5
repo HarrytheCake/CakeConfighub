@@ -4,7 +4,7 @@
 // resolution switch are device-only. The options from detail_settings.sun_moon on are for sharing (no pack default uses them).
 {
   "format": 1,
-  "mod": "sodium-extra",
+  "mod": ["sodium-extra", "sodium_extra"],
   "versions": ">=0.5 <0.6",
   "file": "config/sodium-extra-options.json",
   "type": "json",

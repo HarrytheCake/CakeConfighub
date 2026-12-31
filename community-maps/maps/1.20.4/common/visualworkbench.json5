@@ -1,0 +1,16 @@
+// visualworkbench-client.toml (20.4.2). Earlier switches cover only a subset of the later rendering choices.
+// Samples: samples/1.20.4-fabric-visualworkbench-20.4.2
+{
+  format: 1,
+  mod: "visualworkbench",
+  title: "Visual Workbench",
+  versions: ">=20.4 <20.5",
+  file: "config/visualworkbench-client.toml",
+  type: "toml",
+  hub: false,
+  options: [
+    { key: "rotate_ingredients", type: "enum", values: ["CLOSEST_PLAYER", "CRAFTING_PLAYER", "NEVER"] },
+    { key: "flat_rendering", type: "enum", values: [true, false], shareId: "ingredient_rendering", rename: { "true": "FLAT", "false": "FLOATING" } },
+    { key: "render_result", type: "bool", shareId: "result_rendering" },
+  ],
+}

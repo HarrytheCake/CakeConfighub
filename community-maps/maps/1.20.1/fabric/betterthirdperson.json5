@@ -1,0 +1,19 @@
+// betterthirdperson.json5 for Better Third Person 1.9.0.
+// Omit automatic alignment on interaction. Camera limits follow the same release on Forge and NeoForge.
+// Samples: samples/1.20.1-fabric-betterthirdperson-1.9.0
+{
+  format: 1,
+  mod: "betterthirdperson",
+  versions: ">=1.9 <1.10",
+  file: "config/betterthirdperson.json5",
+  type: "json5",
+  hub: false,
+  title: "Better Third Person",
+  options: [
+    { key: "followYaw", type: "int", min: 0, max: 90 },
+    { key: "freeCameraDuringElytraFlight", type: "bool" },
+    { key: "skipThirdPersonFrontView", type: "bool" },
+    { key: "playerRotationSpeed", type: "int", min: 10, max: 100 },
+    { key: "pitchChangeSpeed", type: "int", min: 10, max: 100 },
+  ],
+}

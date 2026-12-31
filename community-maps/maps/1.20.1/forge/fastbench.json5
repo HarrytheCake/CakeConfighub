@@ -1,0 +1,16 @@
+// fastbench.cfg for FastWorkbench 8.0.4. Leave grid update timing to the pack.
+// INI reads each quoted B: key up to the equals sign in the single general block.
+// Samples: samples/1.20.1-forge-fastbench-8.0.4
+{
+  format: 1,
+  mod: "fastbench",
+  versions: ">=8.0 <8.1",
+  file: "config/fastbench.cfg",
+  type: "ini",
+  hub: false,
+  title: "FastWorkbench",
+  options: [
+    { key: 'B:"Remove Recipe Book Button"', type: "bool", shareId: "removeRecipeBookButton" },
+    { key: 'B:"Disable tooltip on crafting table"', type: "bool", shareId: "disableCraftingTableTooltip" },
+  ],
+}

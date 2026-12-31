@@ -1,0 +1,20 @@
+// Sounds 2.2.1 (config/sounds/event.json).
+// Sound switches only. Skip keywords, identifiers, lists and numbers without verified bounds.
+// Samples: samples/1.20.1-fabric-sounds-2.2.1
+{
+  format: 1,
+  mod: "sounds",
+  versions: ">=2.2 <2.3",
+  file: "config/sounds/event.json",
+  type: "json",
+  hub: false,
+  title: "Sounds",
+  shareAs: "sounds",
+  options: [
+    { key: "ignoreSilencedStatusEffects", type: "bool" },
+    { key: "positiveStatusEffectGainSoundEffect.shouldPlay", type: "bool" },
+    { key: "negativeStatusEffectGainSoundEffect.shouldPlay", type: "bool" },
+    { key: "positiveStatusEffectLoseSoundEffect.shouldPlay", type: "bool" },
+    { key: "negativeStatusEffectLoseSoundEffect.shouldPlay", type: "bool" },
+  ],
+}

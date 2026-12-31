@@ -1,0 +1,20 @@
+// Bobby 5.1.0 (config/bobby.conf).
+// Cache deletion, world matching and integrated server overrides stay local.
+// Samples: samples/1.20.4-fabric-bobby-5.1.0
+{
+  format: 1,
+  mod: "bobby",
+  versions: ">=5.1 <5.2",
+  file: "config/bobby.conf",
+  type: "properties",
+  hub: false,
+  title: "Bobby",
+  device: true,
+  options: [
+    { key: "enabled", type: "bool", device: false },
+    { key: "max-render-distance", type: "int" },
+    { key: "no-block-entities", type: "bool" },
+    { key: "taint-fake-chunks", type: "bool", device: false },
+    { key: "unload-delay-secs", type: "int" },
+  ],
+}

@@ -96,9 +96,11 @@ At startup, CakeConfighub writes your value where the option is **untouched**: m
 
 Maps for these mods come in the Fabric/NeoForge 1.20.4 jars: Minecraft (options.txt, UI options only, never key bindings), AppleSkin, AsteorBar, the Unofficial Monumenta Mod, Zoomify, Better Ping Display, Item Highlighter, TslatEntityStatus, Shulker Box Tooltip, BetterF3; and, for pack defaults only (not on the screen), Sodium, Sodium Extra, LambDynamicLights, Entity Model Features, Entity Texture Features.
 
+The 1.20.1, 1.20.4, 1.21.1 and 26.1.2 jars also hold the community maps for popular mods from [CakeConfighub-Maps](https://github.com/HarrytheCake/CakeConfighub-Maps). Most are for shared settings only. A map from the mod itself or from your pack wins over them. To fix or add one for everybody, open a pull request there.
+
 ## For mod developers
 
-**Ship a map for your mod** in your own jar, `assets/<your mod id>/configmaps/<your mod id>.json5` (it replaces CakeConfighub's copy, if there is one):
+**Ship a map for your mod** in your own jar, `assets/<your mod id>/configmaps/<your mod id>.json5` (it replaces CakeConfighub's copy and all community maps for your mod, if there are any):
 
 ```json5
 {

@@ -1,0 +1,30 @@
+// neat-client.toml for Neat 1.21-47-NEOFORGE. MC-prefixed versions use * within this target.
+// Omit unbounded numbers, bare hex, debug data, custom formats, entity lists and the blocked hostile key.
+// Samples: samples/1.21.1-neoforge-neat-1.21_47_NEOFORGE
+{
+  format: 1,
+  mod: "neat",
+  versions: "*",
+  file: "config/neat-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Neat",
+  options: [
+    { key: "general.render_without_gui", type: "bool", shareId: "renderInF1" },
+    { key: "general.draw_background", type: "bool", shareId: "drawBackground" },
+    { key: "general.show_attributes", type: "bool", shareId: "showAttributes" },
+    { key: "general.show_armor", type: "bool", shareId: "showArmor" },
+    { key: "general.group_armor", type: "bool", shareId: "groupArmor" },
+    { key: "general.color_health_bar_by_type", type: "bool", shareId: "colorByType" },
+    { key: "general.show_max_hp", type: "bool", shareId: "showMaxHP" },
+    { key: "general.show_current_hp", type: "bool", shareId: "showCurrentHP" },
+    { key: "general.show_hp_percentage", type: "bool", shareId: "showPercentage" },
+    { key: "general.show_on_passive", type: "bool", shareId: "showOnPassive" },
+    { key: "general.display_on_players", type: "bool", shareId: "showOnPlayers" },
+    { key: "general.display_on_bosses", type: "bool", shareId: "showOnBosses" },
+    { key: "general.only_health_bar_for_target", type: "bool", shareId: "showOnlyFocused" },
+    { key: "general.show_entity_full_health", type: "bool", shareId: "showFullHealth" },
+    { key: "general.show_entity_name", type: "bool", shareId: "showEntityName" },
+    { key: "general.name_tag_render_behavior", type: "enum", values: ["ALWAYS", "NEVER", "WHEN_NO_HEALTHBAR"], shareId: "nameTagRenderBehavior" },
+  ],
+}

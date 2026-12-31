@@ -1,0 +1,17 @@
+// config/iceandfire-client.toml for Ice and Fire: Dragons 2.1.13-1.20.1.
+// Only menu, camera and font preferences. World rules stay local.
+// Samples: samples/1.20.1-forge-iceandfire-2.1.13_1.20.1
+{
+  format: 1,
+  mod: "iceandfire",
+  versions: ">=2.1 <2.2",
+  file: "config/iceandfire-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Ice and Fire: Dragons",
+  options: [
+    { key: "general.Custom main menu", type: "bool" },
+    { key: "general.Auto 3rd person when riding dragon", type: "bool" },
+    { key: "general.Use Vanilla Font", type: "bool" },
+  ],
+}

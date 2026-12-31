@@ -1,0 +1,19 @@
+// Puzzle >=2.3 <2.4 (config/puzzle.json).
+// Omit integration lists, pack colours, debug flags and version-specific UI switches.
+// Samples: samples/1.21.1-fabric-puzzle-2.3.0
+{
+  format: 1,
+  mod: "puzzle",
+  versions: ">=2.3 <2.4",
+  file: "config/puzzle.json",
+  type: "json",
+  hub: false,
+  title: "Puzzle",
+  options: [
+    { key: "enablePuzzleButton", type: "bool" },
+    { key: "resourcepackSplashScreen", type: "bool" },
+    { key: "unlimitedRotations", type: "bool" },
+    { key: "biggerModels", type: "bool" },
+    { key: "disableBlend", type: "bool" },
+  ],
+}

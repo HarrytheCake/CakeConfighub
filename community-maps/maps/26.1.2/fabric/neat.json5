@@ -1,0 +1,30 @@
+// neat-client.json5 for Neat 26.1.2-48-FABRIC. MC-prefixed versions use * within this target.
+// Omit unbounded numbers, bare hex, debug data, custom formats, entity lists and the blocked hostile key.
+// Samples: samples/26.1.2-fabric-neat-26.1.2_48_FABRIC
+{
+  format: 1,
+  mod: "neat",
+  versions: "*",
+  file: "config/neat-client.json5",
+  type: "json5",
+  hub: false,
+  title: "Neat",
+  options: [
+    { key: "renderInF1", type: "bool" },
+    { key: "drawBackground", type: "bool" },
+    { key: "showAttributes", type: "bool" },
+    { key: "showArmor", type: "bool" },
+    { key: "groupArmor", type: "bool" },
+    { key: "colorByType", type: "bool" },
+    { key: "showMaxHP", type: "bool" },
+    { key: "showCurrentHP", type: "bool" },
+    { key: "showPercentage", type: "bool" },
+    { key: "showOnPassive", type: "bool" },
+    { key: "showOnPlayers", type: "bool" },
+    { key: "showOnBosses", type: "bool" },
+    { key: "showOnlyFocused", type: "bool" },
+    { key: "showFullHealth", type: "bool" },
+    { key: "showEntityName", type: "bool" },
+    { key: "nameTagRenderBehavior", type: "enum", values: ["ALWAYS", "NEVER", "WHEN_NO_HEALTHBAR"] },
+  ],
+}

@@ -1,0 +1,20 @@
+// config/blueprint-client.toml for Blueprint 8.2.5.
+// Shake source limits depend on hardware. Campaign and version-specific switches stay local.
+// Samples: samples/1.21.1-neoforge-blueprint-8.2.5
+{
+  format: 1,
+  mod: "blueprint",
+  versions: ">=8.2 <8.3",
+  file: "config/blueprint-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Blueprint",
+  options: [
+    { key: "screenShakeScale", type: "float", min: 0, max: 1 },
+    { key: "maxScreenShakers", type: "int", min: 0, device: true },
+    { key: "slabfishSettings.enabled", type: "bool" },
+    { key: "slabfishSettings.backpackEnabled", type: "bool" },
+    { key: "slabfishSettings.sweaterEnabled", type: "bool" },
+    { key: "slabfishSettings.typeEnabled", type: "bool" },
+  ],
+}

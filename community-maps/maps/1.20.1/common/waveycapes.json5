@@ -1,0 +1,15 @@
+// waveycapes.json for Wavey Capes 1.11.4.
+// Skip format metadata, unverified mode choices and physics numbers without known limits.
+// Samples: samples/1.20.1-fabric-waveycapes-1.11.4
+{
+  format: 1,
+  mod: "waveycapes",
+  versions: ">=1.11 <1.12",
+  file: "config/waveycapes.json",
+  type: "json",
+  hub: false,
+  title: "Wavey Capes",
+  options: [
+    { key: "computeGravityVector", type: "bool" },
+  ],
+}

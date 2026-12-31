@@ -1,0 +1,15 @@
+// configured-client.toml for Configured 2.2.3. The TOML file gives no formatting choices.
+// Samples: samples/1.20.4-neoforge-configured-2.2.3
+{
+  format: 1,
+  mod: "configured",
+  versions: ">=2.2 <2.3",
+  file: "config/configured-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Configured",
+  options: [
+    { key: "forceConfiguredMenu", type: "bool" },
+    { key: "includeFoldersInSearch", type: "bool" },
+  ],
+}

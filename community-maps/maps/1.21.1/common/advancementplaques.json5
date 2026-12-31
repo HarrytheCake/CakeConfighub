@@ -1,0 +1,33 @@
+// Advancement Plaques >=1.6 <1.7 (config/advancementplaques.toml).
+// Leave advancement lists and unsupported ARGB text colours local.
+// Samples: samples/1.21.1-neoforge-advancementplaques-1.6.8
+{
+  format: 1,
+  mod: "advancementplaques",
+  versions: ">=1.6 <1.7",
+  file: "config/advancementplaques.toml",
+  type: "toml",
+  hub: false,
+  title: "Advancement Plaques",
+  options: [
+    { key: "client.visual_options.on_top", type: "bool" },
+    { key: "client.visual_options.distance", type: "int", min: 8, max: 256 },
+    { key: "client.visual_options.horizontal_offset", type: "int", min: -256, max: 256 },
+    { key: "client.visual_options.hide_waila", type: "bool" },
+    { key: "client.visual_options.tasks", type: "bool" },
+    { key: "client.visual_options.goals", type: "bool" },
+    { key: "client.visual_options.challenges", type: "bool" },
+    { key: "client.duration_options.task_effect_fadein", type: "float", min: 0.1, max: 3 },
+    { key: "client.duration_options.task_effect_fadeout", type: "float", min: 0.1, max: 3 },
+    { key: "client.duration_options.task_duration", type: "float", min: 2, max: 10 },
+    { key: "client.duration_options.goal_effect_fadein", type: "float", min: 0.1, max: 3 },
+    { key: "client.duration_options.goal_effect_fadeout", type: "float", min: 0.1, max: 3 },
+    { key: "client.duration_options.goal_duration", type: "float", min: 2, max: 10 },
+    { key: "client.duration_options.challenge_effect_fadein", type: "float", min: 0.1, max: 3 },
+    { key: "client.duration_options.challenge_effect_fadeout", type: "float", min: 0.1, max: 3 },
+    { key: "client.duration_options.challenge_duration", type: "float", min: 2, max: 10 },
+    { key: "client.functionality_options.task_volume", type: "float", min: 0, max: 1 },
+    { key: "client.functionality_options.goal_volume", type: "float", min: 0, max: 1 },
+    { key: "client.functionality_options.challenge_volume", type: "float", min: 0, max: 1 },
+  ],
+}

@@ -1,0 +1,23 @@
+// ImmediatelyFast 1.15.5 (config/immediatelyfast.json). Performance settings follow the device.
+// Omit debugging, atlas sizes without verified bounds and switches unique to this target.
+// Samples: samples/26.1.2-fabric-immediatelyfast-1.15.5
+{
+  format: 1,
+  mod: "immediatelyfast",
+  versions: ">=1.15 <1.16",
+  file: "config/immediatelyfast.json",
+  type: "json",
+  hub: false,
+  title: "ImmediatelyFast",
+  device: true,
+  options: [
+    { key: "font_atlas_resizing", type: "bool" },
+    { key: "map_atlas_generation", type: "bool" },
+    { key: "fast_text_lookup", type: "bool" },
+    { key: "experimental_disable_resource_pack_conflict_handling", type: "bool" },
+    { key: "experimental_sign_text_buffering", type: "bool" },
+    { key: "enhanced_batching", type: "bool" },
+    { key: "skip_text_translucency_sorting", type: "bool" },
+    { key: "avoid_redundant_framebuffer_switching", type: "bool" },
+  ],
+}

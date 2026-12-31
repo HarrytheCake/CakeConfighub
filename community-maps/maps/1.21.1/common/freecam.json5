@@ -1,0 +1,24 @@
+// Freecam 1.3.0 (config/freecam.json5).
+// Share camera controls, visuals and notifications. Collision, interaction and server policy stay local.
+// Samples: samples/1.21.1-fabric-freecam-1.3.0
+{
+  format: 1,
+  mod: "freecam",
+  versions: ">=1.3 <1.4",
+  file: "config/freecam.json5",
+  type: "json5",
+  hub: false,
+  title: "Freecam",
+  options: [
+    { key: "movement.flightMode", type: "enum", values: ["CREATIVE", "DEFAULT"] },
+    { key: "movement.horizontalSpeed", type: "float", min: 0, max: 10 },
+    { key: "movement.verticalSpeed", type: "float", min: 0, max: 10 },
+    { key: "visual.perspective", type: "enum", values: ["FIRST_PERSON", "THIRD_PERSON", "THIRD_PERSON_MIRROR", "INSIDE"] },
+    { key: "visual.showPlayer", type: "bool" },
+    { key: "visual.showHand", type: "bool" },
+    { key: "visual.fullBright", type: "bool" },
+    { key: "visual.showSubmersion", type: "bool" },
+    { key: "notification.notifyFreecam", type: "bool" },
+    { key: "notification.notifyTripod", type: "bool" },
+  ],
+}

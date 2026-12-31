@@ -1,0 +1,27 @@
+// config/ars_nouveau-client.toml (4.12.7). Skip first-run flags, light lists and controls unique to 5.x.
+// Samples: samples/1.20.1-forge-ars_nouveau-4.12.7
+{
+  format: 1,
+  mod: "ars_nouveau",
+  versions: ">=4.12 <4.13",
+  file: "config/ars_nouveau-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Ars Nouveau",
+  options: [
+    { key: "lights.lightsEnabled", type: "bool", device: true },
+    { key: "lights.touchLightLuminance", type: "int", min: 0, max: 15 },
+    { key: "lights.touchLightDuration", type: "int", min: 0, max: 40 },
+    { key: "overlays.xTooltip", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "overlays.yTooltip", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "overlays.xManaBar", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "overlays.yManaBar", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "overlays.showRecipeBook", type: "bool" },
+    { key: "overlays.toggleSelectionHUD", type: "bool" },
+    { key: "misc.no_end_portal_render", type: "bool", device: true },
+    { key: "misc.disable_skyweave", type: "bool", device: true },
+    { key: "misc.glyphTooltips", type: "bool" },
+    { key: "misc.gui_transparency", type: "bool", device: true },
+    { key: "misc.opaque_particles", type: "bool", device: true },
+  ],
+}

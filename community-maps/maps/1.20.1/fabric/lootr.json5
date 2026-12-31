@@ -1,0 +1,15 @@
+// lootr.json (0.7.35.86). Only texture preferences are shared. Gameplay and server notifications stay local.
+// Samples: samples/1.20.1-fabric-lootr-0.7.35.86
+{
+  format: 1,
+  mod: "lootr",
+  title: "Lootr",
+  versions: ">=0.7 <0.8",
+  file: "config/lootr.json",
+  type: "json",
+  hub: false,
+  options: [
+    { key: "client.vanilla_textures", type: "bool", shareId: "textures.vanilla_textures" },
+    { key: "client.old_textures", type: "bool", shareId: "textures.old_textures" },
+  ],
+}

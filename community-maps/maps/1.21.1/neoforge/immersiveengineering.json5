@@ -1,0 +1,32 @@
+// immersiveengineering-client.toml for Immersive Engineering 12.4.2-194. Rendering limits and GPU switches follow the device. Sound exclusions are a list.
+// Samples: samples/1.21.1-neoforge-immersiveengineering-12.4.2_194
+{
+  format: 1,
+  mod: "immersiveengineering",
+  versions: ">=12.4 <12.5",
+  file: "config/immersiveengineering-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Immersive Engineering",
+  options: [
+    { key: "disableFancyTESR", type: "bool", device: true },
+    { key: "showTextOverlay", type: "bool" },
+    { key: "manualGuiScale", type: "int", min: 1, max: 32 },
+    { key: "badEyesight", type: "bool" },
+    { key: "fluidFractions", type: "bool" },
+    { key: "tagTooltips", type: "bool" },
+    { key: "increasedTileRenderdistance", type: "float", device: true, min: 0, max: 1.7976931348623157e+308 },
+    { key: "showUpdateNews", type: "bool" },
+    { key: "fancyItemHolding", type: "bool" },
+    { key: "stencilBufferEnabled", type: "bool", device: true },
+    { key: "enableVBO", type: "bool", device: true },
+    { key: "wire_colors.copper", type: "colour", colourAs: "int" },
+    { key: "wire_colors.electrum", type: "colour", colourAs: "int" },
+    { key: "wire_colors.steel", type: "colour", colourAs: "int" },
+    { key: "wire_colors.structure_rope", type: "colour", colourAs: "int" },
+    { key: "wire_colors.structure_steel", type: "colour", colourAs: "int" },
+    { key: "wire_colors.redstone", type: "colour", colourAs: "int" },
+    { key: "wire_colors.copper_insulated", type: "colour", colourAs: "int" },
+    { key: "wire_colors.electrum_insulated", type: "colour", colourAs: "int" },
+  ],
+}

@@ -1,0 +1,26 @@
+// Remove Reloading Screen >=5.0 <5.1 (config/rrls.toml).
+// Omit free text, platform overrides and interpolation settings unique to the sectioned file.
+// Samples: samples/1.21.1-neoforge-rrls-5.0.11
+{
+  format: 1,
+  mod: "rrls",
+  versions: ">=5.0 <5.1",
+  file: "config/rrls.toml",
+  type: "toml",
+  hub: false,
+  title: "Remove Reloading Screen",
+  options: [
+    { key: "rgbProgress", type: "bool" },
+    { key: "blockOverlay", type: "bool" },
+    { key: "miniRender", type: "bool" },
+    { key: "enableScissor", type: "bool", shareId: "global.enableScissor" },
+    { key: "resetResources", type: "bool" },
+    { key: "reInitScreen", type: "bool" },
+    { key: "removeOverlayAtEnd", type: "bool" },
+    { key: "earlyPackStatusSend", type: "bool" },
+    { key: "animationSpeed", type: "float" },
+    { key: "hideOverlays", type: "enum", values: ["ALL", "LOADING", "RELOADING", "NONE"], shareId: "hideType" },
+    { key: "type", type: "enum", values: ["PROGRESS", "TEXT", "TEXT_WITH_BACKGROUND"], shareId: "splash.type" },
+    { key: "doubleLoad", type: "enum", values: ["FORCE_LOAD", "LOAD", "NONE"] },
+  ],
+}

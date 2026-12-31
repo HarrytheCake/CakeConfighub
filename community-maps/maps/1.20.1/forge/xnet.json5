@@ -1,0 +1,15 @@
+// xnet-client.toml (MC-prefixed versions, matched by Minecraft folder).
+// Share cable visibility while sneaking. Packet limits depend on the connection.
+// Samples: samples/1.20.1-forge-xnet-1.20_6.1.11
+{
+  format: 1,
+  mod: "xnet",
+  versions: "*",
+  file: "config/xnet-client.toml",
+  type: "toml",
+  hub: false,
+  title: "XNet",
+  options: [
+    { key: "general.showNonFacadedCablesWhileSneaking", type: "bool" },
+  ],
+}

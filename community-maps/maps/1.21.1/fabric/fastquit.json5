@@ -1,0 +1,19 @@
+// FastQuit 3.0.0 on 1.21.1 (config/fastquit.toml).
+// Only the saving thread priority follows the device.
+// Samples: samples/1.21.1-fabric-fastquit-3.0.0
+{
+  format: 1,
+  mod: "fastquit",
+  versions: ">=3 <4",
+  file: "config/fastquit.toml",
+  type: "toml",
+  hub: false,
+  title: "FastQuit",
+  options: [
+    { key: "renderSavingScreen", type: "bool" },
+    { key: "showToasts", type: "bool" },
+    { key: "allowMultipleServers", type: "bool" },
+    { key: "showSavingTime", type: "enum", values: ["FALSE", "TOAST_ONLY", "TRUE"] },
+    { key: "backgroundPriority", type: "int", min: 0, max: 10, device: true },
+  ],
+}

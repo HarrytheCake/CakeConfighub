@@ -1,0 +1,15 @@
+// industrialforegoing/client-config.toml (MC-prefixed versions, matched by Minecraft folder).
+// Only the donation button visibility switch. Machine balance stays local.
+// Samples: samples/26.1.2-neoforge-industrialforegoing-26.1.2_3.7.5
+{
+  format: 1,
+  mod: "industrialforegoing",
+  versions: "*",
+  file: "config/industrialforegoing/client-config.toml",
+  type: "toml",
+  hub: false,
+  title: "Industrial Foregoing",
+  options: [
+    { key: "ClientConfig.DONATION_LINK_ENABLED", type: "bool" },
+  ],
+}

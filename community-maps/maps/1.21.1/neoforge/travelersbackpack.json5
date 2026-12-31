@@ -1,0 +1,28 @@
+// config/travelersbackpack-client.toml (10.1.43).
+// Only client controls and visuals. Skip gameplay, coordinate messages and automatic swaps.
+// Samples: samples/1.21.1-neoforge-travelersbackpack-10.1.43
+{
+  format: 1,
+  mod: "travelersbackpack",
+  versions: ">=10.1 <10.2",
+  file: "config/travelersbackpack-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Traveler's Backpack",
+  options: [
+    { key: "client.showBackpackIconInInventory", type: "bool" },
+    { key: "client.obtainTips", type: "bool" },
+    { key: "client.renderTools", type: "bool" },
+    { key: "client.showSupporterBadge", type: "bool" },
+    { key: "client.toolsOverlay.showTooltip", type: "bool" },
+    { key: "client.toolsOverlay.displayEmptySlots", type: "bool" },
+    { key: "client.toolsOverlay.allowHotbarScrolling", type: "bool" },
+    { key: "client.toolsOverlay.renderBackpackIconInCenter", type: "bool" },
+    { key: "client.toolsOverlay.opacity", type: "float", min: 0.0, max: 1.0 },
+    { key: "client.toolsOverlay.offsetX", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "client.toolsOverlay.offsetY", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "client.overlay.enableOverlay", type: "bool" },
+    { key: "client.overlay.offsetX", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "client.overlay.offsetY", type: "int", min: -2147483648, max: 2147483647 },
+  ],
+}
