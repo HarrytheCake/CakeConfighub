@@ -103,6 +103,31 @@ public final class SyncEngine {
 	private record Apply(LocalSettings side, LocalSettings.Local local, Profile.Entry entry) {
 	}
 
+	/**
+	 * The settings this instance shares for the first time and would now take from the profile over a value of its own
+	 * (a mod got a config map after the instance joined): their files need a backup first.
+	 */
+	public static java.util.Set<String> firstApplies(Storage storage, InstanceState state, List<? extends LocalSettings> sides) throws ProfileException {
+		java.util.Set<String> out = new java.util.LinkedHashSet<>();
+		Profile profile = storage.read(state.profile);
+		if (profile == null) {
+			return out;
+		}
+		String deviceId = storage.deviceId();
+		for (LocalSettings side : sides) {
+			for (LocalSettings.Local l : side.list()) {
+				if (l.value() == null || state.synced.containsKey(l.id()) || state.pins.contains(l.id()) || !profile.group(l.group())) {
+					continue;
+				}
+				Profile.Entry prof = profile.entry(l.id(), deviceId, profile.isDeviceOnly(l.id(), l.device()));
+				if (prof != null && !prof.value().same(l.value())) {
+					out.add(l.id());
+				}
+			}
+		}
+		return out;
+	}
+
 	/** Runs one sync; the state's bases, last sync and summary change (the caller saves the state). */
 	public static Result run(Mode mode, Storage storage, InstanceState state, List<? extends LocalSettings> sides, Instant now, String by) {
 		Result r = new Result();

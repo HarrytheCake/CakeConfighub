@@ -172,6 +172,7 @@
 	"cakeconfighub.log.fileWindow": "problem: the file window didn't open: %s",
 	"cakeconfighub.log.folderPicked": "Cake folder picked: %s",
 	"cakeconfighub.log.offHere": "shared settings are off in this instance",
+	"cakeconfighub.log.noBackup": "not synced, because the backup failed: %s",
 	"cakeconfighub.log.notJoined": "not joined: %s",
 	"cakeconfighub.log.joined.use": "joined %s (use the profile's settings here)",
 	"cakeconfighub.log.joined.put": "joined %s (put this instance's settings into the profile)",

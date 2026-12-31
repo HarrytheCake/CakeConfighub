@@ -245,6 +245,22 @@ public final class SharedSettings {
 		return optionsTimeAtStart;
 	}
 
+	/** Backs up the mods' files a sync is about to change for the first time; without the backup there is no sync. */
+	private static void backupNewlyShared(List<? extends LocalSettings> sides) throws ProfileException {
+		for (LocalSettings side : sides) {
+			if (side instanceof MapSettings files) {
+				List<Path> touched = files.filesOf(SyncEngine.firstApplies(storage(), state(), List.of(files)));
+				if (!touched.isEmpty()) {
+					try {
+						backups().make(touched, "new settings from " + state().profile, Instant.now());
+					} catch (IOException e) {
+						throw new ProfileException(SharedText.tr("cakeconfighub.log.noBackup", Limits.errorText(e)), e);
+					}
+				}
+			}
+		}
+	}
+
 	/** Runs a sync with these sides, saves the state and writes the sync log. Never throws. */
 	public static synchronized SyncEngine.Result sync(SyncEngine.Mode mode, List<? extends LocalSettings> sides, String why) {
 		SyncEngine.Result r;
@@ -257,6 +273,9 @@ public final class SharedSettings {
 			}
 			if (mode != SyncEngine.Mode.JOIN_PUT && mode != SyncEngine.Mode.JOIN_USE) {
 				followFolders(sides);
+			}
+			if (mode == SyncEngine.Mode.START || mode == SyncEngine.Mode.FULL) {
+				backupNewlyShared(sides);
 			}
 			r = SyncEngine.run(mode, storage(), state(), sides, Instant.now(), by());
 			if (!r.appliedIds.isEmpty() && sides.stream().anyMatch(s -> s instanceof MapSettings m && m.live())) {
@@ -491,6 +510,12 @@ public final class SharedSettings {
 		/** Device-only here: the profile's hand mark, else the setting's default. */
 		public boolean deviceOnly(String id, boolean byDefault) {
 			return profile != null ? profile.isDeviceOnly(id, byDefault) : byDefault;
+		}
+
+		/** How many mods have a setting that travels to other PCs too, whether the hub page lists the mod or not. */
+		public int sharedMods(List<MapSettings.Spec> specs) {
+			return (int) specs.stream().filter(s -> s.group() == Group.MODS && ticked(s.id()) && !deviceOnly(s.id(), s.option().share.device()))
+					.map(MapSettings.Spec::modId).distinct().count();
 		}
 	}
 

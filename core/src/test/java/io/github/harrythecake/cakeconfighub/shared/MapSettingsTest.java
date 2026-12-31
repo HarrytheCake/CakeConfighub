@@ -81,6 +81,20 @@ class MapSettingsTest {
 		return MapSettings.specs(maps, id -> true, id -> id.equals("minecraft") ? "1.20.4" : "2.0.0", problems);
 	}
 
+	/** The hub page's "N mod(s) travel with it": a mod counts once, also from a map the page doesn't list, but not Minecraft. */
+	@Test
+	void countsTheModsWithATravellingSetting() {
+		String map = "{ mod: '%s', file: 'config/%s.json', type: 'json', hub: false, options: [ { key: 'a', type: 'bool'%s }, { key: 'b', type: 'bool', device: true } ] }";
+		List<ConfigMaps.Source> sources = new ArrayList<>();
+		for (String[] m : new String[][] {{"minecraft", ""}, {"one", ""}, {"two", ""}, {"pinned", ""}, {"pc", ", device: true"}}) {
+			sources.add(new ConfigMaps.Source(m[0], m[0], map.formatted(m[0], m[0], m[1])));
+		}
+		sources.add(new ConfigMaps.Source("one-more", "one-more", map.formatted("one", "one-more", "")));
+		List<MapSettings.Spec> specs = MapSettings.specs(ConfigMaps.load(sources).maps(), id -> true, id -> "1.20.4", problems);
+		assertEquals(12, specs.size());
+		assertEquals(2, new SharedSettings.Marks(true, null, "", java.util.Set.of("pinned:a"), false).sharedMods(specs));
+	}
+
 	@Test
 	void idsGroupsAndShareSwitches() {
 		Map<String, MapSettings.Spec> byId = specs().stream().collect(Collectors.toMap(MapSettings.Spec::id, s -> s));
