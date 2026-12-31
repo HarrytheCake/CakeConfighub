@@ -142,13 +142,13 @@ Design: `docs/cakeconfighub-shared-settings-design.md` (Cakedition repo, local),
 
 | Target | Pack defaults | Mod asset maps | Bundled third-party hub pages | Key | Command | Shared settings (exit sync) | Earlier dev-client coverage |
 |---|---|---|---|---|---|---|---|
-| Fabric 1.20.4 | yes (`preLaunch`) | yes | yes | with Fabric API | with Fabric API (+ the join offer's `offer`) | yes (`CLIENT_STOPPING`) | self-tests 1, world, commands, list, shared A/B |
+| Fabric 1.20.4 | yes (`preLaunch`) | yes | yes | with Fabric API | with Fabric API (+ the join offer's `offer`) | yes (`CLIENT_STOPPING`) | self-tests 1, world, commands, list, shared A/B; 0.4.0 community maps with 42 mod jars |
 | NeoForge 1.20.4 | yes (early hook) | yes | yes | yes | **no** (would need a client-command mixin) | yes (`GameShuttingDownEvent`) | build + unit tests only |
 | Forge 1.20.1 | yes (early hook) | yes | no | yes | yes (`RegisterClientCommandsEvent`) | yes (`GameShuttingDownEvent`) | self-tests 1, shared A/B, cross-version (S3) |
 | Fabric 1.20.1 | yes (`preLaunch`) | yes | no | with Fabric API | with Fabric API | yes | build + unit tests only |
 | Fabric 1.21.1 | yes | yes | no | with Fabric API | with Fabric API | yes | build + unit tests only |
-| NeoForge 1.21.1 | yes (early hook) | yes | no | yes | yes (`RegisterClientCommandsEvent`) | yes | self-tests 1, shared A/B, cross-version (S3) |
-| Fabric 26.1.2 | yes | yes | no | with Fabric API | with Fabric API | yes | build + unit tests only |
+| NeoForge 1.21.1 | yes (early hook) | yes | no | yes | yes (`RegisterClientCommandsEvent`) | yes | self-tests 1, shared A/B, cross-version (S3); 0.4.0 community maps with 30 mod jars |
+| Fabric 26.1.2 | yes | yes | no | with Fabric API | with Fabric API | yes | 0.4.0 community maps with 31 mod jars |
 | NeoForge 26.1.2 | yes (early hook; mods may be constructed first) | yes (jar content roots, opened as a zip) | no | yes | yes (`RegisterClientCommandsEvent`) | yes | build + unit tests only |
 | Fabric 26.2, 26.3, 26.4 | yes | yes | no | with Fabric API | with Fabric API | with Fabric API | build + unit tests only |
 | NeoForge 26.2, 26.3, 26.4 | yes (early hook) | yes | no | yes | yes | yes | build + unit tests only |
@@ -230,3 +230,4 @@ Screenshots: `1.20.4/fabric/run/screenshots/cakeconfighub-selftest*.png` (hub li
 - 2026-12-16: 0.2.0 released on GitHub and GitLab with shared settings, import and welcome on nine targets. CakeCloud was off by default.
 - 2026-12-16: [0.3.0](changelog/0.3.0.md) added Fabric and NeoForge 26.2–26.4, paused Fabric 1.21.11 and shipped the redesigned screens on every active target. The release jars support local profiles only.
 - 2026-12-19 (branch `hub-language-reload`, [0.3.1](changelog/0.3.1.md) on merge): a joined profile's language reloads only the language's text, not every resource (out of memory on a NeoForge 1.21.1 pack in a world); language and mipmap changes report "after a restart".
+- 2026-12-31 (branches `community-maps`, `release-0.4.0`; [0.4.0](changelog/0.4.0.md) on merge): community maps in the jars; Sodium Extra under its NeoForge id; the hub counts every shared mod (`Marks.sharedMods`); a START/FULL sync backs up the files of settings it is about to take from the profile for the first time (`SyncEngine.firstApplies`), because new maps bring new settings to instances that joined long ago. Without the backup there is no sync.
