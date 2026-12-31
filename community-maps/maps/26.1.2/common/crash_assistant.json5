@@ -1,0 +1,16 @@
+// Crash Assistant 1.11.12 (config/crash_assistant/config.toml).
+// Display preferences only. Omit diagnostics, uploads, scripts and pack branding.
+// Samples: samples/26.1.2-fabric-crash_assistant-1.11.12
+{
+  format: 1,
+  mod: "crash_assistant",
+  versions: ">=1.11 <1.12",
+  file: "config/crash_assistant/config.toml",
+  type: "toml",
+  hub: false,
+  title: "Crash Assistant",
+  options: [
+    { key: "simple_mode.hide_modlist_section", type: "bool" },
+    { key: "gui_customisation.screenshot_of_gui_notice_animated_border", type: "bool" },
+  ],
+}

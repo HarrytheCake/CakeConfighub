@@ -1,0 +1,14 @@
+// Cristel Lib 3.1.13, auto_config_settings.json5. Only screen visibility is shared. Omit config generation, paths and mod lists.
+// Samples: samples/26.1.2-fabric-cristellib-3.1.13
+{
+  format: 1,
+  mod: "cristellib",
+  versions: ">=3.1 <3.2",
+  file: "config/cristellib/auto_config_settings.json5",
+  type: "json5",
+  hub: false,
+  title: "Cristel Lib",
+  options: [
+    { key: "disableAutoConfigScreens", type: "bool" },
+  ],
+}

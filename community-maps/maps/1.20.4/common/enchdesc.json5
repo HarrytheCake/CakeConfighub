@@ -1,0 +1,19 @@
+// Enchantment Descriptions 20.1.8 (config/enchdesc.json).
+// Flat display settings use the newer nested IDs. No text or styles shared.
+// Samples: samples/1.20.4-fabric-enchdesc-20.1.8
+{
+  format: 1,
+  mod: "enchdesc",
+  versions: ">=20.1 <20.2",
+  file: "config/enchdesc.json",
+  type: "json",
+  hub: false,
+  title: "Enchantment Descriptions",
+  options: [
+    { key: "enableMod", type: "bool", shareId: "enabled.value" },
+    { key: "onlyDisplayOnBooks", type: "bool", shareId: "only_on_books.value" },
+    { key: "onlyDisplayInEnchantingTable", type: "bool", shareId: "only_in_enchanting_table.value" },
+    { key: "requireKeybindPress", type: "bool", shareId: "require_keybind.value" },
+    { key: "indentSize", type: "int" },
+  ],
+}

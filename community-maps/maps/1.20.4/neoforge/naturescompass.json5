@@ -1,0 +1,18 @@
+// Nature's Compass 1.20.4-3.0.0-neoforge on 1.20.4 (config/naturescompass-client.toml).
+// Versions start with Minecraft, so the folder sets the range. Only the client overlay is shared.
+// Samples: samples/1.20.4-neoforge-naturescompass-1.20.4_3.0.0_neoforge
+{
+  format: 1,
+  mod: "naturescompass",
+  versions: "*",
+  file: "config/naturescompass-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Nature's Compass",
+  options: [
+    { key: "Client.displayWithChatOpen", type: "bool" },
+    { key: "Client.fixBiomeNames", type: "bool" },
+    { key: "Client.overlayLineOffset", type: "int", min: 0, max: 50 },
+    { key: "Client.overlaySide", type: "enum", values: ["LEFT", "RIGHT"] },
+  ],
+}

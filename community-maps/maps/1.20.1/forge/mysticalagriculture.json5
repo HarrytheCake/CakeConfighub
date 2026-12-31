@@ -1,0 +1,15 @@
+// mysticalagriculture-client.toml (7.0.24).
+// Only the animation preference is shared.
+// Samples: samples/1.20.1-forge-mysticalagriculture-7.0.24
+{
+  format: 1,
+  mod: "mysticalagriculture",
+  versions: ">=7.0 <7.1",
+  file: "config/mysticalagriculture-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Mystical Agriculture",
+  options: [
+    { key: "General.animatedGrowthAccelerators", type: "bool" },
+  ],
+}

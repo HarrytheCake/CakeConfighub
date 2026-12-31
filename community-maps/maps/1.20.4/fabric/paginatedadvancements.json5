@@ -1,0 +1,17 @@
+// PaginatedAdvancements.json5 for Paginated Advancements 2.4.2.
+// Omit saved tabs, debug switches and counts or spacing without confirmed limits.
+// Samples: samples/1.20.4-fabric-paginatedadvancements-2.4.2
+{
+  format: 1,
+  mod: "paginatedadvancements",
+  versions: ">=2.4 <2.5",
+  file: "config/PaginatedAdvancements.json5",
+  type: "json5",
+  hub: false,
+  title: "Paginated Advancements",
+  options: [
+    { key: "PinningEnabled", type: "bool" },
+    { key: "FadeOutBackgroundOnAdvancementHover", type: "bool" },
+    { key: "SaveLastSelectedTab", type: "bool" },
+  ],
+}

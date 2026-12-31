@@ -1,0 +1,16 @@
+// enderio/machines-client.toml (6.2.18-beta).
+// Skip bare hexadecimal colours. Audio gain, where available, follows the device.
+// Samples: samples/1.20.1-forge-enderio-6.2.18_beta
+{
+  format: 1,
+  mod: "enderio",
+  shareAs: "enderio",
+  versions: ">=6.2 <6.3",
+  file: "config/enderio/machines-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Ender IO Machines",
+  options: [
+    { key: "ioconfig.neighbourTransparency", type: "float", min: 0, max: 1 },
+  ],
+}

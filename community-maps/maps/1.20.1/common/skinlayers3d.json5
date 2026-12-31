@@ -1,0 +1,29 @@
+// 3D Skin Layers (config/skinlayers.json), 1.9 to below 2. Loader workarounds stay local.
+// LOD distance and fast rendering are device-only. Samples: samples/1.20.1-fabric-skinlayers3d-1.12.0,
+// samples/1.20.1-fabric-skinlayers3d-1.11.1, samples/1.20.1-forge-skinlayers3d-1.9.0, samples/1.20.1-forge-skinlayers3d-1.11.1
+{
+  format: 1,
+  mod: "skinlayers3d",
+  versions: ">=1.9 <2",
+  file: "config/skinlayers.json",
+  type: "json",
+  hub: false,
+  title: "3D Skin Layers",
+  options: [
+    { key: "enableHat", type: "bool" },
+    { key: "enableJacket", type: "bool" },
+    { key: "enableLeftSleeve", type: "bool" },
+    { key: "enableRightSleeve", type: "bool" },
+    { key: "enableLeftPants", type: "bool" },
+    { key: "enableRightPants", type: "bool" },
+    { key: "baseVoxelSize", type: "float" },
+    { key: "bodyVoxelWidthSize", type: "float" },
+    { key: "headVoxelSize", type: "float" },
+    { key: "renderDistanceLOD", type: "int", device: true },
+    { key: "enableSkulls", type: "bool" },
+    { key: "enableSkullsItems", type: "bool" },
+    { key: "skullVoxelSize", type: "float" },
+    { key: "fastRender", type: "bool", device: true },
+    { key: "firstPersonPixelScaling", type: "float" },
+  ],
+}

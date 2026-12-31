@@ -1,0 +1,17 @@
+// config/artifacts/client.json5 (10.0.12). Only the HUD and visuals are shared. Item effects and balance stay local.
+// Samples: samples/1.20.4-neoforge-artifacts-10.0.12
+{
+  format: 1,
+  mod: "artifacts",
+  versions: ">=10.0 <10.1",
+  file: "config/artifacts/client.json5",
+  type: "json5",
+  hub: false,
+  title: "Artifacts",
+  options: [
+    { key: "showFirstPersonGloves", type: "bool" },
+    { key: "showTooltips", type: "bool" },
+    { key: "useModdedMimicTextures", type: "bool" },
+    { key: "enableCooldownOverlay", type: "bool" },
+  ],
+}

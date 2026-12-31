@@ -1,0 +1,15 @@
+// Fabric API 0.116.19 on 1.21.1 (config/fabric/indigo-renderer.properties).
+// Indigo lighting follows the renderer. Debug and compatibility overrides stay local.
+// Samples: samples/1.21.1-fabric-fabric-api-0.116.19
+{
+  format: 1,
+  mod: "fabric-api",
+  versions: ">=0.116 <0.117",
+  file: "config/fabric/indigo-renderer.properties",
+  type: "properties",
+  hub: false,
+  title: "Fabric API",
+  options: [
+    { key: "ambient-occlusion-mode", type: "enum", values: ["vanilla", "enhanced", "emulate", "hybrid"], device: true },
+  ],
+}

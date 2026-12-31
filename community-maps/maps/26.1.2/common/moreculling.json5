@@ -1,0 +1,33 @@
+// More Culling 1.7.4 (config/moreculling.toml). Performance settings follow the device.
+// Omit the format version and per-mod compatibility settings.
+// Samples: samples/26.1.2-fabric-moreculling-1.7.4
+{
+  format: 1,
+  mod: "moreculling",
+  versions: ">=1.7 <1.8",
+  file: "config/moreculling.toml",
+  type: "toml",
+  hub: false,
+  title: "More Culling",
+  device: true,
+  options: [
+    { key: "enableSodiumMenu", type: "bool" },
+    { key: "cloudCulling", type: "bool" },
+    { key: "signTextCulling", type: "bool" },
+    { key: "rainCulling", type: "bool" },
+    { key: "useBlockStateCulling", type: "bool" },
+    { key: "useCustomItemFrameRenderer", type: "bool" },
+    { key: "itemFrameMapCulling", type: "bool" },
+    { key: "useItemFrameLOD", type: "bool" },
+    { key: "itemFrameLODRange", type: "int", min: 0, max: 256 },
+    { key: "useItemFrame3FaceCulling", type: "bool" },
+    { key: "itemFrame3FaceCullingRange", type: "float", min: 2, max: 16 },
+    { key: "leavesCullingMode", type: "enum", values: ["DEFAULT", "FAST", "STATE", "CHECK", "GAP", "DEPTH", "RANDOM", "VERTICAL"] },
+    { key: "leavesCullingAmount", type: "int", min: 1, max: 4 },
+    { key: "includeMangroveRoots", type: "bool" },
+    { key: "endGatewayCulling", type: "bool" },
+    { key: "beaconBeamCulling", type: "bool" },
+    { key: "useOnModdedBlocksByDefault", type: "bool" },
+    { key: "paintingCulling", type: "bool" },
+  ],
+}

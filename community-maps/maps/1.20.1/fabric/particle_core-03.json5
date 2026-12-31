@@ -1,0 +1,23 @@
+// Particle Core 0.3.3 (config/particle_core_config.toml).
+// Device-only rendering and ticking. Skip format version, particle lists and per-type overrides.
+// Samples: samples/1.20.1-fabric-particle_core-0.3.3
+{
+  format: 1,
+  mod: "particle_core",
+  versions: ">=0.3 <0.4",
+  file: "config/particle_core_config.toml",
+  type: "toml",
+  hub: false,
+  title: "Particle Core",
+  shareAs: "particle_core",
+  device: true,
+  options: [
+    { key: "disableParticles", type: "bool" },
+    { key: "maxParticlesPerSheet", type: "int", min: 0, max: 2147483647 },
+    { key: "particleRenderDistanceMultiplier", type: "float", min: 0.1, max: 1 },
+    { key: "asynchronousTicking", type: "bool" },
+    { key: "cullingBehavior", type: "enum", values: ["NO_CULLING", "AGGRESSIVE", "BOUNDING_BOX"] },
+    { key: "reduceAllChance", type: "float", min: 0, max: 1 },
+    { key: "reduceDecreasedChance", type: "float", min: 0, max: 1 },
+  ],
+}

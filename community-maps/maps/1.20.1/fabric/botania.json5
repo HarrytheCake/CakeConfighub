@@ -1,0 +1,29 @@
+// config/botania-client.json5 (*). Builds start with Minecraft version, hence *. Skip debug and unbounded particle frequency.
+// Samples: samples/1.20.1-fabric-botania-1.20.1_457_FABRIC
+{
+  format: 1,
+  mod: "botania",
+  versions: "*",
+  file: "config/botania-client.json5",
+  type: "json5",
+  hub: false,
+  title: "Botania",
+  reload: "restart",
+  options: [
+    { key: "rendering.shaders", type: "bool", device: true },
+    { key: "rendering.boundBlockWireframe", type: "bool" },
+    { key: "rendering.accessories", type: "bool" },
+    { key: "rendering.manaBarHeight", type: "int", min: 1, max: 2147483647 },
+    { key: "rendering.staticFloaters", type: "bool", device: true },
+    { key: "fancySkybox.enabled", type: "bool" },
+    { key: "fancySkybox.normalWorlds", type: "bool" },
+    { key: "lexicon.rotatingItems", type: "bool" },
+    { key: "lexicon.render_3d", type: "bool" },
+    { key: "particles.powerSystem", type: "bool", device: true },
+    { key: "particles.staticWandBeam", type: "bool", device: true },
+    { key: "particles.elvenPortal", type: "bool" },
+    { key: "seasonalFeatures", type: "bool" },
+    { key: "references", type: "bool" },
+    { key: "splashes", type: "bool" },
+  ],
+}

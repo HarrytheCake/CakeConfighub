@@ -1,0 +1,17 @@
+// config/sophisticatedcore-client.toml (>=1.5 <1.6).
+// Only client UI preferences. Storage rules stay local.
+// Samples: samples/26.1.2-neoforge-sophisticatedcore-1.5.56
+{
+  format: 1,
+  mod: "sophisticatedcore",
+  versions: ">=1.5 <1.6",
+  file: "config/sophisticatedcore-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Sophisticated Core",
+  options: [
+    { key: "sortButtonsPosition", shareId: "client.sortButtonsPosition", type: "enum", values: ["TITLE_LINE_RIGHT", "BELOW_UPGRADES", "BELOW_UPGRADE_TABS", "HIDDEN"] },
+    { key: "playButtonSound", shareId: "client.playButtonSound", type: "bool" },
+    { key: "mouseTweaksScrollEnabled", shareId: "client.mouseTweaksScrollEnabled", type: "bool" },
+  ],
+}

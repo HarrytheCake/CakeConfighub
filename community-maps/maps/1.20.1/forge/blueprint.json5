@@ -1,0 +1,20 @@
+// config/blueprint-client.toml for Blueprint 7.1.5.
+// Shake source limits depend on hardware. Campaign and version-specific switches stay local.
+// Samples: samples/1.20.1-forge-blueprint-7.1.5
+{
+  format: 1,
+  mod: "blueprint",
+  versions: ">=7.1 <7.2",
+  file: "config/blueprint-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Blueprint",
+  options: [
+    { key: "screenShakeScale", type: "float", min: 0, max: 1 },
+    { key: "maxScreenShakers", type: "int", min: 0, device: true },
+    { key: "slabfishSettings.enabled", type: "bool" },
+    { key: "slabfishSettings.backpackEnabled", type: "bool" },
+    { key: "slabfishSettings.sweaterEnabled", type: "bool" },
+    { key: "slabfishSettings.typeEnabled", type: "bool" },
+  ],
+}

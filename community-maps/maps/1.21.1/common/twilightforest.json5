@@ -1,0 +1,29 @@
+// twilightforest-client.toml (>=4.8 <4.9).
+// Skip lists, debug, OptiFine prompts and gliding behavior. Rain distance stays local.
+// Samples: samples/1.21.1-neoforge-twilightforest-4.8.3345
+{
+  format: 1,
+  mod: "twilightforest",
+  versions: ">=4.8 <4.9",
+  file: "config/twilightforest-client.toml",
+  type: "toml",
+  hub: false,
+  title: "The Twilight Forest",
+  options: [
+    { key: "silentCicadas", type: "bool" },
+    { key: "silentCicadasOnHead", type: "bool" },
+    { key: "screenShakingEffect", type: "bool" },
+    { key: "rotateTrophyHeadsGui", type: "bool" },
+    { key: "disableLockedBiomeToasts", type: "bool" },
+    { key: "questRamWoolIndicator", type: "bool" },
+    { key: "fortificationShieldIndicator", type: "bool" },
+    { key: "cloudBlockPrecipitationDistance", type: "int", min: -1, max: 2147483647, device: true },
+    { key: "prettifyOreMeterGui", type: "bool" },
+    { key: "totemCharmAnimation", type: "bool" },
+    { key: "firstPersonGloveOverlay", type: "bool" },
+    { key: "Item Display Modifier Settings.screenOffsetX", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "Item Display Modifier Settings.screenOffsetY", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "Item Display Modifier Settings.screenScale", type: "float", min: 0.1, max: 10.0 },
+    { key: "Item Display Modifier Settings.twentyFourHourFormat", type: "bool" },
+  ],
+}

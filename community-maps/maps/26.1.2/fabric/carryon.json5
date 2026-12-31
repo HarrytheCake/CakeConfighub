@@ -1,0 +1,17 @@
+// config/carryon-client.json (2.10.0).
+// Model override lists depend on the installed blocks.
+// Samples: samples/26.1.2-fabric-carryon-2.10.0
+{
+  format: 1,
+  mod: "carryon",
+  versions: ">=2.10 <2.11",
+  file: "config/carryon-client.json",
+  type: "json",
+  hub: false,
+  title: "Carry On",
+  options: [
+    { key: "facePlayer", type: "bool" },
+    { key: "rotateEntitiesSideways", type: "bool" },
+    { key: "renderArms", type: "bool" },
+  ],
+}

@@ -1,0 +1,15 @@
+// fluxnetworks-client.toml (>=7.2 <7.3).
+// Only GUI preferences. Leave diagnostic settings local.
+// Samples: samples/1.20.1-forge-fluxnetworks-7.2.1.15
+{
+  format: 1,
+  mod: "fluxnetworks",
+  versions: ">=7.2 <7.3",
+  file: "config/fluxnetworks-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Flux Networks",
+  options: [
+    { key: "gui.enableButtonSound", type: "bool" },
+  ],
+}

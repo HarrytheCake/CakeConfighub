@@ -1,0 +1,15 @@
+// mantle-client.toml (1.11.128).
+// Shader compatibility and potion listings vary by version.
+// Samples: samples/1.20.1-forge-mantle-1.11.128
+{
+  format: 1,
+  mod: "mantle",
+  versions: ">=1.11 <1.12",
+  file: "config/mantle-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Mantle",
+  options: [
+    { key: "heartRenderer", type: "enum", values: ["DISABLE", "NO_MAX", "WITH_MAX"] },
+  ],
+}

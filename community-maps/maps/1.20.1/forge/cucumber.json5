@@ -1,0 +1,15 @@
+// cucumber-client.toml (7.0.16).
+// Legacy NBT and modern component data differ.
+// Samples: samples/1.20.1-forge-cucumber-7.0.16
+{
+  format: 1,
+  mod: "cucumber",
+  versions: ">=7.0 <7.1",
+  file: "config/cucumber-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Cucumber Library",
+  options: [
+    { key: "General.tagTooltips", type: "bool" },
+  ],
+}

@@ -1,0 +1,15 @@
+// cupboard.json for Minecraft-prefixed versions on 26.1.2.
+// Only the client reload notice is shared. Omit diagnostics and error handling.
+// Samples: samples/26.1.2-fabric-cupboard-26.1_4.4.1
+{
+  format: 1,
+  mod: "cupboard",
+  versions: "*",
+  file: "config/cupboard.json",
+  type: "json5",
+  hub: false,
+  title: "Cupboard",
+  options: [
+    { key: "displayConfigReload.displayConfigReload", type: "bool" },
+  ],
+}

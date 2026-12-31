@@ -1,0 +1,24 @@
+// config/travelersbackpack-client.toml (9.4.4).
+// Only client controls and visuals. Skip gameplay, coordinate messages and automatic swaps.
+// Samples: samples/1.20.4-neoforge-travelersbackpack-9.4.4
+{
+  format: 1,
+  mod: "travelersbackpack",
+  versions: ">=9.4 <9.5",
+  file: "config/travelersbackpack-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Traveler's Backpack",
+  options: [
+    { key: "client.enableToolCycling", type: "bool" },
+    { key: "client.disableScrollWheel", type: "bool" },
+    { key: "client.enableLegacyGui", type: "bool" },
+    { key: "client.obtainTips", type: "bool" },
+    { key: "client.renderTools", type: "bool" },
+    { key: "client.renderBackpackWithElytra", type: "bool" },
+    { key: "client.disableBackpackRender", type: "bool" },
+    { key: "client.overlay.enableOverlay", type: "bool" },
+    { key: "client.overlay.offsetX", type: "int", min: -2147483648, max: 2147483647 },
+    { key: "client.overlay.offsetY", type: "int", min: -2147483648, max: 2147483647 },
+  ],
+}

@@ -1,0 +1,16 @@
+// Just Enough Resources 1.5.1.9 (config/jeresources.toml).
+// Only the display grid is shared. Loot loading, developer data and lists stay local.
+// Samples: samples/1.20.4-neoforge-jeresources-1.5.1.9
+{
+  format: 1,
+  mod: "jeresources",
+  versions: ">=1.5 <1.6",
+  file: "config/jeresources.toml",
+  type: "toml",
+  hub: false,
+  title: "Just Enough Resources",
+  options: [
+    { key: "itemsPerRow", type: "int", min: 1, max: 4 },
+    { key: "itemsPerColumn", type: "int", min: 1, max: 4 },
+  ],
+}

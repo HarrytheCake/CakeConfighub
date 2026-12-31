@@ -1,0 +1,15 @@
+// cupboard.json for Cupboard 4.4.
+// Only the client reload notice is shared. Omit diagnostics and error handling.
+// Samples: samples/1.21.1-neoforge-cupboard-4.4
+{
+  format: 1,
+  mod: "cupboard",
+  versions: ">=4.4 <5",
+  file: "config/cupboard.json",
+  type: "json5",
+  hub: false,
+  title: "Cupboard",
+  options: [
+    { key: "displayConfigReload.displayConfigReload", type: "bool" },
+  ],
+}

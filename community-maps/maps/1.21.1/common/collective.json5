@@ -1,0 +1,15 @@
+// Collective 9.10 stores the config screen scale in serilum/collective.json.
+// Leave gameplay, server, download and development settings local.
+// Samples: samples/1.21.1-fabric-collective-9.10
+{
+  format: 1,
+  mod: "collective",
+  versions: ">=9.10 <10",
+  file: "config/serilum/collective.json",
+  type: "json",
+  hub: false,
+  title: "Collective",
+  options: [
+    { key: "configScreenGuiScale.value", type: "int", min: 0, max: 10 },
+  ],
+}

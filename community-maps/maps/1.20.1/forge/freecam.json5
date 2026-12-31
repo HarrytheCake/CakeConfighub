@@ -1,0 +1,24 @@
+// Freecam 1.2.1 (config/freecam.toml).
+// Share camera controls, visuals and notifications. Collision, interaction and server policy stay local.
+// Samples: samples/1.20.1-forge-freecam-1.2.1
+{
+  format: 1,
+  mod: "freecam",
+  versions: ">=1.2 <1.3",
+  file: "config/freecam.toml",
+  type: "toml",
+  hub: false,
+  title: "Freecam",
+  options: [
+    { key: "Freecam.Flight Mode", type: "enum", shareId: "movement.flightMode", values: ["CREATIVE", "DEFAULT"] },
+    { key: "Freecam.Horizontal Speed", type: "float", shareId: "movement.horizontalSpeed", min: 0, max: 10 },
+    { key: "Freecam.Vertical Speed", type: "float", shareId: "movement.verticalSpeed", min: 0, max: 10 },
+    { key: "Freecam.Initial Perspective", type: "enum", shareId: "visual.perspective", values: ["FIRST_PERSON", "THIRD_PERSON", "THIRD_PERSON_MIRROR", "INSIDE"] },
+    { key: "Freecam.Show Player", type: "bool", shareId: "visual.showPlayer" },
+    { key: "Freecam.Show Hand", type: "bool", shareId: "visual.showHand" },
+    { key: "Freecam.Full Brightness", type: "bool", shareId: "visual.fullBright" },
+    { key: "Freecam.Show Submersion Fog", type: "bool", shareId: "visual.showSubmersion" },
+    { key: "Freecam.Freecam Notifications", type: "bool", shareId: "notification.notifyFreecam" },
+    { key: "Freecam.Tripod Notifications", type: "bool", shareId: "notification.notifyTripod" },
+  ],
+}

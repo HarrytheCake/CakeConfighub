@@ -1,0 +1,27 @@
+// Sounds 2.2.1 (config/sounds/world.json).
+// Sound switches only. Skip keywords, identifiers, lists and numbers without verified bounds.
+// Samples: samples/1.20.1-fabric-sounds-2.2.1
+{
+  format: 1,
+  mod: "sounds",
+  versions: ">=2.2 <2.3",
+  file: "config/sounds/world.json",
+  type: "json",
+  hub: false,
+  title: "Sounds",
+  shareAs: "sounds",
+  options: [
+    { key: "repeaterUseSoundEffect.enabledDynamic", type: "bool" },
+    { key: "repeaterUseSoundEffect.shouldPlay", type: "bool" },
+    { key: "jukeboxUseSoundEffect.shouldPlay", type: "bool" },
+    { key: "daylightDetectorUseSoundEffect.shouldPlay", type: "bool" },
+    { key: "furnaceMinecartFuelSoundEffect.shouldPlay", type: "bool" },
+    { key: "frostWalkerSoundEffect.shouldPlay", type: "bool" },
+    { key: "leadSnappingSoundEffect.shouldPlay", type: "bool" },
+    { key: "bowPullSoundEffect.shouldPlay", type: "bool" },
+    { key: "plantPotFillSoundEffect.shouldPlay", type: "bool" },
+    { key: "cakeEatSoundEffect.shouldPlay", type: "bool" },
+    { key: "enableEnderpearlVariety", type: "bool" },
+    { key: "disableBlocksEntirely", type: "bool" },
+  ],
+}

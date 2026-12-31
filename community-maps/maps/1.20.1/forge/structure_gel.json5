@@ -1,0 +1,16 @@
+// config/structure_gel-client.toml for Structure Gel API 2.16.2.
+// Building Tool performance settings depend on hardware. World settings stay local.
+// Samples: samples/1.20.1-forge-structure_gel-2.16.2
+{
+  format: 1,
+  mod: "structure_gel",
+  versions: ">=2.16 <2.17",
+  file: "config/structure_gel-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Structure Gel API",
+  options: [
+    { key: "rendering.show_structure_block_info", type: "bool", shareId: "structure_block.show_structure_block_info" },
+    { key: "rendering.thread_building_tool", type: "bool", shareId: "building_tool.thread_building_tool", device: true },
+  ],
+}

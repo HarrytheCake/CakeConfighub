@@ -1,0 +1,33 @@
+// Better Advancements 0.6.0.76 on 26.1.2 (config/betteradvancements-client.toml).
+// Skip debug coordinates. The matching TOML build documents the criteria modes and slider limits.
+// Samples: samples/26.1.2-neoforge-betteradvancements-0.6.0.76
+{
+  format: 1,
+  mod: "betteradvancements",
+  versions: ">=0.6 <0.7",
+  file: "config/betteradvancements-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Better Advancements",
+  options: [
+    { key: "doAdvancementsBackgroundFade", type: "bool" },
+    { key: "orderTabsAlphabetically", type: "bool" },
+    { key: "criteriaDetailRequiresShift", type: "bool" },
+    { key: "colorWholeCriteriaText", type: "bool" },
+    { key: "addInventoryButton", type: "bool" },
+    { key: "defaultDrawDirectLines", type: "bool" },
+    { key: "defaultHideLines", type: "bool" },
+    { key: "onlyUseAboveAdvancementTabs", type: "bool" },
+    { key: "keepAdvancementsTitle", type: "bool" },
+    { key: "criteriaDetail", type: "enum", values: ["Off", "Default", "Spoiler", "All"] },
+    { key: "uiScaling", type: "int", min: 1, max: 100 },
+    { key: "criteriaRotationSpeed", type: "int", min: 1, max: 10 },
+    { key: "defaultZoom", type: "float", min: 0.4000000059604645, max: 2 },
+    { key: "defaultUncompletedIconColor", type: "colour", colourAs: "string" },
+    { key: "defaultUncompletedTitleColor", type: "colour", colourAs: "string" },
+    { key: "defaultCompletedIconColor", type: "colour", colourAs: "string" },
+    { key: "defaultCompletedTitleColor", type: "colour", colourAs: "string" },
+    { key: "defaultCompletedLineColor", type: "colour", colourAs: "string" },
+    { key: "defaultUncompletedLineColor", type: "colour", colourAs: "string" },
+  ],
+}

@@ -24,6 +24,19 @@ subprojects.each { part ->
 	}
 }
 
+// The community maps for each jar's Minecraft version and loader (community-maps/README.md). 26.2 and newer have none.
+subprojects.findAll { it.name in ['fabric', 'neoforge', 'forge'] }.each { part ->
+	part.pluginManager.withPlugin('cake-base') {
+		if (part.property('mod_id') != 'cakeconfighub') return
+		part.tasks.named('processResources', ProcessResources) {
+			into('assets/cakeconfighub/communitymaps') {
+				['common', part.name].each { from(new File(part.mod_dir, "community-maps/maps/${part.parent.name}/${it}")) }
+			}
+			from(new File(part.mod_dir, 'community-maps/LICENSE')) { rename { 'LICENSE_CakeConfighub-Maps' } }
+		}
+	}
+}
+
 def collect = tasks.register('collectJars') {
 	group = 'build'
 	description = 'Copies every loader jar into build/libs.'

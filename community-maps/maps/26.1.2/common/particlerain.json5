@@ -1,0 +1,27 @@
+// Particle Rain 4.0.5 (config/particlerain/config.json).
+// Sound levels and ripple resolution follow the device. Exclude registry sync, lists and unbounded inputs.
+// Samples: samples/26.1.2-fabric-particlerain-4.0.5
+{
+  format: 1,
+  mod: "particlerain",
+  versions: ">=4.0 <4.1",
+  file: "config/particlerain/config.json",
+  type: "json",
+  hub: false,
+  title: "Particle Rain",
+  options: [
+    { key: "sound.rainVolume", type: "float", min: 0, max: 1, step: 0.01, device: true },
+    { key: "sound.snowVolume", type: "float", min: 0, max: 1, step: 0.01, device: true },
+    { key: "sound.windVolume", type: "float", min: 0, max: 1, step: 0.01, device: true },
+    { key: "wind.yLevelAdjustment", type: "bool" },
+    { key: "compat.renderDefaultRain", type: "bool" },
+    { key: "compat.renderDefaultSnow", type: "bool" },
+    { key: "compat.doDefaultSplashing", type: "bool" },
+    { key: "compat.waterTint", type: "bool" },
+    { key: "compat.tintMix", type: "float", min: 0, max: 1, step: 0.01 },
+    { key: "compat.dontTintWithShaders", type: "bool" },
+    { key: "compat.crossBiomeBorder", type: "bool" },
+    { key: "compat.useHeightmapTemp", type: "bool" },
+    { key: "compat.rippleUsePackRes", type: "bool", device: true },
+  ],
+}

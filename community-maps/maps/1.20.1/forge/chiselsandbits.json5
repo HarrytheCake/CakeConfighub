@@ -1,0 +1,28 @@
+// Chisels & Bits (config/chiselsandbits-client.toml). Caches and threads follow the PC.
+// Colours are number lists, which maps cannot hold. The export path and debug previews are left out.
+// Samples: samples/1.20.1-forge-chiselsandbits-20.1.20
+{
+  format: 1,
+  mod: "chiselsandbits",
+  versions: ">=20.1 <20.2",
+  file: "config/chiselsandbits-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Chisels & Bits",
+  options: [
+    { key: "settings.invert-pick-block-behaviour", type: "bool" },
+    { key: "settings.bit-bag.invert-durability-bar-indication", type: "bool" },
+    { key: "settings.placement.render-mode.success", type: "enum", values: ["GHOST_BLOCK_MODEL", "GHOST_BLOCK_MODEL_SOLID_COLOR", "WIREFRAME"] },
+    { key: "settings.placement.render-mode.failed", type: "enum", values: ["GHOST_BLOCK_MODEL", "GHOST_BLOCK_MODEL_SOLID_COLOR", "WIREFRAME"] },
+    { key: "settings.clipboard.size", type: "int", min: 0, max: 64 },
+    { key: "settings.clipboard.add-broken-blocks", type: "bool" },
+    { key: "settings.clipboard.add-picked-blocks", type: "bool" },
+    { key: "settings.warnings.show-cool-down-error", type: "bool" },
+    { key: "settings.interactions.scrolling-changes-mode", type: "bool" },
+    { key: "gui.radial-menu.display-mouse-indicator", type: "bool" },
+    { key: "performance.caches.sizes.block-models", type: "int", min: 3500, max: 20000, device: true },
+    { key: "performance.caches.sizes.block-faces", type: "int", min: 350000, max: 2000000, device: true },
+    { key: "performance.caches.sizes.cull-testing", type: "int", min: 3500, max: 200000, device: true },
+    { key: "performance.model-building.thread-count", type: "int", min: 1, device: true },
+  ],
+}

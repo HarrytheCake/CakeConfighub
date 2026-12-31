@@ -1,0 +1,15 @@
+// config/bloodmagic-client.toml (3.3.8-50). Only client visuals and manual slot cycling. Common gameplay settings stay local.
+// Samples: samples/1.20.1-forge-bloodmagic-3.3.8_50
+{
+  format: 1,
+  mod: "bloodmagic",
+  versions: ">=3.3 <3.4",
+  file: "config/bloodmagic-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Blood Magic",
+  options: [
+    { key: "client.alwaysRenderRoutingLines", type: "bool" },
+    { key: "client.sigilHoldingSkipsEmptySlots", type: "bool" },
+  ],
+}

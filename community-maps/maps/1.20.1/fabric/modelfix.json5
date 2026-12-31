@@ -1,0 +1,20 @@
+// Model Gap Fix 1.15 (config/modelfix-client.json).
+// All quad and atlas adjustments stay device-only for platform-specific rendering.
+// Samples: samples/1.20.1-fabric-modelfix-1.15
+{
+  format: 1,
+  mod: "modelfix",
+  versions: ">=1.15 <2",
+  file: "config/modelfix-client.json",
+  type: "json",
+  hub: false,
+  title: "Model Gap Fix",
+  device: true,
+  options: [
+    { key: "default.item_quads_expansion", type: "float", min: -0.1, max: 0.1 },
+    { key: "default.item_quads_indent", type: "float", min: -0.1, max: 0.1 },
+    { key: "mac_os.item_quads_expansion", type: "float", min: -0.1, max: 0.1 },
+    { key: "mac_os.item_quads_indent", type: "float", min: -0.1, max: 0.1 },
+    { key: "mac_os.shrink_ratio_multiplier", type: "float", min: 0, max: 1 },
+  ],
+}

@@ -80,12 +80,20 @@ class ModMapsTest {
 		};
 	}
 
-	/** Every map in the jar of a version and loader: common, then the loader part (a later one replaces an earlier id). */
+	/** Every map in the jar of a version and loader, as the game loads them: ours, then the community maps. */
 	private static ConfigMaps.Loaded maps(String mc, String loader) throws IOException {
 		List<ConfigMaps.Source> sources = new ArrayList<>();
 		for (String part : List.of("common", loader)) {
 			Path folder = MOD.resolve(mc).resolve(part).resolve("src/main/resources/assets/cakeconfighub/configmaps");
 			sources.addAll(ConfigMaps.scan(folder, mc + "/" + part, new ArrayList<>()));
+		}
+		return ConfigMaps.merge(List.of(new ConfigMaps.Part("cakeconfighub", ConfigMaps.load(sources))), community(mc, loader));
+	}
+
+	private static ConfigMaps.Loaded community(String mc, String loader) {
+		List<ConfigMaps.Source> sources = new ArrayList<>();
+		for (String part : List.of("common", loader)) {
+			sources.addAll(ConfigMaps.scan(MOD.resolve("community-maps/maps").resolve(mc).resolve(part), "community " + mc + "/" + part, new ArrayList<>()));
 		}
 		return ConfigMaps.load(sources);
 	}
@@ -126,6 +134,32 @@ class ModMapsTest {
 				assertFalse(loaded.maps().isEmpty(), mc + " " + loader);
 			}
 		}
+	}
+
+	/** A community map with the id of one of our own would never be used (ADR 0021). */
+	@Test
+	void ourMapsAndTheCommunityMapsShareNoId() throws IOException {
+		for (String mc : List.of("1.20.1", "1.20.4", "1.21.1", "26.1.2")) {
+			for (String loader : loaders(mc)) {
+				ConfigMaps.Loaded community = community(mc, loader);
+				assertTrue(community.maps().size() >= 50, mc + " " + loader + ": " + community.maps().size());
+				Map<String, io.github.harrythecake.cakeconfighub.configmap.ConfigMap> all = maps(mc, loader).maps();
+				community.maps().forEach((id, map) -> assertEquals(map.file, all.get(id).file, mc + " " + loader + ": " + id));
+				for (String part : List.of("common", loader)) {
+					Path ours = MOD.resolve(mc).resolve(part).resolve("src/main/resources/assets/cakeconfighub/configmaps");
+					for (ConfigMaps.Source s : ConfigMaps.scan(ours, part, new ArrayList<>())) {
+						assertFalse(community.maps().containsKey(s.id()), mc + " " + loader + ": " + s.id());
+					}
+				}
+			}
+		}
+	}
+
+	/** NeoForge allows no hyphen in a mod id, so Sodium Extra is {@code sodium_extra} there; the setting ids stay the same. */
+	@Test
+	void sodiumExtraUnderItsNeoForgeId() throws IOException {
+		List<MapSettings.Spec> specs = MapSettings.specs(maps("1.21.1", "neoforge").maps(), "sodium_extra"::equals, id -> "0.6.0", new ArrayList<>());
+		assertTrue(specs.stream().anyMatch(s -> s.id().equals("sodium-extra:animation_settings.water")), specs.toString());
 	}
 
 	@Test
@@ -250,13 +284,15 @@ class ModMapsTest {
 		Pattern bad = Pattern.compile("(?i)[a-z]:[\\\\/]|users[\\\\/]|appdata|@[a-z0-9.-]+\\.[a-z]|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-");
 		for (String mc : versions()) {
 			for (String part : List.of("common", "fabric", "forge", "neoforge")) {
-				Path folder = MOD.resolve(mc).resolve(part).resolve("src/main/resources/assets/cakeconfighub/configmaps");
-				if (!Files.isDirectory(folder)) {
-					continue;
-				}
-				try (Stream<Path> files = Files.list(folder)) {
-					for (Path f : files.toList()) {
-						assertFalse(bad.matcher(Files.readString(f, StandardCharsets.UTF_8)).find(), f.toString());
+				for (Path folder : List.of(MOD.resolve(mc).resolve(part).resolve("src/main/resources/assets/cakeconfighub/configmaps"),
+						MOD.resolve("community-maps/maps").resolve(mc).resolve(part))) {
+					if (!Files.isDirectory(folder)) {
+						continue;
+					}
+					try (Stream<Path> files = Files.list(folder)) {
+						for (Path f : files.toList()) {
+							assertFalse(bad.matcher(Files.readString(f, StandardCharsets.UTF_8)).find(), f.toString());
+						}
 					}
 				}
 			}

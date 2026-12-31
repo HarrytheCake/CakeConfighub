@@ -1,0 +1,20 @@
+// chatanimation.json for Chat Animation 1.3.6.
+// All animation and indicator preferences are shared.
+// Samples: samples/1.20.1-fabric-chatanimation-1.3.6
+{
+  format: 1,
+  mod: "chatanimation",
+  versions: ">=1.3 <1.4",
+  file: "config/chatanimation.json",
+  type: "json",
+  hub: false,
+  title: "Chat Animation",
+  options: [
+    { key: "enableMessageAnimation", type: "bool" },
+    { key: "fadeTimeMessage", type: "int", min: 10, max: 800 },
+    { key: "enableOpacity", type: "bool" },
+    { key: "removeMessageIndicator", type: "bool" },
+    { key: "enableTextFieldAnimation", type: "bool" },
+    { key: "fadeTimeTextField", type: "int", min: 10, max: 800 },
+  ],
+}

@@ -1,0 +1,16 @@
+// ctm.toml (MC-prefixed releases use * within 1.20.4).
+// Both visual switches are shared.
+// Samples: samples/1.20.4-neoforge-ctm-1.20.4_1.1.11
+{
+  format: 1,
+  mod: "ctm",
+  versions: "*",
+  file: "config/ctm.toml",
+  type: "toml",
+  hub: false,
+  title: "ConnectedTexturesMod",
+  options: [
+    { key: "disableCTM", type: "bool" },
+    { key: "connectInsideCTM", type: "bool" },
+  ],
+}

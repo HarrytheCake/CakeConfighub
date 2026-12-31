@@ -1,0 +1,20 @@
+// cofh_core-client.toml for CoFH Core 11.0.2. Particle rendering follows the GPU. Common settings stay local.
+// Samples: samples/1.20.1-forge-cofh_core-11.0.2
+{
+  format: 1,
+  mod: "cofh_core",
+  versions: ">=11.0 <11.1",
+  file: "config/cofh_core-client.toml",
+  type: "toml",
+  hub: false,
+  title: "CoFH Core",
+  options: [
+    { key: "Tooltips.Show Enchantment Descriptions", type: "bool" },
+    { key: "Tooltips.Show Item Descriptions", type: "bool" },
+    { key: "Tooltips.Show Item Tags", type: "bool" },
+    { key: "Tooltips.Always Show Item Details", type: "bool" },
+    { key: "Tooltips.Show 'Hold Shift for Details' Message", type: "bool" },
+    { key: "Tooltips.Dynamically Light Particles", type: "bool", device: true },
+    { key: "Tooltips.Stylized Graphics", type: "bool", device: true },
+  ],
+}

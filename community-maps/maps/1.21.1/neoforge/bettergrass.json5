@@ -1,0 +1,25 @@
+// BetterGrassify 1.7.0 (config/bettergrass.json5).
+// Grass and snow appearance. Block, layer and tag lists stay local.
+// Samples: samples/1.21.1-neoforge-bettergrass-1.7.0
+{
+  format: 1,
+  mod: "bettergrass",
+  versions: ">=1.7 <1.8",
+  file: "config/bettergrass.json5",
+  type: "json5",
+  hub: false,
+  title: "BetterGrassify",
+  options: [
+    { key: "betterGrassMode", type: "enum", shareId: "general.betterGrassMode", values: ["OFF", "FAST", "FANCY"] },
+    { key: "resourcePackCompatibilityMode", type: "bool", shareId: "general.resourcePackCompatibilityMode" },
+    { key: "grassBlocks", type: "bool", shareId: "general.blocks.grassBlocks" },
+    { key: "snowy", type: "bool", shareId: "general.blocks.snowy" },
+    { key: "dirtPaths", type: "bool", shareId: "general.blocks.dirtPaths" },
+    { key: "farmLands", type: "bool", shareId: "general.blocks.farmLands" },
+    { key: "podzol", type: "bool", shareId: "general.blocks.podzol" },
+    { key: "mycelium", type: "bool", shareId: "general.blocks.mycelium" },
+    { key: "crimsonNylium", type: "bool", shareId: "general.blocks.crimsonNylium" },
+    { key: "warpedNylium", type: "bool", shareId: "general.blocks.warpedNylium" },
+    { key: "betterSnowMode", type: "enum", shareId: "betterSnow.betterSnowMode", values: ["OFF", "OPTIFINE", "LAMBDA"] },
+  ],
+}

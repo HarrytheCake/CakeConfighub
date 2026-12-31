@@ -1,0 +1,18 @@
+// Nature's Compass 1.21.1-2.6.0-fabric on 1.21.1 (config/naturescompass.json).
+// Versions start with Minecraft, so the folder sets the range. Only the client overlay is shared.
+// Samples: samples/1.21.1-fabric-naturescompass-1.21.1_2.6.0_fabric
+{
+  format: 1,
+  mod: "naturescompass",
+  versions: "*",
+  file: "config/naturescompass.json",
+  type: "json",
+  hub: false,
+  title: "Nature's Compass",
+  options: [
+    { key: "client.displayWithChatOpen", type: "bool", shareId: "Client.displayWithChatOpen" },
+    { key: "client.fixBiomeNames", type: "bool", shareId: "Client.fixBiomeNames" },
+    { key: "client.overlayLineOffset", type: "int", min: 0, max: 50, shareId: "Client.overlayLineOffset" },
+    { key: "client.overlaySide", type: "enum", values: ["LEFT", "RIGHT"], shareId: "Client.overlaySide" },
+  ],
+}

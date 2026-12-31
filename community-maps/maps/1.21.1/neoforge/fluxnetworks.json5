@@ -1,0 +1,16 @@
+// fluxnetworks-client.toml (>=8.0 <8.1).
+// Only GUI preferences. Leave diagnostic settings local.
+// Samples: samples/1.21.1-neoforge-fluxnetworks-8.0.0
+{
+  format: 1,
+  mod: "fluxnetworks",
+  versions: ">=8.0 <8.1",
+  file: "config/fluxnetworks-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Flux Networks",
+  options: [
+    { key: "gui.enableButtonSound", type: "bool" },
+    { key: "gui.enableModernDesign", type: "bool" },
+  ],
+}

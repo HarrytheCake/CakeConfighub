@@ -1,0 +1,15 @@
+// Mekanism/tools-client.toml (>=10.5 <10.6).
+// Share the durability tooltip switch. Material stats affect balance and stay local.
+// Samples: samples/1.20.4-neoforge-mekanismtools-10.5.20
+{
+  format: 1,
+  mod: "mekanismtools",
+  versions: ">=10.5 <10.6",
+  file: "config/Mekanism/tools-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Mekanism: Tools",
+  options: [
+    { key: "tools-client.displayDurabilityTooltips", type: "bool", shareId: "displayDurabilityTooltips" },
+  ],
+}

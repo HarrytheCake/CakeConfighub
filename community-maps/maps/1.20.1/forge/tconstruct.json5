@@ -1,0 +1,34 @@
+// tconstruct-client.toml (3.11.2 builds).
+// Skip logging and material filters. Tank rendering and quad limits stay local.
+// Samples: samples/1.20.1-forge-tconstruct-3.11.2.166
+{
+  format: 1,
+  mod: "tconstruct",
+  versions: ">=3.11 <3.12",
+  file: "config/tconstruct-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Tinkers' Construct",
+  options: [
+    { key: "client.tankFluidModel", type: "bool", device: true },
+    { key: "client.maxSmelteryItemQuads", type: "int", min: -1, max: 32767, device: true },
+    { key: "client.modifiersIDsInAdvancedTooltips", type: "bool" },
+    { key: "client.jei.showModifiers", type: "bool" },
+    { key: "client.jei.showAllTableVariants", type: "bool" },
+    { key: "client.jei.showAllAnvilVariants", type: "bool" },
+    { key: "client.jei.showAllSmelteryVariants", type: "bool" },
+    { key: "client.jei.showFilledFluidTanks", type: "bool" },
+    { key: "client.jei.showPotionFluid", type: "bool" },
+    { key: "client.modifiers.renderShieldSlotItem", type: "bool" },
+    { key: "client.modifiers.renderSleevesItem", type: "bool" },
+    { key: "client.modifiers.itemFrame.render", type: "bool" },
+    { key: "client.modifiers.itemFrame.xOffset", type: "int", min: -32768, max: 32767 },
+    { key: "client.modifiers.itemFrame.yOffset", type: "int", min: -32768, max: 32767 },
+    { key: "client.modifiers.itemFrame.location", type: "enum", values: ["TOP_LEFT", "TOP", "TOP_RIGHT", "LEFT", "RIGHT", "BOTTOM_LEFT", "BOTTOM", "BOTTOM_RIGHT"] },
+    { key: "client.modifiers.itemFrame.itemsPerRow", type: "int", min: 0, max: 100 },
+    { key: "client.modifiers.minimap.xOffset", type: "int", min: -32768, max: 32767 },
+    { key: "client.modifiers.minimap.yOffset", type: "int", min: -32768, max: 32767 },
+    { key: "client.modifiers.minimap.scale", type: "float", min: 0.0, max: 100.0 },
+    { key: "client.modifiers.minimap.location", type: "enum", values: ["TOP_LEFT", "TOP", "TOP_RIGHT", "LEFT", "RIGHT", "BOTTOM_LEFT", "BOTTOM", "BOTTOM_RIGHT"] },
+  ],
+}

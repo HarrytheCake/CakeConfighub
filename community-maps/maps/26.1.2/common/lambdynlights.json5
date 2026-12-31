@@ -1,0 +1,28 @@
+// LambDynamicLights 4.11.3 (config/lambdynlights.toml). Performance settings follow the device.
+// Omit per-entity overrides and adaptive distances without verified bounds.
+// Samples: samples/26.1.2-fabric-lambdynlights-4.11.3
+{
+  format: 1,
+  mod: "lambdynlights",
+  versions: ">=4.11 <4.12",
+  file: "config/lambdynlights.toml",
+  type: "toml",
+  hub: false,
+  title: "LambDynamicLights",
+  device: true,
+  options: [
+    { key: "mode", type: "enum", values: ["off", "fastest", "fast", "fancy"] },
+    { key: "chunk_rebuild_scheduler", type: "enum", values: ["immediate", "culling"] },
+    { key: "light_sources.entities", type: "bool" },
+    { key: "light_sources.self", type: "bool" },
+    { key: "light_sources.water_sensitive_check", type: "bool" },
+    { key: "light_sources.creeper", type: "enum", values: ["off", "simple", "fancy"] },
+    { key: "light_sources.tnt", type: "enum", values: ["off", "simple", "fancy"] },
+    { key: "light_sources.beam", type: "bool" },
+    { key: "light_sources.glowing_effect", type: "bool" },
+    { key: "light_sources.guardian_laser", type: "bool" },
+    { key: "light_sources.firefly", type: "bool" },
+    { key: "light_sources.sonic_boom", type: "bool" },
+    { key: "adaptive_ticking.background_sleep", type: "bool" },
+  ],
+}

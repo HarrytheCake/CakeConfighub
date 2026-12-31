@@ -1,0 +1,21 @@
+// Mouse Tweaks >=2.31 <2.32 on 26.1.2 (config/MouseTweaks.cfg).
+// Integer mouse controls only. Debug logging stays local.
+// Samples: samples/26.1.2-fabric-mousetweaks-2.31
+{
+  format: 1,
+  mod: "mousetweaks",
+  versions: ">=2.31 <2.32",
+  file: "config/MouseTweaks.cfg",
+  type: "properties",
+  hub: false,
+  title: "Mouse Tweaks",
+  options: [
+    { key: "RMBTweak", type: "int", min: 0, max: 1 },
+    { key: "LMBTweakWithItem", type: "int", min: 0, max: 1 },
+    { key: "LMBTweakWithoutItem", type: "int", min: 0, max: 1 },
+    { key: "WheelTweak", type: "int", min: 0, max: 1 },
+    { key: "WheelSearchOrder", type: "int", min: 0, max: 1 },
+    { key: "WheelScrollDirection", type: "int", min: 0, max: 3 },
+    { key: "ScrollItemScaling", type: "int", min: 0, max: 1 },
+  ],
+}

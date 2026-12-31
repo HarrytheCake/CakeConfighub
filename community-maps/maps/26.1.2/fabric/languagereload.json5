@@ -1,0 +1,16 @@
+// Language Reload 1.7.8 (config/languagereload.json).
+// Leave language choices, fallback lists, history and the format version local.
+// Samples: samples/26.1.2-fabric-languagereload-1.7.8
+{
+  format: 1,
+  mod: "languagereload",
+  versions: ">=1.7 <1.8",
+  file: "config/languagereload.json",
+  type: "json",
+  hub: false,
+  title: "Language Reload",
+  options: [
+    { key: "multilingualItemSearch", type: "bool" },
+    { key: "removableDefaultLanguage", type: "bool" },
+  ],
+}

@@ -1,0 +1,29 @@
+// config/botania-client.toml (*). Builds start with Minecraft version, hence *. Skip debug and unbounded particle frequency.
+// Samples: samples/1.20.1-forge-botania-1.20.1_457_FORGE
+{
+  format: 1,
+  mod: "botania",
+  versions: "*",
+  file: "config/botania-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Botania",
+  reload: "restart",
+  options: [
+    { key: "seasonalFeatures", type: "bool" },
+    { key: "references", type: "bool" },
+    { key: "splashes", type: "bool" },
+    { key: "rendering.shaders", type: "bool", device: true },
+    { key: "rendering.boundBlockWireframe", type: "bool" },
+    { key: "rendering.accessories", type: "bool" },
+    { key: "rendering.manaBarHeight", type: "int", min: 1, max: 2147483647 },
+    { key: "rendering.staticFloaters", type: "bool", device: true },
+    { key: "rendering.fancySkybox.enabled", type: "bool", shareId: "fancySkybox.enabled" },
+    { key: "rendering.fancySkybox.normalWorlds", type: "bool", shareId: "fancySkybox.normalWorlds" },
+    { key: "rendering.lexicon.rotatingItems", type: "bool", shareId: "lexicon.rotatingItems" },
+    { key: "rendering.lexicon.render_3d", type: "bool", shareId: "lexicon.render_3d" },
+    { key: "particles.powerSystem", type: "bool", device: true },
+    { key: "particles.staticWandBeam", type: "bool", device: true },
+    { key: "particles.elvenPortal", type: "bool" },
+  ],
+}

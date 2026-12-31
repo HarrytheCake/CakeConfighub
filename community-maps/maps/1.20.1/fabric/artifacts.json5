@@ -1,0 +1,18 @@
+// config/artifacts/client.json5 (9.5.17). Only the HUD and visuals are shared. Item effects and balance stay local.
+// Samples: samples/1.20.1-fabric-artifacts-9.5.17
+{
+  format: 1,
+  mod: "artifacts",
+  versions: ">=9.5 <9.6",
+  file: "config/artifacts/client.json5",
+  type: "json5",
+  hub: false,
+  title: "Artifacts",
+  options: [
+    { key: "showFirstPersonGloves", type: "bool" },
+    { key: "showTooltips", type: "bool" },
+    { key: "useModdedMimicTextures", type: "bool" },
+    { key: "enableCooldownOverlay", type: "bool" },
+    { key: "alwaysShowCosmeticsToggleTooltip", type: "bool" },
+  ],
+}

@@ -1,0 +1,15 @@
+// mantle-client.toml (1.12.35).
+// Shader compatibility and potion listings vary by version.
+// Samples: samples/1.21.1-neoforge-mantle-1.12.35
+{
+  format: 1,
+  mod: "mantle",
+  versions: ">=1.12 <1.13",
+  file: "config/mantle-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Mantle",
+  options: [
+    { key: "heartRenderer", type: "enum", values: ["DISABLE", "NO_MAX", "WITH_MAX"] },
+  ],
+}

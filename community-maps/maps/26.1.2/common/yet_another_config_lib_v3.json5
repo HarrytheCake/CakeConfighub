@@ -1,0 +1,15 @@
+// Yet Another Config Lib 3.9.12 in config/yacl.json5.
+// Image preloading depends on device resources. The first-use hint stays local.
+// Samples: samples/26.1.2-fabric-yet_another_config_lib_v3-3.9.12
+{
+  format: 1,
+  mod: "yet_another_config_lib_v3",
+  versions: ">=3.9 <3.10",
+  file: "config/yacl.json5",
+  type: "json5",
+  hub: false,
+  title: "Yet Another Config Lib",
+  options: [
+    { key: "preloadComplexImageFormats", type: "bool", device: true },
+  ],
+}

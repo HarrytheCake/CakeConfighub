@@ -14,7 +14,26 @@ import java.util.List;
 
 /** Where config maps and pack defaults live, and the startup run that applies pack defaults (ADR 0011, 0013). */
 public final class ConfigHub {
+	/** The community maps in our own jar, read once: they can't change while the game runs. */
+	private static ConfigMaps.Loaded community;
+
 	private ConfigHub() {
+	}
+
+	private static synchronized ConfigMaps.Loaded communityMaps() {
+		if (community == null) {
+			List<String> problems = new ArrayList<>();
+			List<ConfigMaps.Source> sources = new ArrayList<>();
+			for (Platform.ModAssetFolder f : Services.PLATFORM.modAssetFolders("communitymaps")) {
+				if (f.modId().equals(CakeConfighub.MOD_ID)) {
+					sources.addAll(ConfigMaps.scan(f.folder(), "community map", problems));
+				}
+			}
+			ConfigMaps.Loaded loaded = ConfigMaps.load(sources);
+			problems.addAll(loaded.problems());
+			community = new ConfigMaps.Loaded(loaded.maps(), problems);
+		}
+		return community;
 	}
 
 	/** config/cakeconfighub/pack-defaults.json5: the pack's values (pack-owned). */
@@ -27,18 +46,22 @@ public final class ConfigHub {
 		return Services.PLATFORM.configDir().resolve(CakeConfighub.MOD_ID).resolve("pack-defaults-applied.json5");
 	}
 
-	/** Every config map: mods' own (CakeConfighub's jar first among them), then config/cakeconfighub/configmaps/. */
+	/**
+	 * Every config map: mods' own (CakeConfighub's jar first among them), then config/cakeconfighub/configmaps/, then the
+	 * community maps for whatever has none yet.
+	 */
 	public static ConfigMaps.Loaded loadMaps() {
 		List<String> problems = new ArrayList<>();
-		List<ConfigMaps.Source> sources = new ArrayList<>();
+		List<ConfigMaps.Part> parts = new ArrayList<>();
 		List<Platform.ModAssetFolder> mods = new ArrayList<>(Services.PLATFORM.modAssetFolders("configmaps"));
 		// CakeConfighub's bundled maps first, so a mod's own map for itself replaces CakeConfighub's copy
 		mods.sort((a, b) -> a.modId().equals(CakeConfighub.MOD_ID) ? -1 : b.modId().equals(CakeConfighub.MOD_ID) ? 1 : a.modId().compareTo(b.modId()));
 		for (Platform.ModAssetFolder f : mods) {
-			sources.addAll(ConfigMaps.scan(f.folder(), f.modId() + ":assets/" + f.modId() + "/configmaps", problems));
+			parts.add(new ConfigMaps.Part(f.modId(), ConfigMaps.load(ConfigMaps.scan(f.folder(), f.modId() + ":assets/" + f.modId() + "/configmaps", problems))));
 		}
-		sources.addAll(ConfigMaps.scan(Services.PLATFORM.configDir().resolve(CakeConfighub.MOD_ID).resolve("configmaps"), "config/cakeconfighub/configmaps", problems));
-		ConfigMaps.Loaded loaded = ConfigMaps.load(sources);
+		Path pack = Services.PLATFORM.configDir().resolve(CakeConfighub.MOD_ID).resolve("configmaps");
+		parts.add(new ConfigMaps.Part(null, ConfigMaps.load(ConfigMaps.scan(pack, "config/cakeconfighub/configmaps", problems))));
+		ConfigMaps.Loaded loaded = ConfigMaps.merge(parts, communityMaps());
 		problems.addAll(loaded.problems());
 		return new ConfigMaps.Loaded(loaded.maps(), problems);
 	}

@@ -1,0 +1,21 @@
+// Chat Heads 1.3.8 (config/chat_heads.json5).
+// Keep player aliases, alias detection and version-specific padding local.
+// Samples: samples/26.1.2-fabric-chat_heads-1.3.8
+{
+  format: 1,
+  mod: "chat_heads",
+  versions: ">=1.3 <1.4",
+  file: "config/chat_heads.json5",
+  type: "json5",
+  hub: false,
+  title: "Chat Heads",
+  options: [
+    { key: "renderPosition", type: "enum", values: ["BEFORE_LINE", "BEFORE_NAME"] },
+    { key: "threeDeeNess", type: "float", min: 0, max: 1, step: 0.01 },
+    { key: "senderDetection", type: "enum", values: ["HEURISTIC_ONLY", "UUID_AND_HEURISTIC", "UUID_ONLY"] },
+    { key: "offsetNonPlayerText", type: "bool" },
+    { key: "smartHeuristics", type: "bool" },
+    { key: "handleSystemMessages", type: "bool" },
+    { key: "drawShadow", type: "bool" },
+  ],
+}

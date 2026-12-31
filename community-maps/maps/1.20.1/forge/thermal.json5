@@ -1,0 +1,17 @@
+// thermal-client.toml for Thermal Series 11.0.6. Ambient sounds and festive hats only. Common settings stay local.
+// Samples: samples/1.20.1-forge-thermal-11.0.6
+{
+  format: 1,
+  mod: "thermal",
+  versions: ">=11.0 <11.1",
+  file: "config/thermal-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Thermal Series",
+  options: [
+    { key: "Sounds.Ambient Block Sounds", type: "bool" },
+    { key: "Sounds.Ambient Mob Sounds", type: "bool" },
+    { key: "Holidays.Festive Mobs", type: "bool" },
+    { key: "Holidays.Festive Vanilla Mobs", type: "bool" },
+  ],
+}

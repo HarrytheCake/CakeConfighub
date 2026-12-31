@@ -1,0 +1,20 @@
+// SecurityCraft 1.10.2.x client TOML. Rendering optimizations and camera workload stay device-only.
+// Welcome tips and camera diagnostics stay local.
+// Samples: samples/26.1.2-neoforge-securitycraft-1.10.2.1
+{
+  format: 1,
+  mod: "securitycraft",
+  title: "SecurityCraft",
+  versions: ">=1.10 <1.11",
+  file: "config/securitycraft-client.toml",
+  type: "toml",
+  hub: false,
+  options: [
+    { key: "more_performant_sri_rendering", type: "bool", device: true },
+    { key: "reinforced_block_tint_mode", type: "enum", values: ["ALL", "NONE", "OWNED", "UNOWNED"] },
+    { key: "reinforced_block_tint_color", type: "colour", colourAs: "int" },
+    { key: "frame_feed_render_distance", type: "int", min: 2, max: 32, device: true },
+    { key: "frame_feed_resolution", type: "int", min: 1, max: 16384, device: true },
+    { key: "frame_feed_fps_limit", type: "int", min: 10, max: 260, device: true },
+  ],
+}

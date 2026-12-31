@@ -1,0 +1,16 @@
+// Sounds 2.6.0 (config/sounds/mod_utils.json).
+// Sound switches only. Skip keywords, identifiers, lists and numbers without verified bounds.
+// Samples: samples/26.1.2-fabric-sounds-2.6.0
+{
+  format: 1,
+  mod: "sounds",
+  versions: ">=2.6 <2.7",
+  file: "config/sounds/mod_utils.json",
+  type: "json",
+  hub: false,
+  title: "Sounds",
+  shareAs: "sounds",
+  options: [
+    { key: "hideSoundsButtonInSoundMenu", type: "bool" },
+  ],
+}

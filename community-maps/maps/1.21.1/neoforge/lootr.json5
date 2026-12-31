@@ -1,0 +1,20 @@
+// lootr-client.toml (1.21.1-1.11.38.128). MC-prefixed version. Only display settings are shared. The timer range is unclear.
+// Samples: samples/1.21.1-neoforge-lootr-1.21.1_1.11.38.128
+{
+  format: 1,
+  mod: "lootr",
+  title: "Lootr",
+  versions: "*",
+  file: "config/lootr-client.toml",
+  type: "toml",
+  hub: false,
+  options: [
+    { key: "textures.vanilla_textures", type: "bool" },
+    { key: "textures.new_textures", type: "bool" },
+    { key: "particles.unopened_particles", type: "bool" },
+    { key: "particles.refresh_particles", type: "bool" },
+    { key: "particles.decay_particles", type: "bool" },
+    { key: "notifications.display_toasts", type: "bool" },
+    { key: "notifications.disable_notifications", type: "bool" },
+  ],
+}

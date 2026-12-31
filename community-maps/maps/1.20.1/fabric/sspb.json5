@@ -1,0 +1,16 @@
+// Sodium Shadowy Path Blocks 3.4 (config/sodium-shadowy-path-blocks-options.json).
+// Samples: samples/1.20.1-fabric-sspb-3.4.2
+{
+  format: 1,
+  mod: "sspb",
+  versions: ">=3.4 <3.5",
+  file: "config/sodium-shadowy-path-blocks-options.json",
+  type: "json",
+  hub: false,
+  title: "Sodium Shadowy Path Blocks",
+  options: [
+    { key: "shadowyness_percent", type: "int", min: 0, max: 100 },
+    { key: "only_affect_path_blocks", type: "bool" },
+    { key: "vanilla_path_block_lighting", type: "bool" },
+  ],
+}

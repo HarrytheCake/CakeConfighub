@@ -1,0 +1,23 @@
+// Cosmetic Armor Reworked 1.20.4-v1a-neoforge (config/cosmeticarmorreworked-client.toml).
+// MC-prefixed builds use * within this game version. Only client button layout is shared.
+// Samples: samples/1.20.4-neoforge-cosmeticarmorreworked-1.20.4_v1a_neoforge
+{
+  format: 1,
+  mod: "cosmeticarmorreworked",
+  versions: "*",
+  file: "config/cosmeticarmorreworked-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Cosmetic Armor Reworked",
+  options: [
+    { key: "Client.CosArmorGuiButton_Hidden", type: "bool" },
+    { key: "Client.CosArmorGuiButton_Left", type: "int" },
+    { key: "Client.CosArmorGuiButton_Top", type: "int" },
+    { key: "Client.CosArmorToggleButton_Hidden", type: "bool" },
+    { key: "Client.CosArmorToggleButton_Left", type: "int" },
+    { key: "Client.CosArmorToggleButton_Top", type: "int" },
+    { key: "Client.CosArmorCreativeGuiButton_Hidden", type: "bool" },
+    { key: "Client.CosArmorCreativeGuiButton_Left", type: "int" },
+    { key: "Client.CosArmorCreativeGuiButton_Top", type: "int" },
+  ],
+}

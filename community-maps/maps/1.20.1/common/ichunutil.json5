@@ -1,0 +1,18 @@
+// ichunutil/ichunutil-client.toml for iChunUtil 1.0.3. Theme files are local to each install.
+// Samples: samples/1.20.1-fabric-ichunutil-1.0.3
+{
+  format: 1,
+  mod: "ichunutil",
+  versions: ">=1.0 <1.1",
+  file: "config/ichunutil/ichunutil-client.toml",
+  type: "toml",
+  hub: false,
+  title: "iChunUtil",
+  options: [
+    { key: "bns.bnsMinecraftStyle", type: "int", min: 0, max: 2 },
+    { key: "bns.bnsDockPadding", type: "int", min: 0, max: 50 },
+    { key: "bns.bnsDockBorder", type: "int", min: 1 },
+    { key: "bns.bnsDoubleClickSpeed", type: "int", min: 1 },
+    { key: "bns.bnsTooltipCooldown", type: "int", min: 0, max: 6000 },
+  ],
+}

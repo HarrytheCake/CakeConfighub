@@ -1,0 +1,23 @@
+// ReplayMod 1.20.4-2.6.23 (config/replaymod.json).
+// MC-prefixed releases use *. Omit paths, automatic recording, server details and editor state.
+// Samples: samples/1.20.4-fabric-replaymod-1.20.4_2.6.23
+{
+  format: 1,
+  mod: "replaymod",
+  versions: "*",
+  file: "config/replaymod.json",
+  type: "json",
+  hub: false,
+  title: "ReplayMod",
+  options: [
+    { key: "core.notifications", type: "bool" },
+    { key: "advanced.skipPostRenderGui", type: "bool" },
+    { key: "advanced.skipPostScreenshotGui", type: "bool" },
+    { key: "recording.indicator", type: "bool" },
+    { key: "recording.renameDialog", type: "bool" },
+    { key: "replay.showChat", type: "bool" },
+    { key: "replay.legacyMainMenuButton", type: "bool" },
+    { key: "advanced.fullBrightness", type: "enum", values: ["replaymod.gui.settings.fullbrightness.gamma", "replaymod.gui.settings.fullbrightness.nightvision", "replaymod.gui.settings.fullbrightness.both"] },
+    { key: "replay.mainMenuButton", type: "enum", values: ["BIG", "DEFAULT", "TOP_LEFT", "TOP_RIGHT", "LEFT_OF_SINGLEPLAYER", "RIGHT_OF_SINGLEPLAYER", "LEFT_OF_MULTIPLAYER", "RIGHT_OF_MULTIPLAYER", "LEFT_OF_REALMS", "RIGHT_OF_REALMS", "LEFT_OF_MODS", "RIGHT_OF_MODS"] },
+  ],
+}

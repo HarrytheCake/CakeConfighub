@@ -1,0 +1,17 @@
+// VeinMiner Hotkey 2.14.1 on 1.21.1 (config/Veinminer/client_patterns.json).
+// Share control preferences only. Omit mining patterns, selections and telemetry.
+// Samples: samples/1.21.1-fabric-veinminer_client-2.14.1, samples/1.21.1-neoforge-veinminer_client-2.14.1
+{
+  format: 1,
+  mod: "veinminer_client",
+  title: "VeinMiner Hotkey",
+  versions: ">=2.14 <2.15",
+  file: "config/Veinminer/client_patterns.json",
+  type: "json",
+  hub: false,
+  options: [
+    { key: "invertedScroll", type: "bool" },
+    { key: "lockPatternScroll", type: "bool" },
+    { key: "showShortcutHint", type: "bool" },
+  ],
+}

@@ -1,0 +1,32 @@
+// config/NoChatReports/NCR-Client.json for No Chat Reports. Minecraft-prefixed versions use *.
+// Exclude per-server signing choices and encryption data.
+// Samples: samples/1.20.4-fabric-nochatreports-1.20.4_v2.6.1
+{
+  format: 1,
+  mod: "nochatreports",
+  versions: "*",
+  file: "config/NoChatReports/NCR-Client.json",
+  type: "json",
+  hub: false,
+  title: "No Chat Reports",
+  options: [
+    { key: "defaultSigningMode", type: "enum", values: ["ALWAYS", "ON_DEMAND", "PROMPT", "NEVER"] },
+    { key: "enableMod", type: "bool" },
+    { key: "showNCRButton", type: "bool" },
+    { key: "showReloadButton", type: "bool" },
+    { key: "verifiedIconEnabled", type: "bool" },
+    { key: "showServerSafety", type: "bool" },
+    { key: "hideInsecureMessageIndicators", type: "bool" },
+    { key: "hideModifiedMessageIndicators", type: "bool" },
+    { key: "hideSystemMessageIndicators", type: "bool" },
+    { key: "hideWarningToast", type: "bool" },
+    { key: "hideSigningRequestMessage", type: "bool" },
+    { key: "alwaysHideReportButton", type: "bool" },
+    { key: "skipRealmsWarning", type: "bool" },
+    { key: "disableTelemetry", type: "bool" },
+    { key: "removeTelemetryButton", type: "bool" },
+    { key: "demandOnServer", type: "bool" },
+    { key: "verifiedIconOffsetX", type: "int" },
+    { key: "verifiedIconOffsetY", type: "int" },
+  ],
+}

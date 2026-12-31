@@ -1,0 +1,17 @@
+// enderio/machines-client.toml (9.0.8-alpha).
+// Skip bare hexadecimal colours. Audio gain, where available, follows the device.
+// Samples: samples/26.1.2-neoforge-enderio-9.0.8_alpha
+{
+  format: 1,
+  mod: "enderio",
+  shareAs: "enderio",
+  versions: ">=9.0 <9.1",
+  file: "config/enderio/machines-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Ender IO Machines",
+  options: [
+    { key: "general.machineVolume", type: "float", min: 0, max: 1, device: true },
+    { key: "ioconfig.neighbourTransparency", type: "float", min: 0, max: 1 },
+  ],
+}

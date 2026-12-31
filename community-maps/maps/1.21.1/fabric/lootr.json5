@@ -1,0 +1,20 @@
+// lootr.json (1.21.1-1.11.38.128). MC-prefixed version. Only display settings are shared. The timer range is unclear.
+// Samples: samples/1.21.1-fabric-lootr-1.21.1_1.11.38.128
+{
+  format: 1,
+  mod: "lootr",
+  title: "Lootr",
+  versions: "*",
+  file: "config/lootr.json",
+  type: "json",
+  hub: false,
+  options: [
+    { key: "client.vanilla_textures", type: "bool", shareId: "textures.vanilla_textures" },
+    { key: "client.new_textures", type: "bool", shareId: "textures.new_textures" },
+    { key: "client.unopened_particles", type: "bool", shareId: "particles.unopened_particles" },
+    { key: "client.refresh_particles", type: "bool", shareId: "particles.refresh_particles" },
+    { key: "client.decay_particles", type: "bool", shareId: "particles.decay_particles" },
+    { key: "client.display_toasts", type: "bool", shareId: "notifications.display_toasts" },
+    { key: "client.disable_notifications", type: "bool", shareId: "notifications.disable_notifications" },
+  ],
+}

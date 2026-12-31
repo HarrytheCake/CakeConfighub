@@ -1,0 +1,23 @@
+// Sodium Dynamic Lights 2.0 (config/sodiumdynamiclights-client.toml). Device-only: light updates cost CPU and GPU.
+// Its mod id has underscores; the setting ids keep the namespace of the 1.0 map.
+// Samples: samples/26.1.2-fabric-sodium_dynamic_lights-2.0.2
+{
+  format: 1,
+  mod: ["sodium_dynamic_lights", "sodiumdynamiclights"],
+  versions: ">=2.0 <2.1",
+  file: "config/sodiumdynamiclights-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Sodium Dynamic Lights",
+  shareAs: "sodiumdynamiclights",
+  device: true,
+  options: [
+    { key: "sodiumdynamiclights.mode", type: "enum", values: ["OFF", "SLOW", "FAST", "REALTIME"] },
+    { key: "sodiumdynamiclights.entities", type: "bool" },
+    { key: "sodiumdynamiclights.self", type: "bool" },
+    { key: "sodiumdynamiclights.block_entities", type: "bool" },
+    { key: "sodiumdynamiclights.water_sensitive_check", type: "bool" },
+    { key: "sodiumdynamiclights.tnt", type: "enum", values: ["OFF", "SIMPLE", "FANCY"] },
+    { key: "sodiumdynamiclights.creeper", type: "enum", values: ["OFF", "SIMPLE", "FANCY"] },
+  ],
+}

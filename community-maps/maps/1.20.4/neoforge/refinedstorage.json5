@@ -1,0 +1,20 @@
+// refinedstorage-client.toml for Refined Storage 1.13.0-beta.4. Grid and manager row limits follow the display. Server settings stay local.
+// Samples: samples/1.20.4-neoforge-refinedstorage-1.13.0_beta.4
+{
+  format: 1,
+  mod: "refinedstorage",
+  versions: ">=1.13.0-beta.4 <1.14",
+  file: "config/refinedstorage-client.toml",
+  type: "toml",
+  hub: false,
+  title: "Refined Storage",
+  options: [
+    { key: "grid.maxRowsStretch", type: "int", device: true, min: 3, max: 2147483647 },
+    { key: "grid.detailedTooltip", type: "bool" },
+    { key: "grid.largeFont", type: "bool" },
+    { key: "grid.preventSortingWhileShiftIsDown", type: "bool" },
+    { key: "grid.rememberSearchQuery", type: "bool" },
+    { key: "crafterManager.maxRowsStretch", type: "int", device: true, min: 3, max: 2147483647 },
+    { key: "cover.showAllCoversInJEI", type: "bool" },
+  ],
+}

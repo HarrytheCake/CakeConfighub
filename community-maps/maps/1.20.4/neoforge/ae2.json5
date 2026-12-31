@@ -1,0 +1,35 @@
+// Applied Energistics 2 17.13.0-beta (config/ae2/client.json).
+// Skip unconfirmed enums, debug overlays and the version-specific tooltip search. Margin follows the screen.
+// Samples: samples/1.20.4-neoforge-ae2-17.13.0_beta
+{
+  format: 1,
+  mod: "ae2",
+  versions: ">=17.13.0-beta <17.14",
+  file: "config/ae2/client.json",
+  type: "json",
+  hub: false,
+  title: "Applied Energistics 2",
+  options: [
+    { key: "client.disableColoredCableRecipesInJEI", type: "bool", shareId: "recipeViewers.disableColoredCableRecipesInRecipeViewer" },
+    { key: "client.enableFacadesInRecipeViewer", type: "bool", shareId: "recipeViewers.enableFacadesInRecipeViewer" },
+    { key: "client.enableFacadeRecipesInRecipeViewer", type: "bool", shareId: "recipeViewers.enableFacadeRecipesInRecipeViewer" },
+    { key: "client.enableEffects", type: "bool" },
+    { key: "client.useTerminalUseLargeFont", type: "bool" },
+    { key: "client.useColoredCraftingStatus", type: "bool" },
+    { key: "client.showPlacementPreview", type: "bool" },
+    { key: "client.notifyForFinishedCraftingJobs", type: "bool" },
+    { key: "client.clearGridOnClose", type: "bool", shareId: "terminals.clearGridOnClose" },
+    { key: "client.terminalMargin", type: "int", device: true, shareId: "terminals.terminalMargin" },
+    { key: "terminals.pinAutoCraftedItems", type: "bool" },
+    { key: "search.searchModNameInTooltips", type: "bool" },
+    { key: "search.useExternalSearch", type: "bool" },
+    { key: "search.clearExternalSearchOnOpen", type: "bool" },
+    { key: "search.syncWithExternalSearch", type: "bool" },
+    { key: "search.rememberLastSearch", type: "bool" },
+    { key: "search.autoFocusSearch", type: "bool" },
+    { key: "tooltips.showCellUpgrades", type: "bool" },
+    { key: "tooltips.showCellContent", type: "bool" },
+    { key: "tooltips.maxCellContentShown", type: "int" },
+    { key: "tooltips.enableGuideHotkey", type: "bool" },
+  ],
+}
