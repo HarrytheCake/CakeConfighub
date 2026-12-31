@@ -68,12 +68,7 @@ public final class ConfigHubScreen extends Screen {
 	@Override
 	protected void init() {
 		marks = SharedSettings.marks();
-		sharedMods = 0;
-		for (HubModel.Mod m : model.mods) {
-			if (!"minecraft".equals(m.modId) && "shared".equals(sharing(m))) {
-				sharedMods++;
-			}
-		}
+		sharedMods = marks.on() ? marks.sharedMods(SharedSettings.specs()) : 0;
 		int x = contentLeft(), w = contentWidth();
 		addRenderableWidget(CakeWidgets.TintButton.of(Component.translatable("cakeconfighub.hub.shared"),
 				b -> minecraft.gui.setScreen(new SharedSettingsScreen(this)), CakeWidgets.Tint.NONE).at(x + w - 155, 26, 150, 20));

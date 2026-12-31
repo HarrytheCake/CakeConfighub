@@ -172,6 +172,7 @@
 	"cakeconfighub.log.fileWindow": "问题：文件窗口没有打开：%s",
 	"cakeconfighub.log.folderPicked": "已选择 Cake 文件夹：%s",
 	"cakeconfighub.log.offHere": "本实例未开启共享设置",
+	"cakeconfighub.log.noBackup": "备份失败，未同步：%s",
 	"cakeconfighub.log.notJoined": "未加入：%s",
 	"cakeconfighub.log.joined.use": "已加入 %s（在这里使用配置档案的设置）",
 	"cakeconfighub.log.joined.put": "已加入 %s（把本实例的设置放入配置档案）",

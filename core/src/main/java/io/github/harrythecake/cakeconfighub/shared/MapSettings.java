@@ -198,6 +198,11 @@ public final class MapSettings implements LocalSettings {
 		return gameDir.resolve(s.map.file).normalize();
 	}
 
+	/** The files of these settings (for backups). */
+	public List<Path> filesOf(java.util.Collection<String> ids) {
+		return ids.stream().map(specs::get).filter(java.util.Objects::nonNull).map(this::path).distinct().sorted().toList();
+	}
+
 	/** Every file the specs touch that exists (for backups). */
 	public List<Path> existingFiles() {
 		List<Path> out = new ArrayList<>();

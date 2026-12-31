@@ -17,7 +17,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 /**
- * Backups of the files shared settings touch (Q6), made before the first apply when an instance joins:
+ * Backups of the files shared settings touch (Q6), made before the first apply when an instance joins,
+ * and before a sync first changes settings that were not shared here until now:
  * {@code config/cakeconfighub/backups/<time>-<reason>/} with the files at their paths under the game folder and a
  * {@code backup.json5} saying when, why and which files. The newest {@link #KEEP} are kept.
  */

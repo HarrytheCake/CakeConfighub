@@ -108,6 +108,29 @@ class SyncEngineTest {
 		assertEquals("Pack A", storage.read("Main").settings.get("minecraft:key.jump").by());
 	}
 
+	/** A mod got a config map after both instances joined: the second one takes the first one's values, so it needs a backup. */
+	@Test
+	void namesTheValuesANewlySharedModWouldLose() throws Exception {
+		Fake a = new Fake().set("minecraft:fov", Value.number(70), T0);
+		Fake b = new Fake().set("minecraft:fov", Value.number(70), T0);
+		InstanceState sa = state("Main"), sb = state("Main");
+		run(SyncEngine.Mode.JOIN_PUT, sa, a, T0.plusSeconds(1), "Pack A");
+		run(SyncEngine.Mode.JOIN_USE, sb, b, T0.plusSeconds(2), "Pack B");
+		for (String id : List.of("mod:differs", "mod:pinned", "mod:same", "mod:missing")) {
+			a.set(id, Value.number(1), T0);
+			b.set(id, id.endsWith("same") ? Value.number(1) : id.endsWith("missing") ? null : Value.number(2), T0);
+		}
+		sb.pins.add("mod:pinned");
+		assertEquals(java.util.Set.of(), SyncEngine.firstApplies(storage, sa, List.of(a)), "nothing in the profile yet");
+		run(SyncEngine.Mode.START, sa, a, T0.plusSeconds(10), "Pack A");
+		assertEquals(java.util.Set.of("mod:differs"), SyncEngine.firstApplies(storage, sb, List.of(b)));
+		run(SyncEngine.Mode.START, sb, b, T0.plusSeconds(20), "Pack B");
+		assertTrue(b.values.get("mod:differs").same(Value.number(1)));
+		a.set("mod:differs", Value.number(3), T0.plusSeconds(100));
+		run(SyncEngine.Mode.START, sa, a, T0.plusSeconds(110), "Pack A");
+		assertEquals(java.util.Set.of(), SyncEngine.firstApplies(storage, sb, List.of(b)), "a later change is an ordinary sync");
+	}
+
 	@Test
 	void newestChangeWinsWhenBothChanged() throws Exception {
 		Fake a = new Fake().set("minecraft:fov", Value.number(70), T0);
